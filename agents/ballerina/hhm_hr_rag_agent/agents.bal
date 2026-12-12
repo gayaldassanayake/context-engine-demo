@@ -23,7 +23,7 @@ fact came from, for example:
 Take document titles, record names and dates from the tool results themselves; never invent a source.
 List only sources you actually used, and skip the list when you found nothing.`
     },
-    model = azureOpenAiModelProvider,
+    model = modelProvider_,
     tools = [searchDocuments, querySalesforce, queryPayments, queryEmployees, listCalendarEvents]
 );
 

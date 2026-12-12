@@ -45,7 +45,7 @@ type DriveListing record {
     string nextPageToken?;
 };
 
-final ai:VectorKnowledgeBase documentStore = new (vectorStore, azureEmbeddingProvider, ai:DISABLE);
+final ai:VectorKnowledgeBase documentStore = new (vectorStore, embeddingProvider, ai:DISABLE);
 
 isolated function folderPath(string[] parents) returns string => string:'join("/", ...parents);
 

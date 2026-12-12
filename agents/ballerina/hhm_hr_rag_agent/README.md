@@ -1,6 +1,6 @@
 # HHM HR RAG Agent
 
-Answers questions from the source systems directly, with no context engine. A Ballerina AI agent (Azure OpenAI) serves `POST /chat` on `chatPort` and calls read-only tools: SOQL against Salesforce, SQL against the local Postgres payments database, OData against SAP SuccessFactors, Google Calendar event listing, and retrieval over the Google Drive PDFs, indexed into pgvector in the same Postgres and synced with Drive at startup. It is a baseline for comparing against the context engine, so the tools only expose what the source systems themselves hold.
+Answers questions from the source systems directly, with no context engine. A Ballerina AI agent (OpenAI, Anthropic or Azure OpenAI) serves `POST /chat` on `chatPort` and calls read-only tools: SOQL against Salesforce, SQL against the local Postgres payments database, OData against SAP SuccessFactors, Google Calendar event listing, and retrieval over the Google Drive PDFs, indexed into pgvector in the same Postgres and synced with Drive at startup. It is a baseline for comparing against the context engine, so the tools only expose what the source systems themselves hold.
 
 ## Configuration
 
@@ -8,8 +8,11 @@ Answers questions from the source systems directly, with no context engine. A Ba
 
 | Group | Keys |
 | --- | --- |
-| Azure OpenAI chat | `azureOpenAiServiceUrl`, `azureOpenAiApiKey`, `azureOpenAiDeploymentId`, `azureOpenAiApiVersion`, `azureOpenAiApiType` (`"responses"` for reasoning models, as in `hhm_hr_agent`) |
-| Azure OpenAI embeddings | `azureEmbeddingDeploymentId`, `azureEmbeddingApiVersion` |
+| Model provider | `modelProvider` (`"openai"` (default), `"anthropic"` or `"azure"`), `model` (optional; default `gpt-5-mini` for OpenAI, `claude-opus-5-5` for Anthropic) |
+| OpenAI | `openAiApiKey` (required for `openai`; also used for document embeddings with `anthropic`) |
+| Anthropic | `anthropicApiKey` (required for `anthropic`) |
+| Azure OpenAI chat | `azureOpenAiServiceUrl`, `azureOpenAiApiKey`, `azureOpenAiDeploymentId` (required for `azure`), `azureOpenAiApiVersion`, `azureOpenAiApiType` (`"responses"` for reasoning models, as in `hhm_hr_agent`) |
+| Azure OpenAI embeddings | `azureEmbeddingDeploymentId` (required for `azure`), `azureEmbeddingApiVersion` |
 | Postgres | `postgresHost`, `postgresPort`, `postgresDatabase`, `postgresUser`, `postgresPassword` |
 | Vector store (role `hhm_indexer`, schema `rag`) | `vectorStoreUser` (default `hhm_indexer`), `vectorStorePassword` |
 | Salesforce | `salesforceBaseUrl`, `salesforceClientId`, `salesforceClientSecret` |
@@ -17,6 +20,8 @@ Answers questions from the source systems directly, with no context engine. A Ba
 | Google Calendar | `googleCalendarClientId`, `googleCalendarClientSecret`, `googleCalendarRefreshToken`, `calendarId` (optional; empty searches every calendar on the account) |
 | Google Drive | `googleDriveClientId`, `googleDriveClientSecret`, `googleDriveRefreshToken`, `driveFolderId` |
 | Service | `chatPort` |
+
+Embeddings: with `azure` the Azure embedding deployment is used; with `openai` or `anthropic` the agent calls OpenAI `text-embedding-3-small` with `openAiApiKey`, since Anthropic has no embeddings API. The index is built with `text-embedding-3-small` (1536 dimensions) from either source, so it stays valid when switching between them as long as the Azure deployment is that model. A different embedding model needs `DROP SCHEMA rag CASCADE` and a re-index (see below).
 
 Every test, including the ungrouped ones, needs a full `Config.toml` and the local Postgres running, because the clients are initialised at module load.
 
