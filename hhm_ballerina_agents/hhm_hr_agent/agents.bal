@@ -26,7 +26,7 @@ List only evidence you actually used, and skip the list when you found nothing.`
     tools = [hhmContextEngineToolkit]
 );
 
-service / on new http:Listener(chatPort, timeout = 300) {
+service / on new http:Listener(chatPort, timeout = chatTimeout) {
     resource function post chat(@http:Payload ChatRequest request) returns ChatResponse|http:BadRequest {
         string? sessionId = request.session_id ?: request.sessionId;
         if sessionId is () {

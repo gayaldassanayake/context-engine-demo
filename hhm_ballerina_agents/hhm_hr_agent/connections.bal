@@ -4,6 +4,7 @@ import ballerinax/ai.azure;
 
 configurable string hhmContextEngineUrl = ?;
 configurable string hhmContextEngineToken = ?;
+configurable decimal hhmContextEngineTimeout = 120;
 
 isolated class HhmContextEngineToolkit {
     *ai:McpBaseToolKit;
@@ -33,4 +34,4 @@ final azure:OpenAiModelProvider azureOpenAiModelProvider = check new (azureOpenA
         apiType = azureOpenAiApiType);
 
 final HhmContextEngineToolkit hhmContextEngineToolkit = check new (hhmContextEngineUrl,
-        protocolMode = "legacy", httpConfig = {auth: {token: hhmContextEngineToken}, timeout: 120});
+        protocolMode = "legacy", httpConfig = {auth: {token: hhmContextEngineToken}, timeout: hhmContextEngineTimeout});
