@@ -17,6 +17,6 @@ flowchart LR
 
 ## Start here
 
-1. **Read about the engine and the scenario.** [What the context engine is](./context-engine.md) covers the idea in one page. [The scenario](./scenario.md) describes HHM Consulting, its five data sources and some questions to ask. [Where the engine helps](./where-the-engine-helps.md) shows two questions plain document search gets wrong.
+1. **Read about the engine and the scenario.** [What is Choreo Context Engine?](./context-engine.md) covers the idea in one page. [The scenario](./scenario.md) describes HHM Consulting, its five data sources and some questions to ask. [Where the engine helps](./where-the-engine-helps.md) shows two questions plain document search gets wrong.
 2. **Try the [demo site](https://demo-context-engine.wdt.choreoapps.dev/).** Ask questions on its **Ask** page, browse the **Graph**, and look at each source's records. Under **Connect**, its **MCP** page lets you make a token and shows the MCP address.
 3. **Connect an agent (optional).** [Connect your agent](./connect/index.md) shows how to point one of the two demo agents, in Ballerina or Python, at the engine over MCP with that token. Run it locally or deploy it to Agent Manager.
