@@ -63,7 +63,7 @@ Before you start, have the engine URL and token and a model key ready.
 
 ### 1. Create a project
 
-Projects group agents. Open [Agent Manager](https://console.cloud.choreolabs.com/agent-management) and create a project from **Projects → New project**.
+Projects group agents. Open [Agent Manager](https://console.cloud.choreolabs.com/agent-management) and create a project from **Projects → New project**, or use the one you made for the [Ballerina agent](./ballerina-agent.md#deploy-to-agent-manager).
 
 ### 2. Add a platform-hosted agent from source
 
@@ -79,16 +79,22 @@ Give the agent a name. The source is this repository, which is public:
 | Branch | `main` |
 | Project path | `/agents/python/hhm_management_agent` |
 
+![Agent details](/img/deploy/python-01-agent-details.jpg)
+
+![Repository details](/img/deploy/python-02-repository.jpg)
+
 ### 4. Build type and agent type
 
 Set the build details:
 
-- **Language:** Python 3.11 or later
+- **Build type:** Python, version 3.11 or later
 - **Start command:** `python main.py`
-- **Port:** `8000`
-- **Agent type:** Chat agent (`POST /chat`)
+- **Auto instrumentation:** on, so the platform adds tracing
+- **Agent type:** Chat agent (`POST /chat` on port 8000)
 
 You don't need to attach an LLM provider or an MCP server. The agent brings its own model key and calls the engine itself.
+
+![Build and agent type](/img/deploy/python-03-build-and-type.jpg)
 
 ### 5. Configuration
 
@@ -101,14 +107,22 @@ Add these environment variables. Mark the keys as secrets. The form only lets yo
 | `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` | Your model key | yes |
 | `LLM_MODEL` | `gpt-5.4-mini` if you use OpenAI | |
 
+![Environment variables](/img/deploy/python-04-environment-variables.jpg)
+
 To use an Agent Manager LLM provider instead of your own key, set `USE_LLM_PROVIDER=true` and attach the provider to the agent.
 
 ### 6. Build and deploy
 
-Creating the agent starts the first build. **Build** lists each build, and its details show the stages and the log. When it completes, the platform deploys it to the Development environment. **Deploy** shows when it is live. Change the variables later under **Configurations and Secrets**, then redeploy.
+**Create and deploy** starts the first build, which takes around five minutes. **Build** lists each build, and its details show the stages and the log. When it completes, the platform deploys it to the Development environment. **Deploy** shows when it is live.
+
+![Builds](/img/deploy/python-05-build.jpg)
+
+![Deployment](/img/deploy/python-06-deploy.jpg)
+
+Change the variables later under **Configurations and Secrets**, then redeploy.
 
 ### 7. Try it
 
-Ask a question in **Try it**, such as *How much did clients pay us in November 2026?* Each run appears under **Observability → Traces**. To call the agent from outside the console, use the invoke URL on the agent's overview page with an API key from **Security → Credentials**.
+Ask a question in **Try it**, such as *Who are our contacts at Mosswood Hotels, and who attended their kick-off meeting?* Each run appears under **Observability → Traces**. To call the agent from outside the console, use the invoke URL on the agent's overview page with an API key from **Security → Credentials**.
 
-{/* screenshots: part B */}
+![Try it](/img/deploy/python-07-try-it.jpg)

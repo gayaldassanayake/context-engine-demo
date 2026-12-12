@@ -189,7 +189,7 @@ Mark the token and the keys as secrets. The form only lets you add a new row onc
 
 ### 6. Build and deploy
 
-Creating the agent starts the first build from `main`. It takes around seven minutes, mostly spent resolving Ballerina dependencies. **Build** lists each build, and its details show the stages and the log. When it completes, the platform deploys it to the Development environment.
+**Create and deploy** starts the first build from the branch you set. It takes around five minutes, mostly spent resolving Ballerina dependencies. **Build** lists each build, and its details show the stages and the log. When it completes, the platform deploys it to the Development environment.
 
 ![Builds](/img/deploy/08-build.jpg)
 
@@ -201,7 +201,7 @@ Creating the agent starts the first build from `main`. It takes around seven min
 
 ### 7. Try it
 
-Ask a question in **Try it**. Simple questions come back in seconds with their sources. Questions that span many records, like the ones in [Where the context engine helps](../where-the-engine-helps.md), take one to two minutes. Each run appears under **Observability → Traces**, including the `get_context` call.
+Ask a question in **Try it**. Simple questions come back in seconds with their sources. Questions that span many records, like the ones in [Where the context engine helps](../where-the-engine-helps.md), take longer, and the first one after a deploy can fail with `504: upstream request timeout`. Send it again. Each run appears under **Observability → Traces**, including the `get_context` call.
 
 ![Try it](/img/deploy/10-try-it.jpg)
 
