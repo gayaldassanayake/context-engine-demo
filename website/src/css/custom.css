@@ -1,0 +1,71 @@
+@import '@fontsource-variable/sora';
+
+:root {
+  --ifm-color-primary: #c43300;
+  --ifm-color-primary-dark: #b12e00;
+  --ifm-color-primary-darker: #a82b00;
+  --ifm-color-primary-darkest: #8f2400;
+  --ifm-color-primary-light: #d83b00;
+  --ifm-color-primary-lighter: #e03f00;
+  --ifm-color-primary-lightest: #ff4600;
+  --ifm-font-family-base: 'Sora Variable', sans-serif;
+  --ifm-heading-font-family: 'Sora Variable', sans-serif;
+  --ifm-global-radius: 12px;
+  --ifm-background-color: #f4f6fa;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-font-color-base: #0b1633;
+  --ifm-font-color-secondary: #5a6072;
+  --ifm-color-emphasis-300: #d7dbe4;
+  --ifm-toc-border-color: #d7dbe4;
+  --ifm-code-font-size: 90%;
+  --ifm-navbar-background-color: #ffffff;
+  --ifm-footer-background-color: #0b1633;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 70, 0, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #ff4600;
+  --ifm-color-primary-dark: #e64000;
+  --ifm-color-primary-darker: #d93d00;
+  --ifm-color-primary-darkest: #b33200;
+  --ifm-color-primary-light: #ff5a1a;
+  --ifm-color-primary-lighter: #ff6e33;
+  --ifm-color-primary-lightest: #ff8f5c;
+  --ifm-background-color: #050a1c;
+  --ifm-background-surface-color: #17223a;
+  --ifm-font-color-base: #ffffff;
+  --ifm-font-color-secondary: #d0d3e2;
+  --ifm-color-emphasis-300: rgba(255, 255, 255, 0.09);
+  --ifm-toc-border-color: rgba(255, 255, 255, 0.09);
+  --ifm-navbar-background-color: #0b1633;
+  --ifm-footer-background-color: #07080c;
+  --ifm-code-background: #07080c;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
+}
+
+.navbar {
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  box-shadow: none;
+}
+
+.navbar__title {
+  font-weight: 600;
+}
+
+pre code,
+code {
+  --ifm-code-background: #f4f6fa;
+}
+
+[data-theme='dark'] pre code,
+[data-theme='dark'] code {
+  --ifm-code-background: #07080c;
+}
+
+.footer--dark {
+  --ifm-footer-background-color: #0b1633;
+}
+
+[data-theme='dark'] .footer--dark {
+  --ifm-footer-background-color: #07080c;
+}

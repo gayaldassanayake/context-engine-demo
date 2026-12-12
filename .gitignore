@@ -1,6 +1,11 @@
 Config.toml
 target/
-evals/
-docs/
+/docs/
 __pycache__/
 .DS_Store
+.superpowers/
+.wso2/
+website/node_modules/
+website/build/
+website/.docusaurus/
+.env
