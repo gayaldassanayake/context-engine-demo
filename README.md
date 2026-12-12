@@ -8,7 +8,7 @@ This repo holds assistants for HHM that answer questions across those systems:
 
 | Agent | How it reaches the data |
 | --- | --- |
-| [`hhm_hr_agent`](agents/ballerina/hhm_hr_agent) | HR assistant. Asks the WSO2 context engine through one MCP tool, `get_context`. Deployed to WSO2 Agent Manager ([guide](DEPLOYING.md)). |
+| [`hhm_hr_agent`](agents/ballerina/hhm_hr_agent) | HR assistant. Asks the WSO2 context engine through one MCP tool, `get_context`. Deployed to WSO2 Agent Manager ([guide](website/docs/connect/ballerina-agent.md)). |
 | [`hhm_hr_rag_agent`](agents/ballerina/hhm_hr_rag_agent) | HR assistant built without the context engine: a pgvector index of the Drive PDFs plus live read-only tools for Salesforce, PostgreSQL, SuccessFactors and Calendar. |
 | [`hhm_management_agent`](agents/python/hhm_management_agent) | Practice Management assistant, in Python (LangGraph). Asks the WSO2 context engine over MCP. Deployed to WSO2 Agent Manager. |
 
@@ -79,8 +79,7 @@ Agents are grouped by language, and every agent exposes the same chat contract.
 │   │       └── tests/           Unit tests
 │   └── python/
 │       └── hhm_management_agent/  Practice Management assistant in Python, backed by the context engine
-├── website/static/img/          Diagrams and deployment screenshots
-└── DEPLOYING.md                 Deploying the engine agent to Choreo AI & Agent Management
+└── website/static/img/          Diagrams and deployment screenshots
 ```
 
 | Path | What it is |
@@ -116,7 +115,7 @@ Set up the RAG agent's Postgres first by following [its README](agents/ballerina
 
 The Practice Management agent is configured with environment variables instead of a `Config.toml`. It also serves on port 8000, so set `AGENT_PORT` to run it next to the engine agent. See [its README](agents/python/hhm_management_agent/README.md) for the variables, how to run it locally and how to deploy it to Agent Manager.
 
-To run the engine agent in Choreo AI & Agent Management instead, follow [DEPLOYING.md](DEPLOYING.md).
+To run the engine agent in Choreo AI & Agent Management instead, follow [the Ballerina agent guide](website/docs/connect/ballerina-agent.md).
 
 The chat contract is the same for all of them. The request is `{"session_id": "...", "message": "...", "context": {}}` and the reply carries `response`. The RAG agent syncs the Drive PDFs into pgvector before it starts serving.
 
