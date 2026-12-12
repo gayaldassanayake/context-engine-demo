@@ -1,6 +1,6 @@
 # HHM agents
 
-Demo agents for the Choreo Context Engine. HHM Consulting is a fictional consulting firm whose data lives in Salesforce, SAP SuccessFactors, PostgreSQL, Google Drive and Google Calendar. The Context Engine reads those systems, links them into a graph, and answers questions with the evidence behind each answer. These agents ask it questions over MCP.
+Demo agents for the Context Engine. HHM Consulting is a fictional consulting firm whose data lives in Salesforce, SAP SuccessFactors, PostgreSQL, Google Drive and Google Calendar. The Context Engine reads those systems, links them into a graph, and answers questions with the evidence behind each answer. These agents ask it questions over MCP.
 
 The docs site explains the engine and the scenario, shows where it beats plain document search, and walks through connecting and deploying an agent: <https://gayaldassanayake.github.io/hhm_agents/>
 
