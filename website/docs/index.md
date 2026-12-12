@@ -3,9 +3,9 @@ slug: /
 title: Overview
 ---
 
-# WSO2 Context Engine demo agents
+# Choreo Context Engine demo agents
 
-This site explains the WSO2 Context Engine and the demo scenario it runs on, and shows how to connect an agent to it. The engine reads records and documents from a fictional consulting firm's systems, links them into a graph, and answers questions with the evidence behind each answer.
+This site explains the Context Engine and the demo scenario it runs on, and shows how to connect an agent to it. The engine reads records and documents from a fictional consulting firm's systems, links them into a graph, and answers questions with the evidence behind each answer.
 
 ```mermaid
 flowchart LR

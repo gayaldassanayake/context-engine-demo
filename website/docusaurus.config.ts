@@ -3,8 +3,8 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'WSO2 Context Engine demo agents',
-  tagline: 'Agents that read from a WSO2 Context Engine',
+  title: 'Choreo Context Engine demo agents',
+  tagline: 'Agents that read from a Choreo Context Engine',
   favicon: 'img/favicon.svg',
 
   future: {
@@ -50,7 +50,7 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'WSO2 Context Engine demo agents',
+      title: 'Choreo Context Engine demo agents',
       items: [
         {
           href: 'https://demo-context-engine.wdt.choreoapps.dev/',

@@ -16,7 +16,7 @@ flowchart LR
   V -- "closest to<br/>the question" --> T["Top few chunks"]
 ```
 
-**The context engine** turns documents into statements when they arrive, and the question finds statements:
+**The Context Engine** turns documents into statements when they arrive, and the question finds statements:
 
 ```mermaid
 flowchart LR

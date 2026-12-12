@@ -5,7 +5,7 @@ sidebar_label: What is Choreo Context Engine?
 
 # What is Choreo Context Engine?
 
-The WSO2 Context Engine reads records and documents from your systems and builds a graph of the relationships in them. Each relationship keeps the passage or row it was taken from. Agents and people ask it questions and get back the relationships that answer them, with that evidence, and, when it can, an answer written from them.
+The Context Engine reads records and documents from your systems and builds a graph of the relationships in them. Each relationship keeps the passage or row it was taken from. Agents and people ask it questions and get back the relationships that answer them, with that evidence, and, when it can, an answer written from them.
 
 ## The problem
 
