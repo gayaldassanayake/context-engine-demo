@@ -4,7 +4,7 @@ title: Python agent
 
 # Python agent
 
-`hhm_management_agent` answers questions from HHM Consulting's context engine over MCP. It serves `POST /chat` and `GET /health` on port 8000. The code is in `agents/python/hhm_management_agent`.
+`hhm_management_agent` answers questions from HHM Consulting's Context Engine over MCP. It serves `POST /chat` and `GET /health` on port 8000. The code is in `agents/python/hhm_management_agent`.
 
 ## Before you start
 

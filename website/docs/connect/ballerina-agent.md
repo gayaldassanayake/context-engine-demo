@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # Ballerina agent
 
-`hhm_hr_agent` answers questions from HHM Consulting's context engine over MCP. It serves `POST /chat` on port 8000. The code is in `agents/ballerina/hhm_hr_agent`.
+`hhm_hr_agent` answers questions from HHM Consulting's Context Engine over MCP. It serves `POST /chat` on port 8000. The code is in `agents/ballerina/hhm_hr_agent`.
 
 ## Before you start
 
@@ -92,7 +92,7 @@ flowchart LR
     GH["GitHub: hhm_agents<br/>agents/ballerina/hhm_hr_agent"] -->|build| B[Ballerina build]
     B -->|deploy| D["Agent: POST /chat on 8000"]
     ENV["Environment variables<br/>BAL_CONFIG_VAR_*"] -.-> D
-    D -->|get_context| E[WSO2 context engine]
+    D -->|get_context| E[Context Engine]
     D --> M[Model provider]
     U[Try it / API key callers] --> D
 ```
@@ -203,7 +203,7 @@ Mark the token and the keys as secrets. The form only lets you add a new row onc
 
 ### 7. Try it
 
-Ask a question in **Try it**. Simple questions come back in seconds with their sources. Questions that span many records, like the ones in [Where the context engine helps](../where-the-engine-helps.md), take longer. The first call after a deploy is slower while the agent warms up, and the console may show `504: upstream request timeout`. Send the question again. Each run appears under **Observability → Traces**, including the `get_context` call.
+Ask a question in **Try it**. Simple questions come back in seconds with their sources. Questions that span many records, like the ones in [Where the Context Engine helps](../where-the-engine-helps.md), take longer. The first call after a deploy is slower while the agent warms up, and the console may show `504: upstream request timeout`. Send the question again. Each run appears under **Observability → Traces**, including the `get_context` call.
 
 ![Try it](/img/deploy/10-try-it.jpg)
 

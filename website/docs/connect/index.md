@@ -4,7 +4,7 @@ title: Connect your agent
 
 # Connect your agent
 
-This repo has two agents that answer HHM Consulting questions through the context engine. Pick the one in your language, run it, and deploy it to Agent Manager.
+This repo has two agents that answer HHM Consulting questions through the Context Engine. Pick the one in your language, run it, and deploy it to Agent Manager.
 
 | Agent | Language | Guide |
 | --- | --- | --- |
