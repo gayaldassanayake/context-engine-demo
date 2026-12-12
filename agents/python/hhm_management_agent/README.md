@@ -46,7 +46,7 @@ To ask a question from the terminal instead of starting the server, run `python 
 
 ## Run it in Agent Manager
 
-1. In Agent Manager, create a new agent and build it from this repository: `https://github.com/gayaldassanayake/hhm_agents`.
+1. In Agent Manager, create a new agent and build it from this repository: `https://github.com/gayaldassanayake/context-engine-demo`.
 2. Set the build details:
    - **Project path:** `agents/python/hhm_management_agent`
    - **Language:** Python 3.11 or later

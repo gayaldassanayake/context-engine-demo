@@ -5,17 +5,17 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Choreo Context Engine demo agents',
   tagline: 'Demo agents for Choreo Context Engine',
-  favicon: 'img/favicon.svg',
+  favicon: 'img/choreo-favicon.svg',
 
   future: {
     v4: true,
   },
 
   url: 'https://gayaldassanayake.github.io',
-  baseUrl: '/hhm_agents/',
+  baseUrl: '/context-engine-demo/',
 
   organizationName: 'gayaldassanayake',
-  projectName: 'hhm_agents',
+  projectName: 'context-engine-demo',
 
   onBrokenLinks: 'throw',
 
@@ -58,7 +58,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://github.com/gayaldassanayake/hhm_agents',
+          href: 'https://github.com/gayaldassanayake/context-engine-demo',
           label: 'GitHub',
           position: 'right',
         },

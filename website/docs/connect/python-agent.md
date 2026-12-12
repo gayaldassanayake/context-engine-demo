@@ -86,7 +86,7 @@ Give the agent a name. The source is this repository, which is public:
 
 | Setting | Value |
 | --- | --- |
-| Repository | `https://github.com/gayaldassanayake/hhm_agents` |
+| Repository | `https://github.com/gayaldassanayake/context-engine-demo` |
 | Branch | `main` |
 | Project path | `/agents/python/hhm_management_agent` |
 

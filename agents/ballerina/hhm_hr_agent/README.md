@@ -10,4 +10,4 @@ Create a `Config.toml` in this folder with the engine URL and token and the mode
 bal run
 ```
 
-The configuration keys, deployment to Agent Manager and example questions are in the [Ballerina agent guide](https://gayaldassanayake.github.io/hhm_agents/connect/ballerina-agent).
+The configuration keys, deployment to Agent Manager and example questions are in the [Ballerina agent guide](https://gayaldassanayake.github.io/context-engine-demo/connect/ballerina-agent).

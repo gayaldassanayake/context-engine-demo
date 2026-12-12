@@ -89,7 +89,7 @@ The platform builds the agent from this repository, runs it in a Development env
 
 ```mermaid
 flowchart LR
-    GH["GitHub: hhm_agents<br/>agents/ballerina/hhm_hr_agent"] -->|build| B[Ballerina build]
+    GH["GitHub: context-engine-demo<br/>agents/ballerina/hhm_hr_agent"] -->|build| B[Ballerina build]
     B -->|deploy| D["Agent: POST /chat on 8000"]
     ENV["Environment variables<br/>BAL_CONFIG_VAR_*"] -.-> D
     D -->|get_context| E[Context Engine]
@@ -119,7 +119,7 @@ Give the agent a name; the handle is derived from it. The source is this reposit
 
 | Setting | Value |
 | --- | --- |
-| Repository | `https://github.com/gayaldassanayake/hhm_agents` |
+| Repository | `https://github.com/gayaldassanayake/context-engine-demo` |
 | Branch | `main` |
 | Project path | `/agents/ballerina/hhm_hr_agent` |
 
