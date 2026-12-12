@@ -34,10 +34,21 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-export CONTEXT_ENGINE_MCP_URL=<MCP URL from the demo site>
-export CONTEXT_ENGINE_API_KEY=<engine API token>
-export OPENAI_API_KEY=<key>
-export LLM_MODEL=gpt-5.4-mini        # or: export ANTHROPIC_API_KEY=<key>
+export CONTEXT_ENGINE_MCP_URL="<MCP URL from the demo site>"
+export CONTEXT_ENGINE_API_KEY="<engine API token>"
+
+export OPENAI_API_KEY="<key>"
+export LLM_MODEL=gpt-5.4-mini
+
+python main.py
+```
+
+To use Anthropic instead, set its key and leave `LLM_MODEL` unset:
+
+```bash
+export CONTEXT_ENGINE_MCP_URL="<MCP URL from the demo site>"
+export CONTEXT_ENGINE_API_KEY="<engine API token>"
+export ANTHROPIC_API_KEY="<key>"
 
 python main.py
 ```

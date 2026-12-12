@@ -22,9 +22,9 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-export CONTEXT_ENGINE_MCP_URL=https://<host>/v1/mcp
-export CONTEXT_ENGINE_API_KEY=<engine API key>
-export ANTHROPIC_API_KEY=<key>        # or: export OPENAI_API_KEY=<key>
+export CONTEXT_ENGINE_MCP_URL="https://<host>/v1/mcp"
+export CONTEXT_ENGINE_API_KEY="<engine API key>"
+export ANTHROPIC_API_KEY="<key>"        # or: export OPENAI_API_KEY="<key>"
 
 python main.py
 ```

@@ -14,7 +14,8 @@ isolated function createModelProvider() returns ai:ModelProvider|error {
     match modelProvider {
         "openai" => {
             if openAiApiKey == "" {
-                return error("openAiApiKey is required when modelProvider is openai");
+                string hint = azureOpenAiServiceUrl == "" ? "" : "; Azure OpenAI settings are present, set modelProvider to \"azure\"";
+                return error(string `openAiApiKey is required when modelProvider is openai${hint}`);
             }
             string name = model == "" ? "gpt-5.4-mini" : model;
             if name !is openai:OPEN_AI_MODEL_NAMES {
