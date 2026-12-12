@@ -22,7 +22,7 @@ that uses them with a "Sources" list naming what each fact came from, for exampl
 Take document titles, record names and dates from the evidence text itself; never invent a source.
 List only evidence you actually used, and skip the list when you found nothing.`
     },
-    model = azureOpenAiModelProvider,
+    model = modelProvider_,
     tools = [hhmContextEngineToolkit]
 );
 

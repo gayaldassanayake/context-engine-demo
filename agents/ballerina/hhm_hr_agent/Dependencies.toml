@@ -435,6 +435,24 @@ modules = [
 
 [[package]]
 org = "ballerinax"
+name = "ai.anthropic"
+version = "1.5.0"
+dependencies = [
+	{org = "ballerina", name = "ai"},
+	{org = "ballerina", name = "constraint"},
+	{org = "ballerina", name = "http"},
+	{org = "ballerina", name = "jballerina.java"},
+	{org = "ballerina", name = "lang.array"},
+	{org = "ballerina", name = "lang.runtime"},
+	{org = "ballerina", name = "log"},
+	{org = "ballerina", name = "time"}
+]
+modules = [
+	{org = "ballerinax", packageName = "ai.anthropic", moduleName = "ai.anthropic"}
+]
+
+[[package]]
+org = "ballerinax"
 name = "ai.azure"
 version = "1.6.0"
 dependencies = [
@@ -462,6 +480,27 @@ dependencies = [
 modules = [
 	{org = "ballerinax", packageName = "ai.azure", moduleName = "ai.azure"},
 	{org = "ballerinax", packageName = "ai.azure", moduleName = "ai.azure.identity"}
+]
+
+[[package]]
+org = "ballerinax"
+name = "ai.openai"
+version = "1.6.0"
+dependencies = [
+	{org = "ballerina", name = "ai"},
+	{org = "ballerina", name = "constraint"},
+	{org = "ballerina", name = "http"},
+	{org = "ballerina", name = "jballerina.java"},
+	{org = "ballerina", name = "lang.array"},
+	{org = "ballerina", name = "lang.runtime"},
+	{org = "ballerina", name = "log"},
+	{org = "ballerina", name = "time"},
+	{org = "ballerinax", name = "openai.chat"},
+	{org = "ballerinax", name = "openai.embeddings"},
+	{org = "ballerinax", name = "openai.responses"}
+]
+modules = [
+	{org = "ballerinax", packageName = "ai.openai", moduleName = "ai.openai"}
 ]
 
 [[package]]
@@ -544,6 +583,45 @@ dependencies = [
 ]
 
 [[package]]
+org = "ballerinax"
+name = "openai.chat"
+version = "5.0.0"
+dependencies = [
+	{org = "ballerina", name = "constraint"},
+	{org = "ballerina", name = "data.jsondata"},
+	{org = "ballerina", name = "http"},
+	{org = "ballerina", name = "log"},
+	{org = "ballerina", name = "os"},
+	{org = "ballerina", name = "url"},
+	{org = "ballerinai", name = "observe"}
+]
+
+[[package]]
+org = "ballerinax"
+name = "openai.embeddings"
+version = "1.1.0"
+dependencies = [
+	{org = "ballerina", name = "constraint"},
+	{org = "ballerina", name = "http"},
+	{org = "ballerina", name = "url"},
+	{org = "ballerinai", name = "observe"}
+]
+
+[[package]]
+org = "ballerinax"
+name = "openai.responses"
+version = "1.0.0"
+dependencies = [
+	{org = "ballerina", name = "constraint"},
+	{org = "ballerina", name = "data.jsondata"},
+	{org = "ballerina", name = "http"},
+	{org = "ballerina", name = "log"},
+	{org = "ballerina", name = "os"},
+	{org = "ballerina", name = "url"},
+	{org = "ballerinai", name = "observe"}
+]
+
+[[package]]
 org = "gayaldassanayake"
 name = "hhm_hr_agent"
 version = "0.1.0"
@@ -554,7 +632,9 @@ dependencies = [
 	{org = "ballerina", name = "mcp"},
 	{org = "ballerina", name = "otel"},
 	{org = "ballerinai", name = "observe"},
+	{org = "ballerinax", name = "ai.anthropic"},
 	{org = "ballerinax", name = "ai.azure"},
+	{org = "ballerinax", name = "ai.openai"},
 	{org = "ballerinax", name = "amp"}
 ]
 modules = [
