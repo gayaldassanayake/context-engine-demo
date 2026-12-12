@@ -34,12 +34,21 @@ export default function Flow({
   tone = 'accent',
 }: Props): ReactNode {
   let n = 0;
+  const lead = steps[0]?.terminal === true;
+  const cards = steps.length - (lead ? 1 : 0);
+  const cols = `${'minmax(0, 1fr) auto '.repeat(cards - 1)}minmax(0, 1fr)`;
   return (
     <figure
-      className={clsx(styles.frame, tone === 'neutral' && styles.neutral)}
+      className={clsx(
+        styles.frame,
+        tone === 'neutral' && styles.neutral,
+        edges.some(Boolean) && styles.hasLabels,
+      )}
       role="img"
       aria-label={`${label}. ${describe(steps, edges)}.`}>
-      <div className={styles.flow}>
+      <div
+        className={clsx(styles.flow, lead && styles.withLead)}
+        style={{'--ce-cols': cols} as React.CSSProperties}>
         {steps.map((step, i) => {
           const number = !step.terminal && numbered ? ++n : undefined;
           const edge = edges[i];
@@ -49,6 +58,7 @@ export default function Flow({
                 className={clsx(
                   styles.step,
                   step.terminal && styles.terminal,
+                  lead && i === 0 && styles.lead,
                   !step.text && number === undefined && styles.titleOnly,
                 )}>
                 {number !== undefined && <span className={styles.badge}>{number}</span>}
@@ -58,7 +68,12 @@ export default function Flow({
                 </div>
               </div>
               {i < steps.length - 1 && (
-                <div className={clsx(styles.connector, edge && styles.labelled)}>
+                <div
+                  className={clsx(
+                    styles.connector,
+                    edge && styles.labelled,
+                    lead && i === 0 && styles.leadConnector,
+                  )}>
                   {edge && <span className={styles.connectorLabel}>{edge}</span>}
                   <span className={styles.arrow} />
                 </div>

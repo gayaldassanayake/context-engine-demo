@@ -107,7 +107,7 @@ The platform builds the agent from this repository, runs it in a Development env
     {from: 'env', to: 'agent', dashed: true},
     {from: 'callers', to: 'agent'},
     {from: 'agent', to: 'engine', label: 'get_context'},
-    {from: 'agent', to: 'model'},
+    {from: 'agent', to: 'model', out: ['bottom', 45], in: ['left', 0]},
   ]}
 />
 

@@ -18,7 +18,12 @@ export type GraphEdge = {
   label?: string;
   dashed?: boolean;
   at?: number;
+  out?: Port;
+  in?: Port;
 };
+
+type Side = 'top' | 'bottom' | 'left' | 'right';
+type Port = [Side, number];
 
 type Props = {
   label: string;
@@ -50,6 +55,28 @@ function boundary(n: GraphNode, toward: Pt): Pt {
   return {x: n.x + dx * s, y: n.y + dy * s};
 }
 
+function port(n: GraphNode, [side, offset]: Port): Pt {
+  const {w, h} = size(n);
+  if (side === 'top' || side === 'bottom') {
+    return {x: n.x + offset, y: n.y + (side === 'top' ? -h / 2 : h / 2)};
+  }
+  return {x: n.x + (side === 'left' ? -w / 2 : w / 2), y: n.y + offset};
+}
+
+function Chip({node}: {node: GraphNode}) {
+  const {subs} = size(node);
+  return (
+    <span className={clsx(styles.chip, node.accent && styles.chipAccent)}>
+      <span className={styles.chipTitle}>{node.title}</span>
+      {subs.map((s) => (
+        <span key={s} className={styles.chipSub}>
+          {s}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function labelWidth(text: string) {
   return text.length * 6.4 + 16;
 }
@@ -57,8 +84,8 @@ function labelWidth(text: string) {
 function EdgeView({edge, byId}: {edge: GraphEdge; byId: Map<string, GraphNode>}) {
   const a = byId.get(edge.from)!;
   const b = byId.get(edge.to)!;
-  const start = boundary(a, b);
-  const tip = boundary(b, a);
+  const tip = edge.in ? port(b, edge.in) : boundary(b, a);
+  const start = edge.out ? port(a, edge.out) : boundary(a, edge.in ? tip : b);
   const len = Math.hypot(tip.x - start.x, tip.y - start.y);
   const ux = (tip.x - start.x) / len;
   const uy = (tip.y - start.y) / len;
@@ -136,7 +163,7 @@ export default function Graph({label, width, height, nodes, edges}: Props): Reac
           const a = byId.get(from)!;
           return (
             <li key={from}>
-              <span className={clsx(styles.chip, a.accent && styles.chipAccent)}>{a.title}</span>
+              <Chip node={a} />
               <ul>
                 {out.map((e) => {
                   const b = byId.get(e.to)!;
@@ -144,10 +171,9 @@ export default function Graph({label, width, height, nodes, edges}: Props): Reac
                     <li key={e.to}>
                       <span className={clsx(styles.relation, e.dashed && styles.relationDashed)}>
                         {e.label ?? <span className={styles.srOnly}>to</span>}
+                        <span className={styles.relationArrow} />
                       </span>
-                      <span className={clsx(styles.chip, b.accent && styles.chipAccent)}>
-                        {b.title}
-                      </span>
+                      <Chip node={b} />
                     </li>
                   );
                 })}

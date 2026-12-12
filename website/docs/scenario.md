@@ -39,12 +39,12 @@ No source holds a whole story. A client is an account in Salesforce, a name in a
     {id: 'payment', title: 'Payment', sub: 'PostgreSQL', x: 650, y: 35},
   ]}
   edges={[
-    {from: 'meeting', to: 'contact', label: 'attendee'},
-    {from: 'meeting', to: 'employee', label: 'attendee'},
+    {from: 'meeting', to: 'contact', label: 'attendee', out: ['right', -8], in: ['bottom', -45]},
+    {from: 'meeting', to: 'employee', label: 'attendee', out: ['right', 8], in: ['top', -45]},
     {from: 'doc', to: 'contact', label: 'names'},
     {from: 'doc', to: 'employee', label: 'names'},
     {from: 'doc', to: 'account', label: 'names client'},
-    {from: 'contact', to: 'account', label: 'works at'},
+    {from: 'contact', to: 'account', label: 'works at', out: ['right', 8], in: ['top', -40]},
     {from: 'consultant', to: 'employee', label: 'same person'},
     {from: 'consultant', to: 'account', label: 'client list'},
     {from: 'opp', to: 'account', label: 'for'},
