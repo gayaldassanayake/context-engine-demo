@@ -1,7 +1,62 @@
 ---
-title: The scenario
+title: "The scenario: HHM Consulting"
 ---
 
-# The scenario
+# The scenario: HHM Consulting
 
-The demo scenario the agents work through.
+HHM Consulting is a fictional management consulting firm. Its consultants help small and mid-sized businesses, such as Brightline Couriers, Mosswood Hotels and Pellow Outdoor Gear, with strategy, operations, and people and organisation, mostly over online calls. Helena Voss is the managing partner and Anita Shah looks after HR. All names are fictional.
+
+The engine on the [demo site](https://demo-context-engine.wdt.choreoapps.dev/) has read the firm's records from five systems.
+
+## The five sources
+
+| Source | What it holds |
+| --- | --- |
+| **Salesforce** | Clients (accounts), their contacts, and engagements (opportunities) won, lost and in the pipeline |
+| **SAP SuccessFactors** | The staff directory: employees, their roles, start dates and contact details |
+| **PostgreSQL** | Client payments, and the consultants with the clients each one works with |
+| **Google Drive** | Proposals, statements of work, kick-off and other meeting notes, reports, and the firm's policies |
+| **Google Calendar** | The consultants' meetings: client calls and workshops |
+
+## How the records link
+
+No source holds a whole story. A client is an account in Salesforce, a name in a statement of work, an entry in a consultant's client list in PostgreSQL, and a company named on a calendar event.
+
+```mermaid
+flowchart LR
+  Meeting["Meeting<br/><i>Google Calendar</i>"]
+  Doc["SOW, notes, report<br/><i>Google Drive</i>"]
+  Contact["Contact<br/><i>Salesforce</i>"]
+  Employee["Employee<br/><i>SAP SuccessFactors</i>"]
+  Account["Client account<br/><i>Salesforce</i>"]
+  Opp["Engagement<br/><i>Salesforce</i>"]
+  Consultant["Consultant<br/><i>PostgreSQL</i>"]
+  Payment["Payment<br/><i>PostgreSQL</i>"]
+
+  Meeting -- attendee --> Contact
+  Meeting -- attendee --> Employee
+  Doc -- names --> Contact
+  Doc -- names --> Employee
+  Doc -- names client --> Account
+  Contact -- works at --> Account
+  Consultant -- same person --> Employee
+  Consultant -- client list --> Account
+  Opp -- for --> Account
+  Payment -- pays for --> Opp
+```
+
+A person links across systems by email: the same address appears in SAP, in the consultants table, on Salesforce contacts and on calendar invitations.
+
+## Questions to try
+
+Try these on the demo site's **Ask** page. Each answer is spread over several sources.
+
+| Question | Where the parts of the answer are |
+| --- | --- |
+| What is Rosa Delgado's role, and which consultant works with her? | **Salesforce:** Rosa Delgado is the HR Director at Pellow Outdoor Gear.<br/>**Google Calendar:** three meetings with both Rosa and Mateo Silva.<br/>**Google Drive:** the Pellow statement of work names Rosa as client contact and Mateo as consultant.<br/>**SAP SuccessFactors:** Mateo's employee record. |
+| Who are our contacts at Mosswood Hotels, and who attended their kick-off meeting? | **Salesforce:** two contacts, Lena Brooks (COO) and Tom Reyes (HR Manager).<br/>**Google Calendar:** the kick-off on November 25 with Daniel Okafor and Lena Brooks.<br/>**Google Drive:** the kick-off notes list the attendees and say Tom Reyes joins later for the rota rules. |
+| Who at HHM handles the Ardent Logistics account? | **Salesforce:** the opportunity's description says "Consultant: Daniel Okafor".<br/>**Google Calendar:** the intro call with Grace Liu lists Daniel Okafor.<br/>**PostgreSQL:** nothing. Ardent Logistics isn't in any consultant's client list, so the answer has to come from the other two. |
+
+## The dataset
+
+The HHM Consulting data comes from [Nuvindu/sample-ai-agents](https://github.com/Nuvindu/sample-ai-agents) on GitHub, which also describes every record and field.
