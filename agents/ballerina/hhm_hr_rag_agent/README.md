@@ -8,7 +8,7 @@ Answers questions from the source systems directly, with no context engine. A Ba
 
 | Group | Keys |
 | --- | --- |
-| Model provider | `modelProvider` (`"openai"` (default), `"anthropic"` or `"azure"`), `model` (optional; default `gpt-5-mini` for OpenAI, `claude-opus-5-5` for Anthropic) |
+| Model provider | `modelProvider` (`"openai"` (default), `"anthropic"` or `"azure"`), `model` (optional; default `gpt-5.4-mini` for OpenAI, `claude-opus-5-5` for Anthropic) |
 | OpenAI | `openAiApiKey` (required for `openai`; also used for document embeddings with `anthropic`) |
 | Anthropic | `anthropicApiKey` (required for `anthropic`) |
 | Azure OpenAI chat | `azureOpenAiServiceUrl`, `azureOpenAiApiKey`, `azureOpenAiDeploymentId` (required for `azure`), `azureOpenAiApiVersion`, `azureOpenAiApiType` (`"responses"` for reasoning models, as in `hhm_hr_agent`) |

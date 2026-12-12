@@ -16,7 +16,7 @@ isolated function createModelProvider() returns ai:ModelProvider|error {
             if openAiApiKey == "" {
                 return error("openAiApiKey is required when modelProvider is openai");
             }
-            string name = model == "" ? "gpt-5-mini" : model;
+            string name = model == "" ? "gpt-5.4-mini" : model;
             if name !is openai:OPEN_AI_MODEL_NAMES {
                 return error(string `Unsupported OpenAI model: ${name}`);
             }
