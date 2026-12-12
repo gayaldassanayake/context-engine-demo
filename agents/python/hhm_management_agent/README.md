@@ -17,7 +17,7 @@ A Python agent that answers questions from HHM Consulting's context engine over 
 Needs Python 3.11 or later.
 
 ```bash
-cd hhm_management_agent
+cd agents/python/hhm_management_agent
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -48,7 +48,7 @@ To ask a question from the terminal instead of starting the server, run `python 
 
 1. In Agent Manager, create a new agent and build it from this repository: `https://github.com/gayaldassanayake/hhm_agents`.
 2. Set the build details:
-   - **Project path:** `hhm_management_agent`
+   - **Project path:** `agents/python/hhm_management_agent`
    - **Language:** Python 3.11 or later
    - **Start command:** `python main.py`
    - **Port:** `8000`

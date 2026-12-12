@@ -8,9 +8,9 @@ This repo holds assistants for HHM that answer questions across those systems:
 
 | Agent | How it reaches the data |
 | --- | --- |
-| [`hhm_hr_agent`](hhm_ballerina_agents/hhm_hr_agent) | HR assistant. Asks the WSO2 context engine through one MCP tool, `get_context`. Deployed to WSO2 Agent Manager ([guide](DEPLOYING.md)). |
-| [`hhm_hr_rag_agent`](hhm_ballerina_agents/hhm_hr_rag_agent) | HR assistant built without the context engine: a pgvector index of the Drive PDFs plus live read-only tools for Salesforce, PostgreSQL, SuccessFactors and Calendar. |
-| [`hhm_management_agent`](hhm_management_agent) | Practice Management assistant, in Python (LangGraph). Asks the WSO2 context engine over MCP. Deployed to WSO2 Agent Manager. |
+| [`hhm_hr_agent`](agents/ballerina/hhm_hr_agent) | HR assistant. Asks the WSO2 context engine through one MCP tool, `get_context`. Deployed to WSO2 Agent Manager ([guide](DEPLOYING.md)). |
+| [`hhm_hr_rag_agent`](agents/ballerina/hhm_hr_rag_agent) | HR assistant built without the context engine: a pgvector index of the Drive PDFs plus live read-only tools for Salesforce, PostgreSQL, SuccessFactors and Calendar. |
+| [`hhm_management_agent`](agents/python/hhm_management_agent) | Practice Management assistant, in Python (LangGraph). Asks the WSO2 context engine over MCP. Deployed to WSO2 Agent Manager. |
 
 ## The demo
 
@@ -71,13 +71,15 @@ Agents are grouped by language, and every agent exposes the same chat contract.
 
 ```
 .
-├── hhm_ballerina_agents/        Ballerina workspace (Ballerina.toml)
-│   ├── hhm_hr_agent/            HR assistant backed by the context engine
-│   └── hhm_hr_rag_agent/        HR assistant without the context engine
-│       ├── postgres/            Docker compose and setup scripts for the local Postgres
-│       └── tests/               Unit tests
-├── hhm_management_agent/        Practice Management assistant in Python, backed by the context engine
-├── assets/                      Diagrams and deployment screenshots
+├── agents/
+│   ├── ballerina/               Ballerina workspace (Ballerina.toml)
+│   │   ├── hhm_hr_agent/        HR assistant backed by the context engine
+│   │   └── hhm_hr_rag_agent/    HR assistant without the context engine
+│   │       ├── postgres/        Docker compose and setup scripts for the local Postgres
+│   │       └── tests/           Unit tests
+│   └── python/
+│       └── hhm_management_agent/  Practice Management assistant in Python, backed by the context engine
+├── website/static/img/          Diagrams and deployment screenshots
 └── DEPLOYING.md                 Deploying the engine agent to Choreo AI & Agent Management
 ```
 
@@ -105,14 +107,14 @@ Each package reads a `Config.toml` in its own directory. It is gitignored. Keys:
 | `hhm_hr_agent` | `hhmContextEngineUrl`, `hhmContextEngineToken`, `azureOpenAiServiceUrl`, `azureOpenAiApiKey`, `azureOpenAiDeploymentId`, `azureOpenAiApiVersion`, `azureOpenAiApiType`, `chatPort` |
 | `hhm_hr_rag_agent` | The Azure OpenAI keys above, plus `azureEmbeddingDeploymentId`, `azureEmbeddingApiVersion`, `salesforceBaseUrl`, `salesforceClientId`, `salesforceClientSecret`, `postgresHost`, `postgresPort`, `postgresDatabase`, `postgresUser`, `postgresPassword`, `vectorStoreUser`, `vectorStorePassword`, `sfApiHost`, `sfCompanyId`, `sfUsername`, `sfPassword`, `googleCalendarClientId`, `googleCalendarClientSecret`, `googleCalendarRefreshToken`, `calendarId`, `googleDriveClientId`, `googleDriveClientSecret`, `googleDriveRefreshToken`, `driveFolderId`, `chatPort` |
 
-Set up the RAG agent's Postgres first by following [its README](hhm_ballerina_agents/hhm_hr_rag_agent/README.md). Then run each agent from its package directory:
+Set up the RAG agent's Postgres first by following [its README](agents/ballerina/hhm_hr_rag_agent/README.md). Then run each agent from its package directory:
 
 | Agent | Command | Endpoint |
 | --- | --- | --- |
-| Engine agent | `cd hhm_ballerina_agents/hhm_hr_agent && bal run` | `POST http://localhost:8000/chat` |
-| RAG agent | `cd hhm_ballerina_agents/hhm_hr_rag_agent && bal run` | `POST http://localhost:8001/chat` |
+| Engine agent | `cd agents/ballerina/hhm_hr_agent && bal run` | `POST http://localhost:8000/chat` |
+| RAG agent | `cd agents/ballerina/hhm_hr_rag_agent && bal run` | `POST http://localhost:8001/chat` |
 
-The Practice Management agent is configured with environment variables instead of a `Config.toml`. It also serves on port 8000, so set `AGENT_PORT` to run it next to the engine agent. See [its README](hhm_management_agent/README.md) for the variables, how to run it locally and how to deploy it to Agent Manager.
+The Practice Management agent is configured with environment variables instead of a `Config.toml`. It also serves on port 8000, so set `AGENT_PORT` to run it next to the engine agent. See [its README](agents/python/hhm_management_agent/README.md) for the variables, how to run it locally and how to deploy it to Agent Manager.
 
 To run the engine agent in Choreo AI & Agent Management instead, follow [DEPLOYING.md](DEPLOYING.md).
 
@@ -159,7 +161,7 @@ The RAG agent sees whatever ranks in the top 6 for its query and nothing else. I
 
 The correct answer is six engagements: Burdock Garden Centres, Jasper Hardware, Lantern Home Stores, Mainsail Inns, Moorhen Solar and Vetch Builders. Each date is in the engagement's statement of work and again in its interim findings report.
 
-![Example 1: the RAG agent's top 6 passages include three statements of work with other dates; the context engine returns a "scheduled on 2026-12-21" fact for each of the six engagements](assets/example-1-final-presentations.svg)
+![Example 1: the RAG agent's top 6 passages include three statements of work with other dates; the context engine returns a "scheduled on 2026-12-21" fact for each of the six engagements](website/static/img/example-1-final-presentations.svg)
 
 - **RAG agent:** lists two or three engagements and presents them as the full list. The search ranks passages by topic, and every statement of work is written from the same template, so the Foxtail, Pennyroyal and Millrace statements of work (final presentations on December 23, January 4 and January 5) rank alongside the correct ones and take up half the slots.
 - **Context engine agent:** lists all six, each backed by its statement of work.
@@ -170,7 +172,7 @@ The correct answer is six engagements: Burdock Garden Centres, Jasper Hardware, 
 
 The correct answer is two reports: Foxtail Metalworks supply chain review (prepared by Rosalind Zeller) and Quill Removals procurement review (prepared by Cormac Park).
 
-![Example 2: the RAG agent's top 6 passages are dominated by Capstan Grocers documents written by Xavier Pham and Quill Removals meeting notes; the context engine returns "Xavier Vance reviewed" facts for both reports](assets/example-2-reviewer.svg)
+![Example 2: the RAG agent's top 6 passages are dominated by Capstan Grocers documents written by Xavier Pham and Quill Removals meeting notes; the context engine returns "Xavier Vance reviewed" facts for both reports](website/static/img/example-2-reviewer.svg)
 
 - **RAG agent:** sometimes finds only Quill Removals. "Reviewed by Xavier Vance" is a single line at the top of each report. Meanwhile Xavier Pham, a different person, prepared the Capstan Grocers report and wrote its meeting notes, and those passages outrank the Foxtail report. Whether Foxtail makes the top 6 depends on how the agent words its search.
 - **Context engine agent:** returns `Xavier Vance → reviewed → …` for both reports, along with who prepared each one, every time.
