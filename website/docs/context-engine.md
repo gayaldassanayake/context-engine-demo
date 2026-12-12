@@ -3,6 +3,8 @@ title: What is Context Engine?
 sidebar_label: What is Context Engine?
 ---
 
+import {Flow} from '@site/src/components/Diagram';
+
 # What is Context Engine?
 
 The Context Engine reads records and documents from your systems and builds a graph of the relationships in them. Each relationship keeps the passage or row it was taken from. Agents and people ask it questions and get back the relationships that answer them, with that evidence, and, when it can, an answer written from them.
@@ -23,13 +25,17 @@ Rows become statements through a mapping, and documents are read by a language m
 
 ## How a question is answered
 
-```mermaid
-flowchart LR
-  Q(["Question"]) --> G["<b>Ground</b><br/>closest entities,<br/>passages, statements"]
-  G --> T["<b>Traverse</b><br/>spread along<br/>the graph's links"]
-  T --> R["<b>Rank</b><br/>score statements by<br/>weight at both ends"]
-  R --> C["<b>Compile</b><br/>statements, evidence<br/>and an answer"]
-```
+<Flow
+  label="How the engine answers a question"
+  numbered
+  steps={[
+    {title: 'Question', terminal: true},
+    {title: 'Ground', text: 'Closest entities, passages and statements'},
+    {title: 'Traverse', text: "Spread along the graph's links"},
+    {title: 'Rank', text: 'Score statements by weight at both ends'},
+    {title: 'Compile', text: 'Statements, evidence and an answer'},
+  ]}
+/>
 
 A statement between two parts of the question outranks one that only sounds like it. For the Rosa Delgado question, a statement linking Rosa to a consultant gets weight from both "Rosa Delgado" and "consultant".
 

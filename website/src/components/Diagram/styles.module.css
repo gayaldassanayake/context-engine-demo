@@ -1,0 +1,364 @@
+.frame {
+  --ce-accent: var(--ifm-color-primary);
+  --ce-accent-ink: #ffffff;
+  --ce-tint: rgba(196, 51, 0, 0.06);
+  --ce-tint-line: rgba(196, 51, 0, 0.45);
+  --ce-canvas: #ebeef4;
+  --ce-frame-line: #dfe3eb;
+  --ce-line: #d3d8e2;
+  --ce-edge: #7d8599;
+  --ce-shadow: 0 1px 2px rgba(11, 22, 51, 0.05), 0 6px 16px -8px rgba(11, 22, 51, 0.18);
+  --ce-card: var(--ifm-background-surface-color);
+  --ce-flow-color: var(--ce-accent);
+
+  margin: 1.75rem 0 2rem;
+  padding: 1.5rem 1.25rem;
+  background: var(--ce-canvas);
+  border: 1px solid var(--ce-frame-line);
+  border-radius: 18px;
+}
+
+[data-theme='dark'] .frame {
+  --ce-tint: rgba(255, 70, 0, 0.1);
+  --ce-tint-line: rgba(255, 110, 51, 0.55);
+  --ce-canvas: #0a1329;
+  --ce-frame-line: rgba(255, 255, 255, 0.07);
+  --ce-line: rgba(255, 255, 255, 0.13);
+  --ce-edge: #8790aa;
+  --ce-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 18px -10px rgba(0, 0, 0, 0.7);
+}
+
+.neutral {
+  --ce-flow-color: var(--ce-edge);
+}
+
+.flow {
+  display: flex;
+  align-items: stretch;
+}
+
+.step {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.9rem 0.85rem 0.95rem;
+  background: var(--ce-card);
+  border: 1px solid var(--ce-line);
+  border-radius: 14px;
+  box-shadow: inset 0 3px 0 var(--ce-flow-color), var(--ce-shadow);
+}
+
+.badge {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--ce-flow-color);
+  color: var(--ce-accent-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepBody {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.titleOnly {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.stepTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ifm-font-color-base);
+}
+
+.stepText {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ifm-font-color-secondary);
+}
+
+.terminal {
+  flex: none;
+  align-self: center;
+  padding: 0.6rem 1.15rem;
+  background: var(--ce-flow-color);
+  border-color: transparent;
+  border-radius: 999px;
+  box-shadow: var(--ce-shadow);
+}
+
+.terminal .stepTitle {
+  color: var(--ce-accent-ink);
+}
+
+.connector {
+  position: relative;
+  flex: 0 0 1.9rem;
+  display: flex;
+  align-items: center;
+  padding: 0 0.25rem;
+}
+
+.labelled {
+  flex-basis: 7.5rem;
+}
+
+.arrow {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ce-flow-color);
+}
+
+.arrow::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -4px;
+  border-left: 9px solid var(--ce-flow-color);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.connectorLabel {
+  position: absolute;
+  left: 0.3rem;
+  right: 0.3rem;
+  bottom: calc(50% + 0.5rem);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ifm-font-color-secondary);
+}
+
+.graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.node rect {
+  fill: var(--ce-card);
+  stroke: var(--ce-line);
+  stroke-width: 1;
+  filter: drop-shadow(0 3px 6px rgba(11, 22, 51, 0.1));
+}
+
+[data-theme='dark'] .node rect {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+}
+
+.nodeAccent rect {
+  fill: var(--ce-tint);
+  stroke: var(--ce-tint-line);
+  stroke-width: 1.5;
+}
+
+[data-theme='dark'] .nodeAccent rect {
+  fill: #2b1a1c;
+}
+
+.nodeTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  fill: var(--ifm-font-color-base);
+}
+
+.nodeSub {
+  font-size: 11.5px;
+  fill: var(--ifm-font-color-secondary);
+}
+
+.edge line {
+  stroke: var(--ce-edge);
+  stroke-width: 1.5;
+}
+
+.edge polygon {
+  fill: var(--ce-edge);
+}
+
+.dashed line {
+  stroke-dasharray: 5 4;
+}
+
+.edgeLabel rect {
+  fill: var(--ce-canvas);
+  stroke: var(--ce-line);
+  stroke-width: 1;
+}
+
+.edgeLabel text {
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--ifm-font-color-secondary);
+}
+
+.relations,
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  background: var(--ce-card);
+  border: 1px solid var(--ce-line);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ifm-font-color-base);
+}
+
+.chipAccent {
+  background: var(--ce-tint);
+  border-color: var(--ce-tint-line);
+}
+
+.relation {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.relation::after {
+  content: '→' / '';
+  font-size: 0.95rem;
+  color: var(--ce-edge);
+}
+
+.relationDashed::after {
+  content: '⇢' / '';
+}
+
+@media (max-width: 700px) {
+  .frame {
+    padding: 1.25rem 1rem;
+  }
+
+  .flow {
+    flex-direction: column;
+  }
+
+  .step {
+    flex: none;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+
+  .titleOnly {
+    justify-content: center;
+  }
+
+  .connector {
+    flex: none;
+    justify-content: center;
+    height: 2.25rem;
+    padding: 0.3rem 0;
+  }
+
+  .labelled {
+    height: 3rem;
+  }
+
+  .arrow {
+    width: 2px;
+    height: 100%;
+  }
+
+  .arrow::after {
+    right: auto;
+    top: auto;
+    bottom: -2px;
+    left: -4px;
+    border-top: 9px solid var(--ce-flow-color);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 0;
+  }
+
+  .connectorLabel {
+    left: calc(50% + 0.85rem);
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .graph {
+    display: none;
+  }
+
+  .relations {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    list-style: none;
+    padding: 0;
+  }
+
+  .relations > li {
+    margin: 0;
+    padding: 0.7rem 0;
+    border-bottom: 1px dashed var(--ce-line);
+  }
+
+  .relations > li:first-child {
+    padding-top: 0;
+  }
+
+  .relations > li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .relations ul {
+    list-style: none;
+    margin: 0.4rem 0 0 0.85rem;
+    padding: 0 0 0 0.85rem;
+    border-left: 2px solid var(--ce-line);
+  }
+
+  .relations ul li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.5rem;
+    margin: 0;
+    padding: 0.25rem 0;
+  }
+}
