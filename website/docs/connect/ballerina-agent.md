@@ -123,6 +123,8 @@ Give the agent a name; the handle is derived from it. The source is this reposit
 | Branch | `main` |
 | Project path | `/agents/ballerina/hhm_hr_agent` |
 
+The screenshots were taken on a working branch; pick `main`.
+
 ![Agent details](/img/deploy/04-agent-details.jpg)
 
 ![Repository details](/img/deploy/05-repository.jpg)
@@ -201,7 +203,7 @@ Mark the token and the keys as secrets. The form only lets you add a new row onc
 
 ### 7. Try it
 
-Ask a question in **Try it**. Simple questions come back in seconds with their sources. Questions that span many records, like the ones in [Where the context engine helps](../where-the-engine-helps.md), take longer, and the first one after a deploy can fail with `504: upstream request timeout`. Send it again. Each run appears under **Observability → Traces**, including the `get_context` call.
+Ask a question in **Try it**. Simple questions come back in seconds with their sources. Questions that span many records, like the ones in [Where the context engine helps](../where-the-engine-helps.md), take longer. The first call after a deploy is slower while the agent warms up, and the console may show `504: upstream request timeout`. Send the question again. Each run appears under **Observability → Traces**, including the `get_context` call.
 
 ![Try it](/img/deploy/10-try-it.jpg)
 

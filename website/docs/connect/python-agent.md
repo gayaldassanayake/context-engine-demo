@@ -79,6 +79,8 @@ Give the agent a name. The source is this repository, which is public:
 | Branch | `main` |
 | Project path | `/agents/python/hhm_management_agent` |
 
+The screenshots were taken on a working branch; pick `main`.
+
 ![Agent details](/img/deploy/python-01-agent-details.jpg)
 
 ![Repository details](/img/deploy/python-02-repository.jpg)
