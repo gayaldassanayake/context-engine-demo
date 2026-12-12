@@ -4,6 +4,7 @@ title: Ballerina agent
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import {Graph} from '@site/src/components/Diagram';
 
 # Ballerina agent
 
@@ -87,15 +88,28 @@ curl -s localhost:8000/chat -H 'Content-Type: application/json' -d '{
 
 The platform builds the agent from this repository, runs it in a Development environment, and adds an API endpoint, tracing and a chat window.
 
-```mermaid
-flowchart LR
-    GH["GitHub: context-engine-demo<br/>agents/ballerina/hhm_hr_agent"] -->|build| B[Ballerina build]
-    B -->|deploy| D["Agent: POST /chat on 8000"]
-    ENV["Environment variables<br/>BAL_CONFIG_VAR_*"] -.-> D
-    D -->|get_context| E[Context Engine]
-    D --> M[Model provider]
-    U[Try it / API key callers] --> D
-```
+<Graph
+  label="How Agent Manager builds and runs the Ballerina agent"
+  width={740}
+  height={320}
+  nodes={[
+    {id: 'gh', title: 'GitHub repo', sub: ['context-engine-demo', 'agents/ballerina/hhm_hr_agent'], x: 110, y: 45, w: 200},
+    {id: 'build', title: 'Ballerina build', x: 390, y: 45},
+    {id: 'env', title: 'Environment variables', sub: 'BAL_CONFIG_VAR_*', x: 110, y: 165, w: 200},
+    {id: 'agent', title: 'Agent', sub: 'POST /chat on 8000', x: 390, y: 165},
+    {id: 'callers', title: 'Callers', sub: 'Try it or API key', x: 650, y: 165},
+    {id: 'engine', title: 'Context Engine', x: 390, y: 285, accent: true},
+    {id: 'model', title: 'Model provider', x: 650, y: 285},
+  ]}
+  edges={[
+    {from: 'gh', to: 'build', label: 'build'},
+    {from: 'build', to: 'agent', label: 'deploy'},
+    {from: 'env', to: 'agent', dashed: true},
+    {from: 'callers', to: 'agent'},
+    {from: 'agent', to: 'engine', label: 'get_context'},
+    {from: 'agent', to: 'model', out: ['bottom', 45], in: ['left', 0]},
+  ]}
+/>
 
 Before you start, have the engine URL and token and a model key (or Azure deployment) ready.
 

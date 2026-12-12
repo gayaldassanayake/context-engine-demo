@@ -2,6 +2,8 @@
 title: "The scenario: HHM Consulting"
 ---
 
+import {Graph} from '@site/src/components/Diagram';
+
 # The scenario: HHM Consulting
 
 HHM Consulting is a fictional management consulting firm. Its consultants help small and mid-sized businesses, such as Brightline Couriers, Mosswood Hotels and Pellow Outdoor Gear, with strategy, operations, and people and organisation, mostly over online calls. Helena Voss is the managing partner and Anita Shah looks after HR. All names are fictional.
@@ -22,28 +24,33 @@ The engine on the [demo site](https://demo-context-engine.wdt.choreoapps.dev/) h
 
 No source holds a whole story. A client is an account in Salesforce, a name in a statement of work, an entry in a consultant's client list in PostgreSQL, and a company named on a calendar event.
 
-```mermaid
-flowchart LR
-  Meeting["Meeting<br/><i>Google Calendar</i>"]
-  Doc["SOW, notes, report<br/><i>Google Drive</i>"]
-  Contact["Contact<br/><i>Salesforce</i>"]
-  Employee["Employee<br/><i>SAP SuccessFactors</i>"]
-  Account["Client account<br/><i>Salesforce</i>"]
-  Opp["Engagement<br/><i>Salesforce</i>"]
-  Consultant["Consultant<br/><i>PostgreSQL</i>"]
-  Payment["Payment<br/><i>PostgreSQL</i>"]
-
-  Meeting -- attendee --> Contact
-  Meeting -- attendee --> Employee
-  Doc -- names --> Contact
-  Doc -- names --> Employee
-  Doc -- names client --> Account
-  Contact -- works at --> Account
-  Consultant -- same person --> Employee
-  Consultant -- client list --> Account
-  Opp -- for --> Account
-  Payment -- pays for --> Opp
-```
+<Graph
+  label="How the records link across the five sources"
+  width={740}
+  height={400}
+  nodes={[
+    {id: 'meeting', title: 'Meeting', sub: 'Google Calendar', x: 90, y: 255},
+    {id: 'doc', title: 'SOW, notes, report', sub: 'Google Drive', x: 360, y: 255},
+    {id: 'contact', title: 'Contact', sub: 'Salesforce', x: 360, y: 145},
+    {id: 'employee', title: 'Employee', sub: 'SAP SuccessFactors', x: 360, y: 365},
+    {id: 'account', title: 'Client account', sub: 'Salesforce', x: 650, y: 255},
+    {id: 'opp', title: 'Engagement', sub: 'Salesforce', x: 650, y: 145},
+    {id: 'consultant', title: 'Consultant', sub: 'PostgreSQL', x: 650, y: 365},
+    {id: 'payment', title: 'Payment', sub: 'PostgreSQL', x: 650, y: 35},
+  ]}
+  edges={[
+    {from: 'meeting', to: 'contact', label: 'attendee', out: ['right', -8], in: ['bottom', -45]},
+    {from: 'meeting', to: 'employee', label: 'attendee', out: ['right', 8], in: ['top', -45]},
+    {from: 'doc', to: 'contact', label: 'names'},
+    {from: 'doc', to: 'employee', label: 'names'},
+    {from: 'doc', to: 'account', label: 'names client'},
+    {from: 'contact', to: 'account', label: 'works at', out: ['right', 8], in: ['top', -40]},
+    {from: 'consultant', to: 'employee', label: 'same person'},
+    {from: 'consultant', to: 'account', label: 'client list'},
+    {from: 'opp', to: 'account', label: 'for'},
+    {from: 'payment', to: 'opp', label: 'pays for'},
+  ]}
+/>
 
 A person links across systems by email: the same address appears in SAP, in the consultants table, on Salesforce contacts and on calendar invitations.
 

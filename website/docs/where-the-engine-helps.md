@@ -2,6 +2,8 @@
 title: Where the engine helps
 ---
 
+import {Flow} from '@site/src/components/Diagram';
+
 # Where the engine helps
 
 For a question about one record, plain document search often does fine. It falls short when the answer is spread over many similar documents, or when it depends on who did what in a document rather than on what the document is about. The two examples below use only the Google Drive documents of the [HHM Consulting scenario](./scenario.md).
@@ -10,19 +12,20 @@ For a question about one record, plain document search often does fine. It falls
 
 **Plain document search** cuts documents into chunks and keeps the few closest to the question:
 
-```mermaid
-flowchart LR
-  D1["Documents"] -- "chunked and<br/>embedded" --> V["Chunk index"]
-  V -- "closest to<br/>the question" --> T["Top few chunks"]
-```
+<Flow
+  label="Plain document search"
+  tone="neutral"
+  steps={[{title: 'Documents'}, {title: 'Chunk index'}, {title: 'Top few chunks'}]}
+  edges={['chunked and embedded', 'closest to the question']}
+/>
 
 **The Context Engine** turns documents into statements when they arrive, and the question finds statements:
 
-```mermaid
-flowchart LR
-  D2["Documents"] -- "statements<br/>extracted" --> G["Context graph"]
-  G -- "ground, traverse,<br/>rank" --> R["Statements with<br/>their evidence"]
-```
+<Flow
+  label="The Context Engine"
+  steps={[{title: 'Documents'}, {title: 'Context graph'}, {title: 'Statements with their evidence'}]}
+  edges={['statements extracted', 'ground, traverse, rank']}
+/>
 
 Document search ranks passages by how close they are in meaning to the question and keeps the top few. If the answer needs more passages than that, or the right one ranks lower, it is left out, and nothing in the results says so.
 

@@ -3,15 +3,21 @@ slug: /
 title: Overview
 ---
 
+import {Flow} from '@site/src/components/Diagram';
+
 # Context Engine Demo
 
 This site explains the Context Engine and the demo scenario it runs on, and shows how to connect an agent to it. The engine reads records and documents from a fictional consulting firm's systems, links them into a graph, and answers questions with the evidence behind each answer.
 
-```mermaid
-flowchart LR
-  A["<b>1. Read this site</b><br/>the engine and the scenario"] --> B["<b>2. Try the demo site</b><br/>ask, explore, get a token"]
-  B --> C["<b>3. Connect an agent</b><br/>over MCP, locally or<br/>in Agent Manager"]
-```
+<Flow
+  label="How to use this site"
+  numbered
+  steps={[
+    {title: 'Read this site', text: 'The engine and the scenario'},
+    {title: 'Try the demo site', text: 'Ask, explore, get a token'},
+    {title: 'Connect an agent', text: 'Over MCP, locally or in Agent Manager'},
+  ]}
+/>
 
 <a className="button button--primary button--lg" href="https://demo-context-engine.wdt.choreoapps.dev/">Open the demo site</a>
 
