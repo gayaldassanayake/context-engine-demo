@@ -4,7 +4,7 @@ import os
 from dataclasses import dataclass
 
 # The model each provider's key gets when LLM_MODEL is unset.
-DEFAULT_MODELS = {"anthropic": "claude-opus-5-5", "openai": "gpt-5-mini"}
+DEFAULT_MODELS = {"anthropic": "claude-opus-5-5", "openai": "gpt-5.4-mini"}
 
 
 def _env(name: str, default: str | None = None) -> str:

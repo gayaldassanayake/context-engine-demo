@@ -9,7 +9,7 @@ A Python agent that answers questions from HHM Consulting's context engine over 
 | `CONTEXT_ENGINE_MCP_URL` | Yes | The context engine's MCP endpoint, such as `https://<host>/v1/mcp` |
 | `CONTEXT_ENGINE_API_KEY` | Yes | The context engine's API key |
 | `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` | Yes, one of them | The model key. If both are set, Anthropic is used. |
-| `LLM_MODEL` | No | Overrides the model. Defaults to `claude-opus-5-5` (Anthropic) or `gpt-5-mini` (OpenAI). |
+| `LLM_MODEL` | No | Overrides the model. Defaults to `claude-opus-5-5` (Anthropic) or `gpt-5.4-mini` (OpenAI). |
 | `AGENT_PORT` | No | The port to serve on. Defaults to `8000`. |
 
 ## Run it locally
