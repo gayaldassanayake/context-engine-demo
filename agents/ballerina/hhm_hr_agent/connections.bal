@@ -7,7 +7,7 @@ final openai:ModelProvider modelProvider = check new (openAiApiKey, model);
 final mcp:StreamableHttpClient contextEngine = check connectContextEngine();
 
 isolated function connectContextEngine() returns mcp:StreamableHttpClient|error {
-    mcp:StreamableHttpClient engine = check new (hhmContextEngineUrl, protocolMode = "legacy",
+    mcp:StreamableHttpClient engine = check new (hhmContextEngineUrl,
             httpConfig = {auth: {token: hhmContextEngineToken}, timeout: hhmContextEngineTimeout});
     _ = check engine->connect({name: "hhm-hr-agent", version: "1.0.0"});
     return engine;
