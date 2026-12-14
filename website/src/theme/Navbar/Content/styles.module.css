@@ -1,0 +1,14 @@
+.logoZone {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.logoZone :global(.navbar__brand) {
+  min-width: 0;
+}
+
+.logoZone :global(.navbar__title) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

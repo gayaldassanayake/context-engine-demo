@@ -2,29 +2,41 @@
 title: Python agent
 ---
 
+import {Graph} from '@site/src/components/Diagram';
+
 # Python agent
 
 `hhm_management_agent` answers questions from HHM Consulting's Context Engine over MCP. It serves `POST /chat` and `GET /health` on port 8000. The code is in `agents/python/hhm_management_agent`.
 
 ## Before you start
 
+- A copy of this repository:
+
+  ```bash
+  git clone {{repo_url}}.git
+  cd {{github_repo}}
+  ```
+
 - Python 3.11 or later.
-- The engine's MCP URL and an API token, from the Connect page of the [demo site](https://demo-context-engine.wdt.choreoapps.dev/).
+- The engine's MCP URL and an API token, from the demo site's [**Connect → MCP**]({{demo_mcp_url}}) page.
 - An OpenAI or Anthropic API key.
 
-## Environment variables
+## Settings
 
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `CONTEXT_ENGINE_MCP_URL` | Yes | The engine's MCP URL |
-| `CONTEXT_ENGINE_API_KEY` | Yes | The engine's API token, sent as `X-API-Key` |
-| `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` | Yes, one of them | The model key. If both are set, Anthropic is used. |
-| `LLM_MODEL` | No | Overrides the model. Defaults to `claude-opus-5-5` (Anthropic) or `gpt-5-mini` (OpenAI). |
-| `AGENT_PORT` | No | The port to serve on. Defaults to `8000`. |
+The agent reads these environment variables.
 
-:::caution
-`gpt-5-mini` is deprecated for current OpenAI keys. If you use OpenAI, set `LLM_MODEL=gpt-5.4-mini`.
-:::
+| Name | Required | Default | Purpose |
+| --- | --- | --- | --- |
+| `CONTEXT_ENGINE_MCP_URL` | Yes | None | The engine's MCP URL |
+| `CONTEXT_ENGINE_API_KEY` | Yes | None | The engine's API token, sent as `X-API-Key` |
+| `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` | One of them, unless `USE_LLM_PROVIDER` is `true` | None | The model key. If both are set, Anthropic is used. |
+| `LLM_MODEL` | No | `claude-opus-5-5` (Anthropic) or `gpt-5.4-mini` (OpenAI) | The model to use |
+| `USE_LLM_PROVIDER` | No | `false` | Set to `true` to call the model through an Agent Manager LLM provider instead of your own key |
+| `LLM_PROVIDER_URL` | When `USE_LLM_PROVIDER` is `true` | None | The provider's URL. Agent Manager sets it when you attach a provider. |
+| `LLM_PROVIDER_KEY` | When `USE_LLM_PROVIDER` is `true` | None | The provider's key. Agent Manager sets it when you attach a provider. |
+| `ADDITIONAL_GUIDANCE` | No | None | Extra instructions added to the agent's prompt |
+| `AGENT_VERSION` | No | `dev` | A version label returned by `/health` and in each chat response |
+| `AGENT_PORT` | No | `8000` | The port to serve on |
 
 ## Run it locally
 
@@ -36,14 +48,12 @@ pip install -r requirements.txt
 
 export CONTEXT_ENGINE_MCP_URL="<MCP URL from the demo site>"
 export CONTEXT_ENGINE_API_KEY="<engine API token>"
-
 export OPENAI_API_KEY="<key>"
-export LLM_MODEL=gpt-5.4-mini
 
 python main.py
 ```
 
-To use Anthropic instead, set its key and leave `LLM_MODEL` unset:
+To use Anthropic instead, set its key in place of the OpenAI one:
 
 ```bash
 export CONTEXT_ENGINE_MCP_URL="<MCP URL from the demo site>"
@@ -70,33 +80,56 @@ Reuse the same `session_id` to continue a conversation. To ask from the terminal
 
 The platform builds the agent from this repository, runs it in a Development environment, and adds an API endpoint, tracing and a chat window.
 
+<Graph
+  label="How Agent Manager builds and runs the Python agent"
+  width={740}
+  height={320}
+  nodes={[
+    {id: 'gh', title: 'GitHub repo', sub: ['context-engine-demo', 'agents/python/hhm_management_agent'], x: 126, y: 45, w: 232},
+    {id: 'build', title: 'Python build', sub: 'python main.py', x: 390, y: 45},
+    {id: 'env', title: 'Environment variables', sub: 'CONTEXT_ENGINE_*, model key', x: 110, y: 165, w: 200},
+    {id: 'agent', title: 'Agent', sub: 'POST /chat on 8000', x: 390, y: 165},
+    {id: 'callers', title: 'Callers', sub: 'Try it or API key', x: 650, y: 165},
+    {id: 'engine', title: 'Context Engine', x: 390, y: 285, accent: true},
+    {id: 'model', title: 'Model provider', x: 650, y: 285},
+  ]}
+  edges={[
+    {from: 'gh', to: 'build', label: 'build'},
+    {from: 'build', to: 'agent', label: 'deploy'},
+    {from: 'env', to: 'agent', dashed: true},
+    {from: 'callers', to: 'agent'},
+    {from: 'agent', to: 'engine', label: 'get_context'},
+    {from: 'agent', to: 'model', out: ['bottom', 45], in: ['left', 0]},
+  ]}
+/>
+
 Before you start, have the engine URL and token and a model key ready.
 
-### 1. Create a project
+<Steps level={3}>
 
-Projects group agents. Open [Agent Manager](https://console.cloud.choreolabs.com/agent-management) and create a project from **Projects → New project**, or use the one you made for the [Ballerina agent](./ballerina-agent.md#deploy-to-agent-manager).
+### Create a project
 
-### 2. Add a platform-hosted agent from source
+Projects group agents. Open [Agent Manager](https://console.cloud.choreolabs.com/agent-management) and create a project from **Projects → Add project**, or use the one you made for the [Ballerina agent](./ballerina-agent.md#deploy-to-agent-manager).
 
-In the project, add an agent. Choose **Platform-Hosted Agent**, so the platform builds and runs it, and **Source Code** as the source.
+### Add a platform-hosted agent from source
 
-### 3. Point it at the code
+Inside the project, choose **New agent** (**Add Agent or AI Service** while the project is empty), then **Platform-Hosted Agent**, so the platform builds and runs it, and **Source Code** as the source.
 
-Give the agent a name. The source is this repository, which is public:
+### Point it at the code
+
+Give the agent a name; the handle is derived from it. The source is this repository, which is public, so keep **Public repository**:
 
 | Setting | Value |
 | --- | --- |
-| Repository | `https://github.com/gayaldassanayake/context-engine-demo` |
+| Repository | `{{repo_url}}` |
 | Branch | `main` |
 | Project path | `/agents/python/hhm_management_agent` |
-
-The screenshots were taken on a working branch; pick `main`.
 
 ![Agent details](/img/deploy/python-01-agent-details.jpg)
 
 ![Repository details](/img/deploy/python-02-repository.jpg)
 
-### 4. Build type and agent type
+### Build type and agent type
 
 Set the build details:
 
@@ -109,33 +142,38 @@ You don't need to attach an LLM provider or an MCP server. The agent brings its 
 
 ![Build and agent type](/img/deploy/python-03-build-and-type.jpg)
 
-### 5. Configuration
+### Environment variables
 
-Add these environment variables. Mark the keys as secrets. The form only lets you add a new row once the previous one has a value.
+Add these under **Environment Variables**:
 
 | Variable | What it holds | Secret |
 | --- | --- | --- |
 | `CONTEXT_ENGINE_MCP_URL` | The engine's MCP URL | yes |
 | `CONTEXT_ENGINE_API_KEY` | The engine's API token | yes |
 | `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` | Your model key | yes |
-| `LLM_MODEL` | `gpt-5.4-mini` if you use OpenAI | |
+
+To override the model, also set `LLM_MODEL`. To use an Agent Manager LLM provider instead of your own key, set `USE_LLM_PROVIDER=true` and attach the provider to the agent.
+
+Mark the URL, the token and the key as secrets. The form only lets you add a new row once the previous one has a value.
 
 ![Environment variables](/img/deploy/python-04-environment-variables.jpg)
 
-To use an Agent Manager LLM provider instead of your own key, set `USE_LLM_PROVIDER=true` and attach the provider to the agent.
+### Build and deploy
 
-### 6. Build and deploy
-
-**Create and deploy** starts the first build, which takes around five minutes. **Build** lists each build, and its details show the stages and the log. When it completes, the platform deploys it to the Development environment. **Deploy** shows when it is live.
+**Create and deploy** starts the first build from the branch you set. It takes around five minutes. **Agent lifecycle → Build** lists each build, and its details show the stages and the log. When it completes, the platform deploys it to the Development environment.
 
 ![Builds](/img/deploy/python-05-build.jpg)
 
+**Deploy** shows when the environment is live, along with the agent's URL and its runtime settings: CORS on, API key authentication and tracing. Change the environment variables later under **Configurations and Secrets**, then redeploy. After pushing new code, trigger a new build and deploy it.
+
 ![Deployment](/img/deploy/python-06-deploy.jpg)
 
-Change the variables later under **Configurations and Secrets**, then redeploy.
+### Try it
 
-### 7. Try it
-
-Ask a question in **Try it**, such as *Who are our contacts at Mosswood Hotels, and who attended their kick-off meeting?* Each run appears under **Observability → Traces**. To call the agent from outside the console, use the invoke URL on the agent's overview page with an API key from **Security → Credentials**.
+Ask a question in **Try it**, such as `Who are our contacts at Mosswood Hotels, and who attended their kick-off meeting?` Simple questions come back in seconds. Questions that span many records, like the ones in [The engine vs document search](../engine-vs-document-search.md), take longer. The first call after a deploy is slower while the agent warms up, and the console may show `504: upstream request timeout`. Send the question again. Each run appears under **Observability → Traces**, including the `get_context` call.
 
 ![Try it](/img/deploy/python-07-try-it.jpg)
+
+To call the agent from outside the console, use the invoke URL on the agent's overview page with an API key from **Security → Credentials**.
+
+</Steps>

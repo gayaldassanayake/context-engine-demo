@@ -1,28 +1,72 @@
-import {themes as prismThemes} from 'prism-react-renderer';
-import type {Config} from '@docusaurus/types';
+import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import {
+  sharedColorMode,
+  sharedDocsSidebar,
+  sharedNavbarLogo,
+  sharedFooterStyle,
+  sharedFooterCopyright,
+  sharedPrism,
+} from './src/theme-shared/themeConfig';
+import remarkSiteTokens from './src/plugins/siteTokens';
+
+// Where the repo and site live. See MIGRATING.md before changing these.
+const GITHUB_ORG = process.env.GITHUB_ORG ?? 'gayaldassanayake';
+const GITHUB_REPO = process.env.GITHUB_REPO ?? 'context-engine-demo';
+const GITHUB_BRANCH = process.env.GITHUB_BRANCH ?? 'main';
+const SITE_URL = process.env.SITE_URL ?? `https://${GITHUB_ORG}.github.io`;
+const BASE_URL = process.env.BASE_URL ?? `/${GITHUB_REPO}/`;
+
+const REPO_URL = `https://github.com/${GITHUB_ORG}/${GITHUB_REPO}`;
+const DEMO_SITE_URL = 'https://demo-context-engine.wdt.choreoapps.dev/';
+const DEMO_ASK_URL = `${DEMO_SITE_URL}#ask`;
+const DEMO_MCP_URL = `${DEMO_SITE_URL}#mcp`;
+
+const siteTokens = {
+  github_org: GITHUB_ORG,
+  github_repo: GITHUB_REPO,
+  branch: GITHUB_BRANCH,
+  repo_url: REPO_URL,
+  site_url: `${SITE_URL}${BASE_URL}`,
+  demo_site_url: DEMO_SITE_URL,
+  demo_ask_url: DEMO_ASK_URL,
+  demo_mcp_url: DEMO_MCP_URL,
+};
 
 const config: Config = {
-  title: 'Context Engine Demo',
+  title: 'Choreo Context Engine Demo',
   tagline: 'Demo agents for Context Engine',
-  favicon: 'img/choreo-favicon.svg',
+  favicon: 'img/favicon.svg',
 
   future: {
     v4: true,
   },
 
-  url: 'https://gayaldassanayake.github.io',
-  baseUrl: '/context-engine-demo/',
+  url: SITE_URL,
+  baseUrl: BASE_URL,
 
-  organizationName: 'gayaldassanayake',
-  projectName: 'context-engine-demo',
+  customFields: {
+    githubOrg: GITHUB_ORG,
+    githubRepo: GITHUB_REPO,
+    githubBranch: GITHUB_BRANCH,
+    repoUrl: REPO_URL,
+    demoSiteUrl: DEMO_SITE_URL,
+    demoAskUrl: DEMO_ASK_URL,
+    demoMcpUrl: DEMO_MCP_URL,
+  },
+
+  organizationName: GITHUB_ORG,
+  projectName: GITHUB_REPO,
 
   onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
 
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
   },
+
+  plugins: [['./plugins/docusaurus-plugin-markdown-export', { tokens: siteTokens }]],
 
   presets: [
     [
@@ -31,43 +75,34 @@ const config: Config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
+          editUrl: `${REPO_URL}/tree/${GITHUB_BRANCH}/website/`,
+          remarkPlugins: [[remarkSiteTokens, { tokens: siteTokens }]],
         },
         blog: false,
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: ['./src/css/custom.css', './src/css/site.css'],
         },
       } satisfies Preset.Options,
     ],
   ],
 
   themeConfig: {
-    colorMode: {
-      respectPrefersColorScheme: true,
+    colorMode: sharedColorMode,
+    docs: sharedDocsSidebar,
+    tableOfContents: {
+      minHeadingLevel: 2,
+      maxHeadingLevel: 3,
     },
     navbar: {
-      title: 'Context Engine Demo',
-      items: [
-        {
-          href: 'https://demo-context-engine.wdt.choreoapps.dev/',
-          label: 'Demo site',
-          position: 'right',
-        },
-        {
-          href: 'https://github.com/gayaldassanayake/context-engine-demo',
-          label: 'GitHub',
-          position: 'right',
-        },
-      ],
+      title: 'Choreo Context Engine Demo',
+      logo: sharedNavbarLogo,
+      items: [],
     },
     footer: {
-      style: 'dark',
-      copyright: `Copyright © ${new Date().getFullYear()} WSO2 LLC.`,
+      style: sharedFooterStyle,
+      copyright: sharedFooterCopyright,
     },
-    prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
-      additionalLanguages: ['bash', 'toml', 'python'],
-    },
+    prism: sharedPrism,
   } satisfies Preset.ThemeConfig,
 };
 

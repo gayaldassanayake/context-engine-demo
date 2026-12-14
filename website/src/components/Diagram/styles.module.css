@@ -1,14 +1,14 @@
 .frame {
-  --ce-accent: var(--ifm-color-primary);
-  --ce-accent-ink: #ffffff;
-  --ce-tint: rgba(196, 51, 0, 0.06);
-  --ce-tint-line: rgba(196, 51, 0, 0.45);
-  --ce-canvas: #ebeef4;
-  --ce-frame-line: #dfe3eb;
-  --ce-line: #d3d8e2;
-  --ce-edge: #7d8599;
-  --ce-shadow: 0 1px 2px rgba(11, 22, 51, 0.05), 0 6px 16px -8px rgba(11, 22, 51, 0.18);
-  --ce-card: var(--ifm-background-surface-color);
+  --ce-accent: var(--wso2-accent);
+  --ce-ink: var(--wso2-heading-color);
+  --ce-ink-text: var(--ifm-background-color);
+  --ce-tint: color-mix(in srgb, var(--wso2-accent) 8%, var(--ce-card));
+  --ce-tint-line: var(--wso2-accent);
+  --ce-canvas: var(--ifm-background-color);
+  --ce-frame-line: var(--wso2-surface-border);
+  --ce-line: var(--wso2-surface-border);
+  --ce-edge: var(--wso2-text-muted);
+  --ce-card: var(--wso2-well-bg);
   --ce-flow-color: var(--ce-accent);
 
   margin: 1.75rem 0 2rem;
@@ -25,13 +25,8 @@
 }
 
 [data-theme='dark'] .frame {
-  --ce-tint: rgba(255, 70, 0, 0.1);
-  --ce-tint-line: rgba(255, 110, 51, 0.55);
-  --ce-canvas: #0a1329;
-  --ce-frame-line: rgba(255, 255, 255, 0.07);
-  --ce-line: rgba(255, 255, 255, 0.13);
-  --ce-edge: #8790aa;
-  --ce-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 18px -10px rgba(0, 0, 0, 0.7);
+  --ce-canvas: var(--ifm-background-surface-color);
+  --ce-tint: color-mix(in srgb, var(--wso2-accent) 16%, var(--ce-card));
 }
 
 .neutral {
@@ -53,23 +48,14 @@
   padding: 0.9rem 0.85rem 0.95rem;
   background: var(--ce-card);
   border: 1px solid var(--ce-line);
-  border-top: 3px solid var(--ce-flow-color);
-  border-radius: 14px;
-  box-shadow: var(--ce-shadow);
+  border-radius: 18px;
 }
 
 .badge {
   flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background: var(--ce-flow-color);
-  color: var(--ce-accent-ink);
-  font-size: 0.75rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 13px;
+  color: var(--wso2-text-muted);
 }
 
 .stepBody {
@@ -84,17 +70,18 @@
 }
 
 .stepTitle {
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1rem;
+  font-weight: 700;
   line-height: 1.35;
-  color: var(--ifm-font-color-base);
+  color: var(--wso2-heading-color);
   text-wrap: balance;
 }
 
 .stepText {
-  margin-top: 0.25rem;
-  font-size: 0.8rem;
-  line-height: 1.45;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
   color: var(--ifm-font-color-secondary);
   text-wrap: pretty;
 }
@@ -103,14 +90,13 @@
   flex: none;
   align-self: center;
   padding: 0.6rem 1.15rem;
-  background: var(--ce-flow-color);
+  background: var(--ce-ink);
   border: 0;
   border-radius: 999px;
-  box-shadow: var(--ce-shadow);
 }
 
 .terminal .stepTitle {
-  color: var(--ce-accent-ink);
+  color: var(--ce-ink-text);
 }
 
 .connector {
@@ -167,27 +153,19 @@
   fill: var(--ce-card);
   stroke: var(--ce-line);
   stroke-width: 1;
-  filter: drop-shadow(0 3px 6px rgba(11, 22, 51, 0.1));
-}
-
-[data-theme='dark'] .node rect {
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
 }
 
 .nodeAccent rect {
-  fill: #fff1ea;
+  fill: var(--ce-tint);
   stroke: var(--ce-tint-line);
   stroke-width: 1.5;
 }
 
-[data-theme='dark'] .nodeAccent rect {
-  fill: #2c1912;
-}
-
 .nodeTitle {
+  font-family: var(--ifm-heading-font-family);
   font-size: 13.5px;
-  font-weight: 600;
-  fill: var(--ifm-font-color-base);
+  font-weight: 700;
+  fill: var(--wso2-heading-color);
 }
 
 .nodeSub {
@@ -244,18 +222,14 @@
 }
 
 .chipAccent {
-  background: #fff1ea;
+  background: var(--ce-tint);
   border-color: var(--ce-tint-line);
-}
-
-[data-theme='dark'] .chipAccent {
-  background: #2c1912;
 }
 
 .chipTitle {
   font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--ifm-font-color-base);
+  font-weight: 700;
+  color: var(--wso2-heading-color);
 }
 
 .chipSub {
@@ -447,5 +421,111 @@
     gap: 0.3rem 0.5rem;
     margin: 0;
     padding: 0.25rem 0;
+  }
+}
+
+.statement {
+  --st-accent: var(--wso2-accent);
+  --st-tint: color-mix(in srgb, var(--wso2-accent) 8%, var(--ifm-background-color));
+
+  margin: 1.25rem 0 1.5rem;
+  container-type: inline-size;
+}
+
+[data-theme='dark'] .statement {
+  --st-tint: color-mix(in srgb, var(--wso2-accent) 16%, var(--ifm-background-surface-color));
+}
+
+.stmtRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stmtNode {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--wso2-heading-color);
+  background: var(--st-tint);
+  border: 1.5px solid var(--st-accent);
+  border-radius: 10px;
+  overflow-wrap: break-word;
+}
+
+.stmtEdge {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 6rem;
+  padding: 0 0.35rem;
+}
+
+.stmtLabel {
+  padding-bottom: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--wso2-accent-text);
+}
+
+.stmtArrow {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--st-accent);
+}
+
+.stmtArrow::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -4px;
+  border-left: 9px solid var(--st-accent);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+@container (max-width: 460px) {
+  .stmtRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stmtEdge {
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.6rem;
+    padding: 0.2rem 0;
+  }
+
+  .stmtLabel {
+    padding-bottom: 0;
+    white-space: normal;
+  }
+
+  .stmtArrow {
+    width: 2px;
+    height: 2.2rem;
+  }
+
+  .stmtArrow::after {
+    right: auto;
+    top: auto;
+    bottom: -2px;
+    left: -4px;
+    border-top: 9px solid var(--st-accent);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 0;
   }
 }

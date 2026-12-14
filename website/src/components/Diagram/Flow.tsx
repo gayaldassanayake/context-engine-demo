@@ -61,7 +61,7 @@ export default function Flow({
                   lead && i === 0 && styles.lead,
                   !step.text && number === undefined && styles.titleOnly,
                 )}>
-                {number !== undefined && <span className={styles.badge}>{number}</span>}
+                {number !== undefined && <span className={styles.badge}>{String(number).padStart(2, '0')}</span>}
                 <div className={styles.stepBody}>
                   <div className={styles.stepTitle}>{step.title}</div>
                   {step.text && <div className={styles.stepText}>{step.text}</div>}

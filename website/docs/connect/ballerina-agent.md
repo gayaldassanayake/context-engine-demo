@@ -10,23 +10,32 @@ import {Graph} from '@site/src/components/Diagram';
 
 ## Before you start
 
+- A copy of this repository:
+
+  ```bash
+  git clone {{repo_url}}.git
+  cd {{github_repo}}
+  ```
+
 - [Ballerina](https://ballerina.io/downloads/) installed.
-- The engine's MCP URL and an API token, from the Connect page of the [demo site](https://demo-context-engine.wdt.choreoapps.dev/).
+- The engine's MCP URL and an API token, from the demo site's [**Connect → MCP**]({{demo_mcp_url}}) page.
 - An OpenAI API key.
 
-## Configure it
+## Settings
 
-The agent reads `Config.toml` in `agents/ballerina/hhm_hr_agent`. Set the engine and your OpenAI key.
+The agent reads these Ballerina configurables.
 
-| Configurable | Default | Purpose |
-| --- | --- | --- |
-| `hhmContextEngineUrl` | | The engine's MCP URL |
-| `hhmContextEngineToken` | | The engine's API token, sent as `Authorization: Bearer` |
-| `openAiApiKey` | | Your OpenAI API key |
-| `model` | `"gpt-5.4-mini"` | The OpenAI model to use |
-| `chatPort` | `8000` | The port to serve on |
-| `chatTimeout` | `300` | Chat request timeout, in seconds |
-| `hhmContextEngineTimeout` | `120` | Engine call timeout, in seconds |
+| Name | Required | Default | Purpose |
+| --- | --- | --- | --- |
+| `hhmContextEngineUrl` | Yes | None | The engine's MCP URL |
+| `hhmContextEngineToken` | Yes | None | The engine's API token, sent as `Authorization: Bearer` |
+| `openAiApiKey` | Yes | None | Your OpenAI API key |
+| `model` | No | `gpt-5.4-mini` | The OpenAI model to use |
+| `chatPort` | No | `8000` | The port to serve on |
+| `chatTimeout` | No | `300` | Chat request timeout, in seconds |
+| `hhmContextEngineTimeout` | No | `120` | Engine call timeout, in seconds |
+
+Create `Config.toml` in `agents/ballerina/hhm_hr_agent` with the contents below. The repository ignores this file, so your keys stay out of Git. `Config.toml.example` in the same folder lists every setting.
 
 ```toml
 hhmContextEngineUrl = "<MCP URL from the demo site>"
@@ -80,39 +89,39 @@ The platform builds the agent from this repository, runs it in a Development env
 
 Before you start, have the engine URL and token and an OpenAI key ready.
 
-### 1. Create a project
+<Steps level={3}>
 
-Projects group agents. Create one for the HHM agents from **Projects → New project**.
+### Create a project
+
+Projects group agents. Open [Agent Manager](https://console.cloud.choreolabs.com/agent-management) and create one for the HHM agents from **Projects → Add project**.
 
 ![Create a project](/img/deploy/01-create-project.jpg)
 
-### 2. Add a platform-hosted agent from source
+### Add a platform-hosted agent from source
 
-Inside the project, add an agent. Choose **Platform-Hosted Agent**, so the platform builds and runs it, and **Source Code** as the source.
+Inside the project, choose **New agent** (**Add Agent or AI Service** while the project is empty), then **Platform-Hosted Agent**, so the platform builds and runs it, and **Source Code** as the source.
 
 ![Platform-hosted or externally-hosted](/img/deploy/02-add-agent.jpg)
 
 ![Source code or agent catalog](/img/deploy/03-source-type.jpg)
 
-### 3. Point it at the code
+### Point it at the code
 
-Give the agent a name; the handle is derived from it. The source is this repository, which is public:
+Give the agent a name; the handle is derived from it. The source is this repository, which is public, so keep **Public repository**:
 
 | Setting | Value |
 | --- | --- |
-| Repository | `https://github.com/gayaldassanayake/context-engine-demo` |
+| Repository | `{{repo_url}}` |
 | Branch | `main` |
 | Project path | `/agents/ballerina/hhm_hr_agent` |
-
-The screenshots were taken on a working branch; pick `main`.
 
 ![Agent details](/img/deploy/04-agent-details.jpg)
 
 ![Repository details](/img/deploy/05-repository.jpg)
 
-### 4. Build type and agent type
+### Build type and agent type
 
-The package is a Ballerina program. Keep auto instrumentation on: the agent already imports `ballerinax/amp`, which is what the platform's tracing needs.
+Under **Build Details**, choose **Ballerina**; the form starts on Python. Keep auto instrumentation on: the agent already imports `ballerinax/amp`, which is what the platform's tracing needs.
 
 The agent serves the platform's standard chat contract (`POST /chat` on port 8000, `{message, session_id, context}` in, `{response}` out), so it is a **Chat agent**. The default TCP readiness check on 8000 fits.
 
@@ -120,27 +129,27 @@ You don't need to attach an LLM provider or an MCP server. The agent brings its 
 
 ![Build and agent type](/img/deploy/06-build-and-type.jpg)
 
-### 5. Configuration
+### Environment variables
 
-Locally the agent reads `Config.toml`. On the platform, each Ballerina configurable is set by an environment variable named `BAL_CONFIG_VAR_` followed by the configurable's name in upper case. Set these:
+Locally the agent reads `Config.toml`. On the platform, each Ballerina configurable is set by an environment variable named `BAL_CONFIG_VAR_` followed by the configurable's name in upper case. Add these under **Environment Variables**:
 
 | Variable | What it holds | Secret |
 | --- | --- | --- |
 | `BAL_CONFIG_VAR_HHMCONTEXTENGINEURL` | The engine's MCP URL | yes |
 | `BAL_CONFIG_VAR_HHMCONTEXTENGINETOKEN` | The engine's API token | yes |
-| `BAL_CONFIG_VAR_BALLERINA_OBSERVE_TRACINGENABLED` | `true` | |
-| `BAL_CONFIG_VAR_BALLERINA_OBSERVE_TRACINGPROVIDER` | `amp` | |
-| `BAL_CONFIG_VAR_OPENAIAPIKEY` | OpenAI key | yes |
+| `BAL_CONFIG_VAR_BALLERINA_OBSERVE_TRACINGENABLED` | Set to `true` | no |
+| `BAL_CONFIG_VAR_BALLERINA_OBSERVE_TRACINGPROVIDER` | Set to `amp` | no |
+| `BAL_CONFIG_VAR_OPENAIAPIKEY` | Your OpenAI API key | yes |
 
 To override the model, also set `BAL_CONFIG_VAR_MODEL`.
 
-Mark the URL, the token and the keys as secrets. The form only lets you add a new row once the previous one has a value.
+Mark the URL, the token and the key as secrets. The form only lets you add a new row once the previous one has a value.
 
 ![Environment variables](/img/deploy/07-environment-variables.jpg)
 
-### 6. Build and deploy
+### Build and deploy
 
-**Create and deploy** starts the first build from the branch you set. It takes around five minutes, mostly spent resolving Ballerina dependencies. **Build** lists each build, and its details show the stages and the log. When it completes, the platform deploys it to the Development environment.
+**Create and deploy** starts the first build from the branch you set. It takes around five minutes, mostly spent resolving Ballerina dependencies. **Agent lifecycle → Build** lists each build, and its details show the stages and the log. When it completes, the platform deploys it to the Development environment.
 
 ![Builds](/img/deploy/08-build.jpg)
 
@@ -150,10 +159,12 @@ Mark the URL, the token and the keys as secrets. The form only lets you add a ne
 
 ![Deployment](/img/deploy/09-deploy.jpg)
 
-### 7. Try it
+### Try it
 
-Ask a question in **Try it**. Simple questions come back in seconds with their sources. Questions that span many records, like the ones in [Where the engine helps](../where-the-engine-helps.md), take longer. The first call after a deploy is slower while the agent warms up, and the console may show `504: upstream request timeout`. Send the question again. Each run appears under **Observability → Traces**, including the `get_context` call.
+Ask a question in **Try it**, such as `What is Rosa Delgado's role, and which consultant works with her?` Simple questions come back in seconds. Questions that span many records, like the ones in [The engine vs document search](../engine-vs-document-search.md), take longer. The first call after a deploy is slower while the agent warms up, and the console may show `504: upstream request timeout`. Send the question again. Each run appears under **Observability → Traces**, including the `get_context` call.
 
 ![Try it](/img/deploy/10-try-it.jpg)
 
 To call the agent from outside the console, use the invoke URL on the agent's overview page with an API key from **Security → Credentials**.
+
+</Steps>

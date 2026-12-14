@@ -1,0 +1,76 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1rem 0.75rem 1.25rem;
+  color: var(--wso2-heading-color) !important;
+  text-decoration: none !important;
+}
+
+.brandMark {
+  width: 26px;
+  height: 27px;
+  flex-shrink: 0;
+}
+
+.brandTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem 1rem;
+  border-top: 1px solid var(--wso2-surface-border);
+}
+
+.demoBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--wso2-download-bg);
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+
+.demoBtn:hover {
+  filter: brightness(1.08);
+}
+
+.iconRow {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.iconBtn {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--ifm-navbar-link-color) !important;
+  text-decoration: none !important;
+}
+
+.iconBtn:hover {
+  background: var(--ifm-color-emphasis-200);
+}
+
+.toggle {
+  flex-shrink: 0;
+}
