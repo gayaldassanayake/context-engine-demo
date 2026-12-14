@@ -1,18 +1,10 @@
-import ballerinax/ai.azure;
+import ballerinax/ai.openai;
 
-configurable "openai"|"anthropic"|"azure" modelProvider = "openai";
-configurable string openAiApiKey = "";
-configurable string anthropicApiKey = "";
-configurable string model = "";
-configurable string azureOpenAiServiceUrl = "";
-configurable string azureOpenAiApiKey = "";
-configurable string azureOpenAiDeploymentId = "";
-configurable string azureOpenAiApiVersion = "";
-configurable azure:ApiType azureOpenAiApiType = azure:CHAT_COMPLETIONS;
-configurable string azureEmbeddingDeploymentId = "";
-configurable string azureEmbeddingApiVersion = "";
+configurable string openAiApiKey = ?;
+configurable openai:OPEN_AI_MODEL_NAMES model = "gpt-5.4-mini";
 
 configurable int chatPort = 8001;
+configurable decimal chatTimeout = 300;
 
 configurable string salesforceBaseUrl = ?;
 configurable string salesforceClientId = ?;

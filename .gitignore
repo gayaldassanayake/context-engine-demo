@@ -9,3 +9,7 @@ website/node_modules/
 website/build/
 website/.docusaurus/
 .env
+generated/
+trace_enabled.bal
+_agent_chat.bal
+agents/ballerina/hhm_hr_rag_agent/postgres/data/

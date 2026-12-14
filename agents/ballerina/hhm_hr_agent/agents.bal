@@ -11,19 +11,10 @@ You answer questions by consulting the HHM context engine, which holds details a
 clients, engagements, people and contacts, documents, meetings, financial records and policies.
 Always use the available tools to look up current, accurate information before answering.
 If the context engine does not have the information needed to answer, say so clearly instead of guessing.
-Be concise and professional.
-
-Cite your sources. The tool returns numbered evidence items behind each answer. End every answer
-that uses them with a "Sources" list naming what each fact came from, for example:
-- Document: "Interim findings: Brightline Couriers delivery cost review" (prepared by Daniel Okafor)
-- Salesforce opportunity: "Turnstone Hotels: pay and benefits review"
-- Consultant record: Aaron Weber (employee 1190)
-- Calendar event: "Discovery call: Juniper Bakery", November 16, 2026
-Take document titles, record names and dates from the evidence text itself; never invent a source.
-List only evidence you actually used, and skip the list when you found nothing.`
+Be concise and professional.`
     },
-    model = modelProvider_,
-    tools = [hhmContextEngineToolkit]
+    model = modelProvider,
+    tools = [getContext]
 );
 
 service / on new http:Listener(chatPort, timeout = chatTimeout) {

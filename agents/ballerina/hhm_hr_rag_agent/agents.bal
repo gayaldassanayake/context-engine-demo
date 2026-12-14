@@ -1,6 +1,5 @@
 import ballerina/ai;
 import ballerina/http;
-import ballerina/lang.runtime;
 import ballerina/log;
 import ballerinax/amp as _;
 
@@ -12,24 +11,15 @@ You answer questions by consulting HHM's systems through the available tools, wh
 clients, engagements, people and contacts, documents, meetings, financial records and policies.
 Always use the available tools to look up current, accurate information before answering.
 If the tools do not have the information needed to answer, say so clearly instead of guessing.
-Be concise and professional.
-
-Cite your sources. End every answer that uses tool results with a "Sources" list naming what each
-fact came from, for example:
-- Document: "Interim findings: Brightline Couriers delivery cost review" (prepared by Daniel Okafor)
-- Salesforce opportunity: "Turnstone Hotels: pay and benefits review"
-- Consultant record: Aaron Weber (employee 1190)
-- Calendar event: "Discovery call: Juniper Bakery", November 16, 2026
-Take document titles, record names and dates from the tool results themselves; never invent a source.
-List only sources you actually used, and skip the list when you found nothing.`
+Be concise and professional.`
     },
-    model = modelProvider_,
+    model = modelProvider,
     tools = [searchDocuments, querySalesforce, queryPayments, queryEmployees, listCalendarEvents]
 );
 
-service class ChatService {
-    *http:Service;
+listener http:Listener chatListener = new (chatPort, timeout = chatTimeout);
 
+service / on chatListener {
     resource function post chat(@http:Payload ChatRequest request) returns ChatResponse {
         string|ai:Error result = hhmRagAgent.run(request.message, request.session_id);
         if result is ai:Error {
@@ -43,8 +33,4 @@ service class ChatService {
 public function main() returns error? {
     int indexedChunks = check indexDriveDocuments();
     log:printInfo(string `Serving chat with ${indexedChunks} indexed chunks`);
-    http:Listener chatListener = check new (chatPort, timeout = 300);
-    check chatListener.attach(new ChatService(), "/");
-    check chatListener.'start();
-    runtime:registerListener(chatListener);
 }

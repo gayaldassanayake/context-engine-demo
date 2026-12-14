@@ -1,18 +1,14 @@
 # HHM HR RAG Agent
 
-Answers questions from the source systems directly, with no Context Engine. A Ballerina AI agent (OpenAI, Anthropic or Azure OpenAI) serves `POST /chat` on `chatPort` and calls read-only tools: SOQL against Salesforce, SQL against the local Postgres payments database, OData against SAP SuccessFactors, Google Calendar event listing, and retrieval over the Google Drive PDFs, indexed into pgvector in the same Postgres and synced with Drive at startup. It is a baseline for comparing against the Context Engine, so the tools only expose what the source systems themselves hold.
+Answers questions from the source systems directly, with no Context Engine. A Ballerina AI agent (OpenAI) serves `POST /chat` on `chatPort` and calls read-only tools: SOQL against Salesforce, SQL against the local Postgres payments database, OData against SAP SuccessFactors, Google Calendar event listing, and retrieval over the Google Drive PDFs, indexed into pgvector in the same Postgres and synced with Drive at startup. It is a baseline for comparing against the Context Engine, so the tools only expose what the source systems themselves hold.
 
 ## Configuration
 
-`Config.toml` keys (names only):
+Copy `Config.toml.example` to `Config.toml` (gitignored) and fill in the values. Keys (names only):
 
 | Group | Keys |
 | --- | --- |
-| Model provider | `modelProvider` (`"openai"` (default), `"anthropic"` or `"azure"`), `model` (optional; default `gpt-5.4-mini` for OpenAI, `claude-opus-5-5` for Anthropic) |
-| OpenAI | `openAiApiKey` (required for `openai`; also used for document embeddings with `anthropic`) |
-| Anthropic | `anthropicApiKey` (required for `anthropic`) |
-| Azure OpenAI chat | `azureOpenAiServiceUrl`, `azureOpenAiApiKey`, `azureOpenAiDeploymentId` (required for `azure`), `azureOpenAiApiVersion`, `azureOpenAiApiType` (`"responses"` for reasoning models, as in `hhm_hr_agent`) |
-| Azure OpenAI embeddings | `azureEmbeddingDeploymentId` (required for `azure`), `azureEmbeddingApiVersion` |
+| OpenAI | `openAiApiKey` (required; used for the model and for document embeddings), `model` (optional; default `gpt-5.4-mini`) |
 | Postgres | `postgresHost`, `postgresPort`, `postgresDatabase`, `postgresUser`, `postgresPassword` |
 | Vector store (role `hhm_indexer`, schema `rag`) | `vectorStoreUser` (default `hhm_indexer`), `vectorStorePassword` |
 | Salesforce | `salesforceBaseUrl`, `salesforceClientId`, `salesforceClientSecret` |
@@ -21,10 +17,19 @@ Answers questions from the source systems directly, with no Context Engine. A Ba
 | Google Drive | `googleDriveClientId`, `googleDriveClientSecret`, `googleDriveRefreshToken`, `driveFolderId` |
 | Service | `chatPort` |
 
-Embeddings: with `azure` the Azure embedding deployment is used; with `openai` or `anthropic` the agent calls OpenAI `text-embedding-3-small` with `openAiApiKey`, since Anthropic has no embeddings API. The index is built with `text-embedding-3-small` (1536 dimensions) from either source, so it stays valid when switching between them as long as the Azure deployment is that model. A different embedding model needs `DROP SCHEMA rag CASCADE` and a re-index (see below).
+Embeddings: the agent calls OpenAI `text-embedding-3-small` (1536 dimensions) with `openAiApiKey`. A different embedding model needs `DROP SCHEMA rag CASCADE` and a re-index (see below).
 
-Every test, including the ungrouped ones, needs a full `Config.toml` and the local Postgres running, because the clients are initialised at module load.
+Every test, including the ungrouped ones, needs a full `tests/Config.toml` (also gitignored; same keys as `Config.toml`) and the local Postgres running, because the clients are initialised at module load.
 
+
+## Model provider
+
+The agent uses OpenAI through [`ballerinax/ai.openai`](https://central.ballerina.io/ballerinax/ai.openai/latest), with the model set by `model` in `Config.toml` (default `gpt-5.4-mini`). To use another provider, change `modelProvider` in `connections.bal`:
+
+- **WSO2 default model provider:** `ai:getDefaultModelProvider()` needs no API key of your own. In VS Code, run **Ballerina: Configure default WSO2 model provider**, which adds `[ballerina.ai.wso2ProviderConfig]` to `Config.toml`.
+- **Other providers:** [`ballerinax/ai.anthropic`](https://central.ballerina.io/ballerinax/ai.anthropic/latest), [`ballerinax/ai.azure`](https://central.ballerina.io/ballerinax/ai.azure/latest), [`ballerinax/ai.ollama`](https://central.ballerina.io/ballerinax/ai.ollama/latest), [`ballerinax/ai.mistral`](https://central.ballerina.io/ballerinax/ai.mistral/latest) and [`ballerinax/ai.deepseek`](https://central.ballerina.io/ballerinax/ai.deepseek/latest). Each provides a `ModelProvider` you can use in place of the OpenAI one.
+
+Document embeddings use `embeddingProvider`, also in `connections.bal`; `ai:getDefaultEmbeddingProvider()` is the WSO2 default equivalent. Changing the embedding model needs a re-index (see Embeddings above).
 
 ## Local Postgres
 
@@ -63,7 +68,3 @@ bal run
 ```
 
 Syncs the Drive PDFs into the vector store, then serves `POST http://localhost:8001/chat`. On each start the agent lists the PDFs in the Drive folder tree and compares them with `rag.indexed_files`: new files are indexed, files whose modified time, name or folder changed are re-indexed, files gone from Drive are removed, and the rest are skipped. A file is recorded only after its chunks are stored, so a PDF that fails is skipped with a warning and retried on the next start. Up to 4 PDFs are indexed concurrently, each embedded in one batch. The log ends the sync with `Synced documents: N added, N updated, N removed, N unchanged, N failed (M chunks total)`. If Drive cannot be listed, the agent serves the existing index with a warning; with an empty index it fails to start. Needs the Drive settings in `Config.toml` and the vector store setup above.
-
-## Id linking findings
-
-The link SQL had 741 statements: 150 Account id swaps in `transactions`, 150 in `consultants.client_ids`, and 441 Opportunity id swaps. After applying it, no placeholder ids remain (0 rows in `transactions` with a placeholder client or opportunity id, 0 `consultants.client_ids` entries with a placeholder). Org check (`postgres/check_org_duplicates.py`): the org holds exactly 150 Accounts matching the dataset's 150 names, with 0 duplicate Account names, 0 duplicate Opportunity names within an Account, and 441 Opportunities with 441 distinct names (0 collisions across Accounts). The link SQL is therefore unambiguous.

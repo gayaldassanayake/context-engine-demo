@@ -2,8 +2,6 @@
 title: Ballerina agent
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 import {Graph} from '@site/src/components/Diagram';
 
 # Ballerina agent
@@ -14,58 +12,27 @@ import {Graph} from '@site/src/components/Diagram';
 
 - [Ballerina](https://ballerina.io/downloads/) installed.
 - The engine's MCP URL and an API token, from the Connect page of the [demo site](https://demo-context-engine.wdt.choreoapps.dev/).
-- A key for OpenAI or Anthropic, or an Azure OpenAI chat deployment.
+- An OpenAI API key.
 
 ## Configure it
 
-The agent reads `Config.toml` in `agents/ballerina/hhm_hr_agent`. Set the engine and pick a model provider.
+The agent reads `Config.toml` in `agents/ballerina/hhm_hr_agent`. Set the engine and your OpenAI key.
 
 | Configurable | Default | Purpose |
 | --- | --- | --- |
 | `hhmContextEngineUrl` | | The engine's MCP URL |
 | `hhmContextEngineToken` | | The engine's API token, sent as `Authorization: Bearer` |
-| `modelProvider` | `"openai"` | `"openai"`, `"anthropic"` or `"azure"` |
-| `model` | | Optional model override. Defaults to `gpt-5.4-mini` (OpenAI) or `claude-opus-5-5` (Anthropic). |
+| `openAiApiKey` | | Your OpenAI API key |
+| `model` | `"gpt-5.4-mini"` | The OpenAI model to use |
 | `chatPort` | `8000` | The port to serve on |
 | `chatTimeout` | `300` | Chat request timeout, in seconds |
 | `hhmContextEngineTimeout` | `120` | Engine call timeout, in seconds |
 
-<Tabs>
-<TabItem value="openai" label="OpenAI" default>
-
 ```toml
 hhmContextEngineUrl = "<MCP URL from the demo site>"
 hhmContextEngineToken = "<engine API token>"
-modelProvider = "openai"
 openAiApiKey = "<key>"
 ```
-
-</TabItem>
-<TabItem value="anthropic" label="Anthropic">
-
-```toml
-hhmContextEngineUrl = "<MCP URL from the demo site>"
-hhmContextEngineToken = "<engine API token>"
-modelProvider = "anthropic"
-anthropicApiKey = "<key>"
-```
-
-</TabItem>
-<TabItem value="azure" label="Azure OpenAI">
-
-```toml
-hhmContextEngineUrl = "<MCP URL from the demo site>"
-hhmContextEngineToken = "<engine API token>"
-modelProvider = "azure"
-azureOpenAiServiceUrl = "https://<resource>.openai.azure.com/openai"
-azureOpenAiApiKey = "<key>"
-azureOpenAiDeploymentId = "<chat deployment name>"
-azureOpenAiApiVersion = "2025-04-01-preview"
-azureOpenAiApiType = "responses"   # for reasoning models; leave it out otherwise
-```
-
-</TabItem>
-</Tabs>
 
 ## Run it locally
 
@@ -111,7 +78,7 @@ The platform builds the agent from this repository, runs it in a Development env
   ]}
 />
 
-Before you start, have the engine URL and token and a model key (or Azure deployment) ready.
+Before you start, have the engine URL and token and an OpenAI key ready.
 
 ### 1. Create a project
 
@@ -155,7 +122,7 @@ You don't need to attach an LLM provider or an MCP server. The agent brings its 
 
 ### 5. Configuration
 
-Locally the agent reads `Config.toml`. On the platform, each Ballerina configurable is set by an environment variable named `BAL_CONFIG_VAR_` followed by the configurable's name in upper case. Set these for every provider:
+Locally the agent reads `Config.toml`. On the platform, each Ballerina configurable is set by an environment variable named `BAL_CONFIG_VAR_` followed by the configurable's name in upper case. Set these:
 
 | Variable | What it holds | Secret |
 | --- | --- | --- |
@@ -163,39 +130,7 @@ Locally the agent reads `Config.toml`. On the platform, each Ballerina configura
 | `BAL_CONFIG_VAR_HHMCONTEXTENGINETOKEN` | The engine's API token | yes |
 | `BAL_CONFIG_VAR_BALLERINA_OBSERVE_TRACINGENABLED` | `true` | |
 | `BAL_CONFIG_VAR_BALLERINA_OBSERVE_TRACINGPROVIDER` | `amp` | |
-
-Then add the variables for your provider:
-
-<Tabs>
-<TabItem value="openai" label="OpenAI" default>
-
-| Variable | What it holds | Secret |
-| --- | --- | --- |
-| `BAL_CONFIG_VAR_MODELPROVIDER` | `openai` | |
 | `BAL_CONFIG_VAR_OPENAIAPIKEY` | OpenAI key | yes |
-
-</TabItem>
-<TabItem value="anthropic" label="Anthropic">
-
-| Variable | What it holds | Secret |
-| --- | --- | --- |
-| `BAL_CONFIG_VAR_MODELPROVIDER` | `anthropic` | |
-| `BAL_CONFIG_VAR_ANTHROPICAPIKEY` | Anthropic key | yes |
-
-</TabItem>
-<TabItem value="azure" label="Azure OpenAI">
-
-| Variable | What it holds | Secret |
-| --- | --- | --- |
-| `BAL_CONFIG_VAR_MODELPROVIDER` | `azure` | |
-| `BAL_CONFIG_VAR_AZUREOPENAISERVICEURL` | `https://<resource>.openai.azure.com/openai` | |
-| `BAL_CONFIG_VAR_AZUREOPENAIAPIKEY` | Azure OpenAI key | yes |
-| `BAL_CONFIG_VAR_AZUREOPENAIDEPLOYMENTID` | Chat deployment name | |
-| `BAL_CONFIG_VAR_AZUREOPENAIAPIVERSION` | API version, for example `2025-04-01-preview` | |
-| `BAL_CONFIG_VAR_AZUREOPENAIAPITYPE` | `responses` for reasoning models; leave it out otherwise | |
-
-</TabItem>
-</Tabs>
 
 To override the model, also set `BAL_CONFIG_VAR_MODEL`.
 

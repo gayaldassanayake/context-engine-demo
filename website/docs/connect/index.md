@@ -22,7 +22,7 @@ Get both from the **Connect** page of the [demo site](https://demo-context-engin
 
 The Ballerina agent sends the token as `Authorization: Bearer <token>`. The Python agent sends it as `X-API-Key`. You only supply the token.
 
-You also need a key for a model provider. The Ballerina agent supports OpenAI, Anthropic and Azure OpenAI. The Python agent supports OpenAI and Anthropic.
+You also need a key for a model provider. The Ballerina agent supports OpenAI. The Python agent supports OpenAI and Anthropic.
 
 ## The chat contract
 
