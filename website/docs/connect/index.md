@@ -19,7 +19,7 @@ Both agents call the engine over MCP, with one tool: `get_context`. The model de
 - The engine's MCP URL and an API token, from the demo site's [**Connect → MCP**]({{demo_mcp_url}}) page.
 - An OpenAI API key.
 
-Both agents send the token as `Authorization: Bearer <token>`. You only supply the token.
+The Choreo Agent sends the token as `Authorization: Bearer <token>`. The Python Agent sends it as `X-API-Key`. You only supply the token.
 
 ## The chat contract
 

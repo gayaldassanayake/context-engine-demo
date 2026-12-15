@@ -67,8 +67,8 @@ def long_date(day: date) -> str:
 async def load_engine_tools(cfg: Config) -> list[Any]:
     """Discover the context engine's tools over MCP.
 
-    The engine sits behind the API Platform gateway, which checks the key sent
-    as an ``Authorization: Bearer`` token. Each tool call opens its own session, so the agent
+    The engine sits behind the API Platform gateway, which checks the key in an
+    ``X-API-Key`` header. Each tool call opens its own session, so the agent
     holds no connection between turns.
     """
     client = MultiServerMCPClient(
@@ -76,7 +76,7 @@ async def load_engine_tools(cfg: Config) -> list[Any]:
             "context-engine": {
                 "url": cfg.engine_url,
                 "transport": "streamable_http",
-                "headers": {"Authorization": f"Bearer {cfg.engine_api_key}"},
+                "headers": {"X-API-Key": cfg.engine_api_key},
             }
         }
     )
