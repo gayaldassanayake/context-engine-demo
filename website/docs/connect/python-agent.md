@@ -28,7 +28,7 @@ The agent reads these environment variables.
 | Name | Required | Default | Purpose |
 | --- | --- | --- | --- |
 | `CONTEXT_ENGINE_MCP_URL` | Yes | None | The engine's MCP URL |
-| `CONTEXT_ENGINE_API_KEY` | Yes | None | The engine's API token, sent as `X-API-Key` |
+| `CONTEXT_ENGINE_API_KEY` | Yes | None | The engine's API token, sent as `Authorization: Bearer` |
 | `OPENAI_API_KEY` | Yes, unless `USE_LLM_PROVIDER` is `true` | None | Your OpenAI API key |
 | `LLM_MODEL` | No | `gpt-5.4-mini` | The OpenAI model to use |
 | `USE_LLM_PROVIDER` | No | `false` | Set to `true` to call the model through a Choreo AI & Agent Management LLM provider instead of your own key |
