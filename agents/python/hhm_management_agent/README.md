@@ -44,9 +44,9 @@ Reuse the same `session_id` to continue a conversation.
 
 To ask a question from the terminal instead of starting the server, run `python cli.py "<question>"`. Run `python cli.py` with no question to start a chat.
 
-## Run it in Choreo AI & Agent Management
+## Run it in Choreo Cloud
 
-1. In Choreo AI & Agent Management, create a new agent and build it from this repository: `https://github.com/gayaldassanayake/context-engine-demo`.
+1. In Choreo Cloud, create a new agent and build it from this repository: `https://github.com/gayaldassanayake/context-engine-demo`.
 2. Set the build details:
    - **Project path:** `agents/python/hhm_management_agent`
    - **Language:** Python 3.11 or later
@@ -55,6 +55,6 @@ To ask a question from the terminal instead of starting the server, run `python 
    - **Interface:** the chat interface (`POST /chat`)
 3. Add the environment variables from the table above: `CONTEXT_ENGINE_MCP_URL`, `CONTEXT_ENGINE_API_KEY` and `OPENAI_API_KEY`. Store the keys as secrets.
 4. Build and deploy the agent.
-5. When the deployment is running, open the agent's chat in Choreo AI & Agent Management and ask a question, such as *How much did clients pay us in November 2026?*
+5. When the deployment is running, open the agent's chat in Choreo Cloud and ask a question, such as *How much did clients pay us in November 2026?*
 
-To use a Choreo AI & Agent Management LLM provider instead of your own model key, set `USE_LLM_PROVIDER=true` and attach the provider to the agent. Choreo AI & Agent Management then injects `LLM_PROVIDER_URL` and `LLM_PROVIDER_KEY`.
+To use a Choreo Cloud LLM provider instead of your own model key, set `USE_LLM_PROVIDER=true` and attach the provider to the agent. Choreo Cloud then injects `LLM_PROVIDER_URL` and `LLM_PROVIDER_KEY`.

@@ -1,10 +1,10 @@
 ---
-title: Choreo Agent
+title: Choreo Labs Agent
 ---
 
 import {Graph} from '@site/src/components/Diagram';
 
-# Choreo Agent
+# Choreo Labs Agent
 
 `hhm_hr_agent` is an agent written using the [Choreo Agent Builder](https://choreolabs.com/agent-builder/). It answers questions from HHM Consulting's Context Engine over MCP. It serves `POST /chat` on port 8000. The code is in `agents/choreo/hhm_hr_agent`.
 
@@ -60,12 +60,12 @@ curl -s localhost:8000/chat -H 'Content-Type: application/json' -d '{
 }'
 ```
 
-## Deploy to Choreo AI & Agent Management
+## Deploy to Choreo Cloud
 
 The platform builds the agent from this repository, runs it in a Development environment, and adds an API endpoint, tracing and a chat window.
 
 <Graph
-  label="How Choreo AI & Agent Management builds and runs the Choreo Agent"
+  label="How Choreo Cloud builds and runs the Choreo Labs Agent"
   width={740}
   height={320}
   nodes={[
@@ -93,7 +93,7 @@ Have the engine URL, the token and an OpenAI key ready before you start.
 
 ### Create a project
 
-Projects group agents. Open [Choreo AI & Agent Management](https://console.cloud.choreolabs.com/agent-management) and create one for the HHM agents from **Projects → Add project**.
+Projects group agents. Open [Choreo Cloud](https://console.cloud.choreolabs.com/agent-management) and create one for the HHM agents from **Projects → Add project**.
 
 ![Create a project](/img/deploy/01-create-project.jpg)
 

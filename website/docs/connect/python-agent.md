@@ -31,9 +31,9 @@ The agent reads these environment variables.
 | `CONTEXT_ENGINE_API_KEY` | Yes | None | The engine's API token, sent as `Authorization: Bearer` |
 | `OPENAI_API_KEY` | Yes, unless `USE_LLM_PROVIDER` is `true` | None | Your OpenAI API key |
 | `LLM_MODEL` | No | `gpt-5.4-mini` | The OpenAI model to use |
-| `USE_LLM_PROVIDER` | No | `false` | Set to `true` to call the model through a Choreo AI & Agent Management LLM provider instead of your own key |
-| `LLM_PROVIDER_URL` | When `USE_LLM_PROVIDER` is `true` | None | The provider's URL. Choreo AI & Agent Management sets it when you attach a provider. |
-| `LLM_PROVIDER_KEY` | When `USE_LLM_PROVIDER` is `true` | None | The provider's key. Choreo AI & Agent Management sets it when you attach a provider. |
+| `USE_LLM_PROVIDER` | No | `false` | Set to `true` to call the model through a Choreo Cloud LLM provider instead of your own key |
+| `LLM_PROVIDER_URL` | When `USE_LLM_PROVIDER` is `true` | None | The provider's URL. Choreo Cloud sets it when you attach a provider. |
+| `LLM_PROVIDER_KEY` | When `USE_LLM_PROVIDER` is `true` | None | The provider's key. Choreo Cloud sets it when you attach a provider. |
 | `ADDITIONAL_GUIDANCE` | No | None | Extra instructions added to the agent's prompt |
 | `AGENT_VERSION` | No | `dev` | A version label returned by `/health` and in each chat response |
 | `AGENT_PORT` | No | `8000` | The port to serve on |
@@ -66,12 +66,12 @@ curl -s localhost:8000/chat -H 'Content-Type: application/json' -d '{
 
 Reuse the same `session_id` to continue a conversation. To ask from the terminal instead, run `python cli.py "<question>"`. Run `python cli.py` with no question to start a chat.
 
-## Deploy to Choreo AI & Agent Management
+## Deploy to Choreo Cloud
 
 The platform builds the agent from this repository, runs it in a Development environment, and adds an API endpoint, tracing and a chat window.
 
 <Graph
-  label="How Choreo AI & Agent Management builds and runs the Python Agent"
+  label="How Choreo Cloud builds and runs the Python Agent"
   width={740}
   height={320}
   nodes={[
@@ -99,7 +99,7 @@ Have the engine URL, the token and a model key ready before you start.
 
 ### Create a project
 
-Projects group agents. Open [Choreo AI & Agent Management](https://console.cloud.choreolabs.com/agent-management) and create a project from **Projects → Add project**, or use the one you made for the [Choreo Agent](./choreo-agent.md#deploy-to-choreo-ai--agent-management).
+Projects group agents. Open [Choreo Cloud](https://console.cloud.choreolabs.com/agent-management) and create a project from **Projects → Add project**, or use the one you made for the [Choreo Labs Agent](./choreo-labs-agent.md#deploy-to-choreo-cloud).
 
 ### Add a platform-hosted agent from source
 
@@ -142,7 +142,7 @@ Add these under **Environment Variables**:
 | `CONTEXT_ENGINE_API_KEY` | The engine's API token | yes |
 | `OPENAI_API_KEY` | Your OpenAI API key | yes |
 
-To override the model, also set `LLM_MODEL`. To use a Choreo AI & Agent Management LLM provider instead of your own key, set `USE_LLM_PROVIDER=true` and attach the provider to the agent.
+To override the model, also set `LLM_MODEL`. To use a Choreo Cloud LLM provider instead of your own key, set `USE_LLM_PROVIDER=true` and attach the provider to the agent.
 
 Mark the URL, the token and the key as secrets. The form only lets you add a new row once the previous one has a value.
 

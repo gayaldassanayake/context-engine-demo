@@ -1,15 +1,15 @@
 ---
 title: Connect Your Agent
-description: Run one of the two HHM Consulting agents against the Context Engine, then deploy it to Choreo AI & Agent Management.
+description: Run one of the two HHM Consulting agents against the Context Engine, then deploy it to Choreo Cloud.
 ---
 
 # Connect Your Agent
 
-[This repo]({{repo_url}}) has two agents that answer HHM Consulting questions through the Context Engine. Pick the one in your language, run it, and deploy it to Choreo AI & Agent Management.
+[This repo]({{repo_url}}) has two agents that answer HHM Consulting questions through the Context Engine. Pick the one in your language, run it, and deploy it to Choreo Cloud.
 
 | Agent | Language | Guide |
 | --- | --- | --- |
-| `hhm_hr_agent` | Ballerina | [Choreo Agent](choreo-agent.md) |
+| `hhm_hr_agent` | Ballerina | [Choreo Labs Agent](choreo-labs-agent.md) |
 | `hhm_management_agent` | Python | [Python Agent](python-agent.md) |
 
 Both agents call the engine over MCP, with one tool: `get_context`. The model decides when to call it and writes the answer from what comes back.
@@ -20,6 +20,10 @@ Both agents call the engine over MCP, with one tool: `get_context`. The model de
 - An OpenAI API key.
 
 Both agents send the token as `Authorization: Bearer <token>`. You only supply the token.
+
+On the MCP page, name the token, choose when it expires and select **Create token**. The page also shows the server URL.
+
+![The demo site's MCP page](/img/demo/mcp-page.png)
 
 ## The chat contract
 
@@ -35,6 +39,6 @@ curl -s localhost:8000/chat -H 'Content-Type: application/json' -d '{
 
 The reply carries the answer in `response`. Reuse a `session_id` to continue a conversation.
 
-## Choreo AI & Agent Management
+## Choreo Cloud
 
-Anyone can sign up for [Choreo AI & Agent Management](https://console.cloud.choreolabs.com/agent-management). It builds an agent from this repository, runs it, and adds an API endpoint, tracing and a chat window. Each guide ends with the deployment steps.
+Anyone can sign up for [Choreo Cloud](https://console.cloud.choreolabs.com/agent-management). It builds an agent from this repository, runs it, and adds an API endpoint, tracing and a chat window. Each guide ends with the deployment steps.

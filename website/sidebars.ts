@@ -19,7 +19,7 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           label: 'Connect Your Agent',
           link: {type: 'doc', id: 'connect/index'},
-          items: ['connect/choreo-agent', 'connect/python-agent'],
+          items: ['connect/choreo-labs-agent', 'connect/python-agent'],
         },
       ],
     },

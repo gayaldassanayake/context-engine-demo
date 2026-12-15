@@ -11,15 +11,6 @@ HHM Consulting is a fictional management consulting firm. Its consultants help s
 
 The demo uses this firm's records, which live in five sources. A [Context Engine](./context-engine.md) has read all five, so you can ask questions across them on the [demo site]({{demo_site_url}}).
 
-## What the demo offers
-
-| Feature | What you can do |
-| --- | --- |
-| **Query** | Ask a question and get the statements that answer it, with evidence, and an answer written from them, if you ask for one |
-| **Check** | Open the evidence behind any statement, and see the trace of what an answer used |
-| **Explore** | Browse the graph, an entity's relationships, and each source's records |
-| **Use it from** | MCP (one tool, `get_context`), a REST API, and the demo site |
-
 ## The five sources
 
 | Source | What it holds |
@@ -75,3 +66,55 @@ Try these on the demo site's [**Ask**]({{demo_ask_url}}) page. Each answer is sp
 | `Who at HHM handles the Ardent Logistics account?` | **Salesforce:** the opportunity's description says "Consultant: Daniel Okafor".<br/>**Google Calendar:** the intro call with Grace Liu lists Daniel Okafor.<br/>**PostgreSQL:** nothing. Ardent Logistics isn't in any consultant's client list, so the answer has to come from the other two. |
 
 To see why plain document search misses answers like these, read [the engine vs document search](./engine-vs-document-search.md). To ask the questions yourself, use the [demo site]({{demo_site_url}}).
+
+## What the demo offers
+
+| Feature | What you can do |
+| --- | --- |
+| [**Ask**](#ask) | Ask a question and get the statements that answer it, each with its evidence, and an answer written from them, if you ask for one |
+| [**Check**](#check) | See which entities and links an answer used, highlighted on the whole graph |
+| [**Graph**](#graph) | Browse the graph and an entity's relationships, and open the evidence and provenance behind any relationship |
+| [**Sources**](#sources) | Browse each source's records |
+| [**API and MCP**](#api-and-mcp) | Use the engine from your own code over a REST API, or from an agent over MCP with one tool, `get_context` |
+
+### Ask
+
+Type a question, or pick one under **Try a question**. The answer comes first, written from the statements the engine found.
+
+![An answer on the Ask page](/img/demo/ask-answer.png)
+
+**Statements** lists those facts, each with the sources it came from. **Sources** shows the passages and rows themselves, with the file or record they belong to.
+
+![The statements behind the answer](/img/demo/ask-statements.png)
+
+![The sources behind the statements](/img/demo/ask-sources.png)
+
+### Check
+
+**See in graph** highlights the answer's statements on the whole graph, so you can see which entities and links it used.
+
+![An answer's statements highlighted in the graph](/img/demo/graph-answer-subgraph-close.jpg)
+
+### Graph
+
+The **Graph** page shows every entity the engine has found, with filters by type and source.
+
+![The whole graph](/img/demo/graph-overview.jpg)
+
+Select an entity to see its neighbours and the passages that mention it.
+
+![Pellow Outdoor Gear and its relationships](/img/demo/graph-entity-pellow.jpg)
+
+Select a relationship to see where it came from: the source, the record, its version and the passage.
+
+![The evidence and provenance behind a relationship](/img/demo/graph-evidence-provenance.jpg)
+
+### Sources
+
+**Sources** shows each connected system, how many records it holds and when the engine last read it. **Browse** opens its records.
+
+![The Sources page](/img/demo/sources-overview.png)
+
+### API and MCP
+
+The **API** and **MCP** pages create a token and show how to call the engine with it. See [Connect Your Agent](./connect/index.md).
