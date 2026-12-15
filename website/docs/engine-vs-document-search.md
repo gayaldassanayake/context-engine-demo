@@ -1,13 +1,13 @@
 ---
-title: The engine vs document search
+title: The Engine vs Document Search
 ---
 
 import {Flow, Statement} from '@site/src/components/Diagram';
 import SearchComparison from '@site/src/components/SearchComparison';
 
-# The engine vs document search
+# The Engine vs Document Search
 
-Plain document search falls short in two kinds of HHM question: when the answer is spread over many similar documents, and when it depends on who did what in a document rather than on what the document is about. In both cases below, the engine gets the answer right. The examples use only the Google Drive documents of the [HHM Consulting scenario](./scenario.md).
+Plain document search returns the few passages that read most like the question. That works when one passage holds the answer, but it can miss answers that are spread over many documents, or that depend on one small detail, such as a date or a name, in a passage that is mostly about something else. The two examples below show both, and the engine answers each correctly.
 
 ## Two ways to read the same documents
 
@@ -34,7 +34,7 @@ The engine has already turned each document into statements, such as this one:
 
 <Statement subject="final presentation" relation="scheduled on" object="2026-12-21" />
 
-The agent searches the graph, follows relationships and reads the evidence behind each statement until it has enough, so a question about a date or a person reaches the statements that hold it, not just the passages that read most like the question. See [how a question is answered](./context-engine.md#how-a-question-is-answered).
+The agent searches by meaning over the graph's statements and entities as well as passages, follows relationships and reads the evidence behind each statement until it has enough, so a question about a date or a person reaches the statements that hold it, not just the passages that read most like the question. See [how a question is answered](./context-engine.md#how-a-question-is-answered).
 
 ## An answer spread over many look-alike documents
 

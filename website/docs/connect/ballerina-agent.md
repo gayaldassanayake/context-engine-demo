@@ -1,12 +1,12 @@
 ---
-title: Ballerina agent
+title: Choreo Agent
 ---
 
 import {Graph} from '@site/src/components/Diagram';
 
-# Ballerina agent
+# Choreo Agent
 
-`hhm_hr_agent` answers questions from HHM Consulting's Context Engine over MCP. It serves `POST /chat` on port 8000. The code is in `agents/ballerina/hhm_hr_agent`.
+`hhm_hr_agent` is written in Ballerina. It answers questions from HHM Consulting's Context Engine over MCP. It serves `POST /chat` on port 8000. The code is in `agents/ballerina/hhm_hr_agent`.
 
 ## Before you start
 
@@ -65,7 +65,7 @@ curl -s localhost:8000/chat -H 'Content-Type: application/json' -d '{
 The platform builds the agent from this repository, runs it in a Development environment, and adds an API endpoint, tracing and a chat window.
 
 <Graph
-  label="How Agent Manager builds and runs the Ballerina agent"
+  label="How Agent Manager builds and runs the Choreo Agent"
   width={740}
   height={320}
   nodes={[
@@ -87,7 +87,7 @@ The platform builds the agent from this repository, runs it in a Development env
   ]}
 />
 
-Before you start, have the engine URL and token and an OpenAI key ready.
+Have the engine URL, the token and an OpenAI key ready before you start.
 
 <Steps level={3}>
 
@@ -99,7 +99,7 @@ Projects group agents. Open [Agent Manager](https://console.cloud.choreolabs.com
 
 ### Add a platform-hosted agent from source
 
-Inside the project, choose **New agent** (**Add Agent or AI Service** while the project is empty), then **Platform-Hosted Agent**, so the platform builds and runs it, and **Source Code** as the source.
+Inside the project, choose **New agent** (**Add Agent or AI Service** while the project is empty). Then choose **Platform-Hosted Agent**, so the platform builds and runs it, and **Source Code** as the source.
 
 ![Platform-hosted or externally-hosted](/img/deploy/02-add-agent.jpg)
 
@@ -121,7 +121,7 @@ Give the agent a name; the handle is derived from it. The source is this reposit
 
 ### Build type and agent type
 
-Under **Build Details**, choose **Ballerina**; the form starts on Python. Keep auto instrumentation on: the agent already imports `ballerinax/amp`, which is what the platform's tracing needs.
+Under **Build Details**, choose **Ballerina**; the form starts on Python. Keep auto instrumentation on. The platform's tracing needs `ballerinax/amp`, and the agent already imports it.
 
 The agent serves the platform's standard chat contract (`POST /chat` on port 8000, `{message, session_id, context}` in, `{response}` out), so it is a **Chat agent**. The default TCP readiness check on 8000 fits.
 
@@ -131,7 +131,7 @@ You don't need to attach an LLM provider or an MCP server. The agent brings its 
 
 ### Environment variables
 
-Locally the agent reads `Config.toml`. On the platform, each Ballerina configurable is set by an environment variable named `BAL_CONFIG_VAR_` followed by the configurable's name in upper case. Add these under **Environment Variables**:
+Locally the agent reads `Config.toml`. On the platform, you set each Ballerina configurable with an environment variable named `BAL_CONFIG_VAR_` followed by the configurable's name in upper case. Add these under **Environment Variables**:
 
 | Variable | What it holds | Secret |
 | --- | --- | --- |

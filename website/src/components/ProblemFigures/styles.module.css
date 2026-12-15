@@ -557,3 +557,104 @@
     padding: 1.1rem 0.85rem;
   }
 }
+
+.gapBand {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+}
+
+.gapSystem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  background: var(--pf-card);
+  border: 1px solid var(--wso2-surface-border);
+  border-radius: 12px;
+}
+
+.gapPiece {
+  font-weight: 600;
+  color: var(--wso2-heading-color);
+}
+
+.gapPiece .tick {
+  color: var(--pf-right);
+}
+
+.gapVia {
+  font-size: 0.78rem;
+  color: var(--wso2-text-muted);
+}
+
+.gapLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0.3rem 0;
+}
+
+.gapLink .unknownLine {
+  flex: none;
+  height: 0.6rem;
+  border-top: 0;
+  border-left: 2px dashed var(--wso2-surface-border);
+}
+
+.gapMissing {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding: 0.8rem 0.95rem;
+  background: var(--wso2-well-bg);
+  border: 1px solid var(--wso2-surface-border);
+  border-radius: 12px;
+}
+
+.gapMissing .unknownMark {
+  flex: none;
+}
+
+.gapMissing strong {
+  color: var(--wso2-heading-color);
+}
+
+
+
+
+@container (min-width: 640px) {
+  .gapBand {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .gapSystem {
+    flex: 1 1 0;
+  }
+
+  .gapLink {
+    flex: 0 0 2.6rem;
+    flex-direction: row;
+    padding: 0;
+  }
+
+  .gapLink .unknownLine {
+    flex: 1;
+    height: 0;
+    border-left: 0;
+    border-top: 2px dashed var(--wso2-surface-border);
+  }
+
+  .gapLink .unknownMark {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.8rem;
+  }
+}

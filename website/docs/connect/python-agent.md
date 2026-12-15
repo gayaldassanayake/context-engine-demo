@@ -1,10 +1,10 @@
 ---
-title: Python agent
+title: Python Agent
 ---
 
 import {Graph} from '@site/src/components/Diagram';
 
-# Python agent
+# Python Agent
 
 `hhm_management_agent` answers questions from HHM Consulting's Context Engine over MCP. It serves `POST /chat` and `GET /health` on port 8000. The code is in `agents/python/hhm_management_agent`.
 
@@ -81,7 +81,7 @@ Reuse the same `session_id` to continue a conversation. To ask from the terminal
 The platform builds the agent from this repository, runs it in a Development environment, and adds an API endpoint, tracing and a chat window.
 
 <Graph
-  label="How Agent Manager builds and runs the Python agent"
+  label="How Agent Manager builds and runs the Python Agent"
   width={740}
   height={320}
   nodes={[
@@ -103,17 +103,17 @@ The platform builds the agent from this repository, runs it in a Development env
   ]}
 />
 
-Before you start, have the engine URL and token and a model key ready.
+Have the engine URL, the token and a model key ready before you start.
 
 <Steps level={3}>
 
 ### Create a project
 
-Projects group agents. Open [Agent Manager](https://console.cloud.choreolabs.com/agent-management) and create a project from **Projects → Add project**, or use the one you made for the [Ballerina agent](./ballerina-agent.md#deploy-to-agent-manager).
+Projects group agents. Open [Agent Manager](https://console.cloud.choreolabs.com/agent-management) and create a project from **Projects → Add project**, or use the one you made for the [Choreo Agent](./ballerina-agent.md#deploy-to-agent-manager).
 
 ### Add a platform-hosted agent from source
 
-Inside the project, choose **New agent** (**Add Agent or AI Service** while the project is empty), then **Platform-Hosted Agent**, so the platform builds and runs it, and **Source Code** as the source.
+Inside the project, choose **New agent** (**Add Agent or AI Service** while the project is empty). Then choose **Platform-Hosted Agent**, so the platform builds and runs it, and **Source Code** as the source.
 
 ### Point it at the code
 

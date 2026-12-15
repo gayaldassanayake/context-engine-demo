@@ -1,15 +1,17 @@
 ---
 slug: /
-title: The context problem
+title: The Context Problem
 ---
 
-import {RagBaseline, ChunkCannotTell, ToolsNoRelationships, ContextChain, TwoRuns} from '@site/src/components/ProblemFigures';
+import {ContextGap, RagBaseline, ChunkCannotTell, ToolsNoRelationships, ContextChain, TwoRuns} from '@site/src/components/ProblemFigures';
 
-# The context problem
+# The Context Problem
 
-An AI agent can find the right document, call the right tools, and still give the wrong answer. The model isn't the weak link. What it was given is: a paragraph without the facts that decide whether it applies, or records without the links between them.
+An AI agent can find the right document, call the right tools, and still give the wrong answer. The weak link is what the model was given, not the model: a paragraph without the facts that decide whether it applies, or records without the links between them.
 
-Agent failures are increasingly context failures, not model failures. This page shows where that context goes missing, using two everyday questions: a contractor asking about an equipment allowance, and a sales team asking about a renewal discount.
+Agent failures are increasingly context failures, not model failures. Retrieval and tool calls each fall short, because the context an agent needs spans several systems, and those gaps cost the business.
+
+<ContextGap />
 
 ## Agents need enterprise data
 
@@ -57,7 +59,7 @@ In Run A, the agent recognises that the Acme account in the CRM and the company 
 
 ## The cost
 
-Models reason well over what they are given. What they are given may be missing, wrong, or ungoverned.
+Models reason well over what they are given, but that may be missing, wrong or ungoverned.
 
 Detailed prompts, fine-grained tools and skills (packaged instructions for a task) help, but they cost autonomy and assume the questions are known up front, which is rarely true in natural language. Left to work it out at run time, agents can break down at scale:
 

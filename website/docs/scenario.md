@@ -1,15 +1,15 @@
 ---
-title: "The scenario: HHM Consulting"
-sidebar_label: The scenario
+title: "The Scenario: HHM Consulting"
+sidebar_label: The Scenario
 ---
 
 import {Graph} from '@site/src/components/Diagram';
 
-# The scenario: HHM Consulting
+# The Scenario: HHM Consulting
 
-HHM Consulting is a fictional management consulting firm. Its consultants help small and mid-sized businesses, such as Brightline Couriers, Mosswood Hotels and Pellow Outdoor Gear, with strategy, operations, and people and organisation, mostly over online calls. Helena Voss is the managing partner and Anita Shah looks after HR. All names are fictional.
+HHM Consulting is a fictional management consulting firm. Its consultants help small and mid-sized businesses, such as Brightline Couriers, Mosswood Hotels and Pellow Outdoor Gear, with strategy, operations, and people and organisation, mostly over online calls. All names are fictional.
 
-The demo runs on this firm. Its records live in five sources, and a [Context Engine](./context-engine.md) has read them all so that you can ask questions across them on the [demo site]({{demo_site_url}}).
+The demo uses this firm's records, which live in five sources. A [Context Engine](./context-engine.md) has read all five, so you can ask questions across them on the [demo site]({{demo_site_url}}).
 
 ## What the demo offers
 
@@ -19,8 +19,6 @@ The demo runs on this firm. Its records live in five sources, and a [Context Eng
 | **Check** | Open the evidence behind any statement, and see the trace of what an answer used |
 | **Explore** | Browse the graph, an entity's relationships, and each source's records |
 | **Use it from** | MCP (one tool, `get_context`), a REST API, and the demo site |
-
-The full engine also lets you [connect your own sources](./context-engine.md#what-the-engine-offers).
 
 ## The five sources
 
@@ -34,7 +32,7 @@ The full engine also lets you [connect your own sources](./context-engine.md#wha
 
 ## How the records link
 
-No source holds a whole story. A client is an account in Salesforce, a name in a statement of work, an entry in a consultant's client list in PostgreSQL, and a company named on a calendar event.
+Each source holds only part of the picture. A client, for example, is an account in Salesforce, a name in a statement of work, an entry in a consultant's client list in PostgreSQL, and a company named on a calendar event.
 
 <Graph
   label="How the records link across the five sources"
@@ -51,20 +49,20 @@ No source holds a whole story. A client is an account in Salesforce, a name in a
     {id: 'payment', title: 'Payment', sub: 'PostgreSQL', x: 650, y: 35},
   ]}
   edges={[
-    {from: 'meeting', to: 'contact', label: 'attendee', out: ['right', -8], in: ['bottom', -45]},
-    {from: 'meeting', to: 'employee', label: 'attendee', out: ['right', 8], in: ['top', -45]},
-    {from: 'doc', to: 'contact', label: 'names'},
-    {from: 'doc', to: 'employee', label: 'names'},
-    {from: 'doc', to: 'account', label: 'names client'},
+    {from: 'meeting', to: 'contact', label: 'attended by', out: ['right', -8], in: ['bottom', -45]},
+    {from: 'meeting', to: 'employee', label: 'attended by', out: ['right', 8], in: ['top', -45]},
+    {from: 'contact', to: 'doc', label: 'signed'},
+    {from: 'doc', to: 'employee', label: 'written by'},
+    {from: 'doc', to: 'account', label: 'signed by'},
     {from: 'contact', to: 'account', label: 'works at', out: ['right', 8], in: ['top', -40]},
-    {from: 'consultant', to: 'employee', label: 'same person'},
-    {from: 'consultant', to: 'account', label: 'client list'},
-    {from: 'opp', to: 'account', label: 'for'},
-    {from: 'payment', to: 'opp', label: 'pays for'},
+    {from: 'consultant', to: 'employee', label: 'same person', dashed: true},
+    {from: 'consultant', to: 'account', label: 'handles'},
+    {from: 'opp', to: 'account', label: 'for client'},
+    {from: 'payment', to: 'opp', label: 'for engagement'},
   ]}
 />
 
-A person links across systems by email: the same address appears in SAP, in the consultants table, on Salesforce contacts and on calendar invitations.
+A person links across systems: the same email address appears in SAP, in the consultants table, on Salesforce contacts and on calendar invitations.
 
 ## Questions to try
 

@@ -23,7 +23,6 @@ import type { Props } from '@theme/DocSidebar';
 import { useHistory } from '@docusaurus/router';
 import isInternalUrl from '@docusaurus/isInternalUrl';
 
-import { SidebarActions, SidebarBrand } from '@site/src/components/SidebarChrome';
 import { railIconFor } from './icons';
 
 import styles from './styles.module.css';
@@ -220,7 +219,6 @@ function DocSidebarDesktop({ path, sidebar, onCollapse, isHidden }: Props): Reac
         hideOnScroll && styles.sidebarWithHideableNavbar,
       )}>
       {hideOnScroll && <Logo tabIndex={-1} className={styles.sidebarLogo} />}
-      <SidebarBrand />
       <div ref={wrapRef} className={styles.sidebarContentWrap}>
         {hideable && (
           <button
@@ -234,7 +232,6 @@ function DocSidebarDesktop({ path, sidebar, onCollapse, isHidden }: Props): Reac
         )}
         <Content path={path} sidebar={sidebar} />
       </div>
-      <SidebarActions />
     </div>
   );
 }

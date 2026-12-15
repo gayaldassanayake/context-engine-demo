@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import {Statement} from '@site/src/components/Diagram';
 import styles from './styles.module.css';
 
-type IconName = 'connect' | 'evolve' | 'provenance' | 'fresh' | 'access-points';
+type IconName = 'connect' | 'provenance' | 'fresh' | 'access-points';
 
 function Icon({name}: {name: IconName}): ReactNode {
   const ink = styles.iconInk;
@@ -21,17 +21,6 @@ function Icon({name}: {name: IconName}): ReactNode {
           <circle className={clsx(acc, styles.fill)} cx="30" cy="11" r="3.5" />
           <circle className={clsx(acc, styles.fill)} cx="41" cy="24" r="3.5" />
           <circle className={clsx(acc, styles.fill)} cx="30" cy="37" r="3.5" />
-        </>
-      )}
-      {name === 'evolve' && (
-        <>
-          <path className={acc} d="M10 36l12-16 14 10" />
-          <path className={clsx(acc, styles.dash)} d="M22 20l16-11" />
-          <circle className={clsx(acc, styles.fill)} cx="10" cy="36" r="3.5" />
-          <circle className={clsx(acc, styles.fill)} cx="22" cy="20" r="3.5" />
-          <circle className={clsx(acc, styles.fill)} cx="36" cy="30" r="3.5" />
-          <circle className={clsx(acc, styles.dash)} cx="40" cy="8" r="3.5" />
-          <path className={ink} d="M6 44h36" />
         </>
       )}
       {name === 'provenance' && (
@@ -115,7 +104,7 @@ function Parts({parts}: {parts: string | string[]}): ReactNode {
   ));
 }
 
-const systems = ['Salesforce', 'Google Drive', 'Google Calendar', 'PostgreSQL', 'MySQL', 'Microsoft SQL Server'];
+const systems = ['Salesforce', 'SAP SuccessFactors', 'Google Drive', 'Google Calendar', 'Relational databases'];
 
 const consumers = [
   {who: 'AI agents', via: 'MCP', code: 'get_context'},
@@ -281,7 +270,7 @@ export function StatementWithEvidence(): ReactNode {
 const tools = [
   {
     title: 'Search the graph',
-    text: 'Find entities and statements that match the question',
+    text: 'Find entities and statements close in meaning to the question',
   },
   {
     title: 'Follow relationships',

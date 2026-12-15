@@ -17,7 +17,7 @@ const sidebars: SidebarsConfig = {
         'engine-vs-document-search',
         {
           type: 'category',
-          label: 'Connect your agent',
+          label: 'Connect Your Agent',
           link: {type: 'doc', id: 'connect/index'},
           items: ['connect/ballerina-agent', 'connect/python-agent'],
         },

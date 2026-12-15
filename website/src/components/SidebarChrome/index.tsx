@@ -1,8 +1,5 @@
 import type { ReactNode } from 'react';
-import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import ThemedImage from '@theme/ThemedImage';
 
 import styles from './styles.module.css';
 
@@ -11,23 +8,6 @@ type SiteLinks = { repoUrl: string; demoSiteUrl: string };
 function useSiteLinks(): SiteLinks {
   const { siteConfig } = useDocusaurusContext();
   return siteConfig.customFields as SiteLinks;
-}
-
-export function SidebarBrand(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
-  return (
-    <Link to="/" className={styles.brand}>
-      <ThemedImage
-        className={styles.brandMark}
-        alt=""
-        sources={{
-          light: useBaseUrl('/img/choreo-labs-mark-navy.svg'),
-          dark: useBaseUrl('/img/choreo-labs-mark-white.svg'),
-        }}
-      />
-      <span className={styles.brandTitle}>{siteConfig.title}</span>
-    </Link>
-  );
 }
 
 function GithubIcon(): ReactNode {

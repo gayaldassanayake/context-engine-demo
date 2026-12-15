@@ -15,16 +15,6 @@
   color: var(--wso2-heading-color);
 }
 
-@media (min-width: 997px) {
-  :root {
-    --ifm-navbar-height: 0rem;
-  }
-
-  .navbar {
-    display: none;
-  }
-}
-
 .navbar-sidebar__brand > .margin-right--md {
   display: block;
 }

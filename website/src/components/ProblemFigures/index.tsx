@@ -350,3 +350,49 @@ export function TwoRuns(): ReactNode {
     </figure>
   );
 }
+
+type Piece = {system: string; piece: string; via: string};
+
+const pieces: Piece[] = [
+  {system: 'CRM', piece: 'A record', via: 'tool call'},
+  {system: 'HR system', piece: 'A record', via: 'tool call'},
+  {system: 'Document store', piece: 'A relevant passage', via: 'retrieval'},
+  {system: 'ERP', piece: 'A record', via: 'tool call'},
+];
+
+export function ContextGap(): ReactNode {
+  return (
+    <figure className={styles.figure}>
+      <div className={styles.eyebrow}>What the agent can fetch</div>
+      <ol className={styles.gapBand}>
+        {pieces.map((p, i) => (
+          <React.Fragment key={p.system}>
+            <li className={styles.gapSystem}>
+              <span className={styles.meta}>{p.system}</span>
+              <span className={styles.gapPiece}>
+                <Tick mark="right" /> {p.piece}
+              </span>
+              <span className={styles.gapVia}>via {p.via}</span>
+            </li>
+            {i < pieces.length - 1 && (
+              <li className={styles.gapLink} aria-hidden="true">
+                <span className={styles.unknownLine} />
+                <span className={styles.unknownMark}>?</span>
+                <span className={styles.unknownLine} />
+              </li>
+            )}
+          </React.Fragment>
+        ))}
+      </ol>
+      <div className={styles.gapMissing}>
+        <span className={styles.unknownMark} aria-hidden="true">
+          ?
+        </span>
+        <span>
+          <strong>What it can’t fetch:</strong> the links between them. Who a passage applies to, which agreement
+          governs a deal, what changed since.
+        </span>
+      </div>
+    </figure>
+  );
+}

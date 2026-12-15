@@ -14,7 +14,7 @@ import {
 
 ## The Context Layer for your AI Agents
 
-[The context problem](./context-problem.md) ended with what agents need: a governed, maintained context layer over the organisation's systems. The Context Engine is that layer. It reads records and documents from your systems, connects them into one graph, and answers questions from that graph with the evidence behind every part of the answer.
+The Context Engine gives agents a governed, maintained context layer over the organisation's systems. It reads records and documents from your systems, connects them into one graph, and answers questions from that graph with the evidence behind every part of the answer.
 
 It is an **enterprise** context layer: one shared, governed layer over the organisation's systems, serving many agents, applications and people. It is not a personal context graph or a per-user memory for one agent.
 
@@ -26,9 +26,9 @@ It is an **enterprise** context layer: one shared, governed layer over the organ
       text: 'Structured records and unstructured documents from siloed systems become one graph, where a customer or person with the same name and kind is one entity, whichever system it came from.',
     },
     {
-      icon: 'evolve',
-      title: 'Context that evolves',
-      text: 'As new records and documents arrive, their entities and relationships join the graph, so agents reason over context that grows and changes with the business.',
+      icon: 'fresh',
+      title: 'Up to date as the business changes',
+      text: "Sources keep sending changes from each system. New records add entities and relationships to the graph, and changed records update what's already there.",
     },
     {
       icon: 'provenance',
@@ -36,21 +36,16 @@ It is an **enterprise** context layer: one shared, governed layer over the organ
       text: 'Every statement keeps the passage or row, source and record it came from, and every query keeps a trace of what it used.',
     },
     {
-      icon: 'fresh',
-      title: 'Kept up to date',
-      text: 'Sources keep sending changes from each system, so the context stays up to date as information changes.',
-    },
-    {
       icon: 'access-points',
       title: 'UI, MCP and API',
-      text: 'Browse it in the UI, use it from agents over MCP, and from applications over the API.',
+      text: 'Browse the graph in the UI. Agents ask questions over MCP, and applications use the REST API.',
     },
   ]}
 />
 
-## How it fits together
+## From sources to agents
 
-**Sources** send records and changes from each system to the engine: Salesforce, Google Drive, Google Calendar, PostgreSQL, MySQL, Microsoft SQL Server and others. The engine keeps them in a context graph. Agents, applications and people ask it questions over MCP, the REST API and the UI.
+**Sources** send records and changes from each system to the engine: Salesforce, SAP SuccessFactors, Google Drive, Google Calendar, relational databases and others. The engine keeps them in a context graph. Agents, applications and people ask it questions over MCP, the REST API and the UI.
 
 <ContextLayerArchitecture />
 
@@ -68,7 +63,7 @@ The graph returns what it knows as **statements**: a subject, a relation and an 
 
 :::note[For developers]
 
-Statements are subject–relation–object, similar to RDF triples. The engine stores them in its own graph, not as RDF: there is no RDF store, SPARQL endpoint or RDF export.
+Statements are subject–relation–object, similar to RDF triples.
 
 Structured sources are mapped with RML (the RDF Mapping Language), which says how each field of a record becomes a statement. You can write the mapping, or the engine generates one from field names only, never from values.
 
@@ -76,13 +71,15 @@ Structured sources are mapped with RML (the RDF Mapping Language), which says ho
 
 ## How a question is answered
 
-The engine answers with an agent: a language model that explores the graph with tools. It searches the graph, follows relationships from what it finds, and reads the evidence behind statements, deciding at each step what to look at next, until it has enough. It then returns the statements that answer the question, each with its evidence, and, if asked, an answer written only from those statements. A trace of each query is kept.
+The engine answers with an agent: a language model that explores the graph with tools. It searches the graph by meaning, follows relationships from what it finds, and reads the evidence behind statements, deciding at each step what to look at next, until it has enough. It then returns the statements that answer the question, each with its evidence, and, if asked, an answer written only from those statements. A trace of each query is kept.
 
 <AgenticQueryFlow />
 
 Because the answer is written only from the statements returned, you can follow every part of it to the records and passages it rests on.
 
 :::note[For developers]
+
+Statements, entities and passages are stored as embeddings in a vector database alongside the graph, so the agent's searches find them by meaning.
 
 Provenance is kept at two levels. Per statement: the source, the record, the record's version, and the passage or row it was taken from. Per query: a trace of what the agent used to reach its result.
 
@@ -96,7 +93,7 @@ Each query only sees what the caller is allowed to read, and the engine logs its
 
 | Feature | What you can do |
 | --- | --- |
-| **Connect** | Sources such as Salesforce, Google Drive, Google Calendar, PostgreSQL, MySQL and Microsoft SQL Server, kept up to date as they change |
+| **Connect** | Sources such as Salesforce, SAP SuccessFactors, Google Drive, Google Calendar and relational databases, kept up to date as they change |
 | **Query** | Ask a question and get the statements that answer it, with evidence, and an answer written from them, if you ask for one |
 | **Check** | Open the evidence behind any statement, and see the trace of what an answer used |
 | **Explore** | Browse the graph and an entity's relationships |
