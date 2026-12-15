@@ -5,8 +5,7 @@ context engine offers over MCP. The model decides what to search, how often,
 and when it has enough to answer.
 
 When ``USE_LLM_PROVIDER=true``, requests are routed through the AM LLM
-provider (which applies guardrails). Otherwise calls Anthropic or OpenAI
-directly, whichever key is set.
+provider (which applies guardrails). Otherwise calls OpenAI directly.
 """
 
 from __future__ import annotations
@@ -17,7 +16,6 @@ from typing import Any
 
 from langchain.agents import create_agent
 from langchain.agents.middleware import ModelRequest, dynamic_prompt
-from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import AIMessage
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_openai import ChatOpenAI
@@ -26,11 +24,6 @@ from langgraph.checkpoint.memory import InMemorySaver
 from config import Config
 
 log = logging.getLogger("practice-management")
-
-# Claude models that accept server-side refusal fallbacks: when a safety
-# classifier declines a turn, the API answers it with another model instead of
-# returning an empty refusal.
-FALLBACK_MODELS = {"claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"}
 
 SYSTEM_PROMPT_TEMPLATE = (
     "You are the Practice Management agent at HHM Consulting, a management "
@@ -101,17 +94,6 @@ def build_agent(cfg: Config, tools: list[Any]) -> Any:
                 "Authorization": "",
             },
         )
-    elif cfg.model_provider == "anthropic":
-        fallbacks: dict[str, Any] = {}
-        if cfg.llm_model in FALLBACK_MODELS:
-            fallbacks = {
-                "betas": ["server-side-fallback-2026-07-01"],
-                "model_kwargs": {"fallbacks": "default"},
-            }
-        # max_tokens leaves room for the model's thinking and its answer. Unset,
-        # ChatAnthropic asks for the model's whole output limit, which the SDK
-        # refuses on a request that isn't streamed.
-        llm = ChatAnthropic(model=cfg.llm_model, max_tokens=16000, **fallbacks)
     else:
         llm = ChatOpenAI(model=cfg.llm_model)
 
@@ -137,9 +119,6 @@ def build_agent(cfg: Config, tools: list[Any]) -> Any:
 def reply_text(final: AIMessage | None) -> str:
     """The text of the agent's last message: what the caller gets back."""
     reply = final.text if final else ""
-    # A Claude turn a safety classifier declined, on a model without fallbacks.
-    if not reply and final is not None and final.response_metadata.get("stop_reason") == "refusal":
-        reply = "The model declined to answer this question."
     return reply or "(no response)"
 
 

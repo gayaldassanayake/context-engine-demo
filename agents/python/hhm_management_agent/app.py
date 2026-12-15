@@ -41,7 +41,7 @@ async def connect() -> Any:
             log.info(
                 "Practice Management agent ready (version=%s, llm_provider=%s, model=%s, engine=%s, engine_tools=%s)",
                 CONFIG.agent_version,
-                "agent-manager" if CONFIG.use_llm_provider else f"{CONFIG.model_provider}-direct",
+                "agent-manager" if CONFIG.use_llm_provider else "openai-direct",
                 CONFIG.llm_model,
                 CONFIG.engine_url,
                 ",".join(ENGINE_TOOLS),
