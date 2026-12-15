@@ -1,3 +1,3 @@
 [workspace]
-title = "HHM Ballerina Agents"
+title = "HHM Choreo Agents"
 packages = ["hhm_hr_agent", "hhm_hr_rag_agent"]

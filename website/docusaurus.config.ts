@@ -11,7 +11,7 @@ import {
 } from './src/theme-shared/themeConfig';
 import remarkSiteTokens from './src/plugins/siteTokens';
 
-// Where the repo and site live. See MIGRATING.md before changing these.
+// Where the repo and site live.
 const GITHUB_ORG = process.env.GITHUB_ORG ?? 'gayaldassanayake';
 const GITHUB_REPO = process.env.GITHUB_REPO ?? 'context-engine-demo';
 const GITHUB_BRANCH = process.env.GITHUB_BRANCH ?? 'main';

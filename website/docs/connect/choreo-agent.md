@@ -6,7 +6,7 @@ import {Graph} from '@site/src/components/Diagram';
 
 # Choreo Agent
 
-`hhm_hr_agent` is written in Ballerina. It answers questions from HHM Consulting's Context Engine over MCP. It serves `POST /chat` on port 8000. The code is in `agents/ballerina/hhm_hr_agent`.
+`hhm_hr_agent` is an agent written using the [Choreo Agent Builder](https://choreolabs.com/agent-builder/). It answers questions from HHM Consulting's Context Engine over MCP. It serves `POST /chat` on port 8000. The code is in `agents/choreo/hhm_hr_agent`.
 
 ## Before you start
 
@@ -35,7 +35,7 @@ The agent reads these Ballerina configurables.
 | `chatTimeout` | No | `300` | Chat request timeout, in seconds |
 | `hhmContextEngineTimeout` | No | `120` | Engine call timeout, in seconds |
 
-Create `Config.toml` in `agents/ballerina/hhm_hr_agent` with the contents below. The repository ignores this file, so your keys stay out of Git. `Config.toml.example` in the same folder lists every setting.
+Create `Config.toml` in `agents/choreo/hhm_hr_agent` with the contents below. The repository ignores this file, so your keys stay out of Git. `Config.toml.example` in the same folder lists every setting.
 
 ```toml
 hhmContextEngineUrl = "<MCP URL from the demo site>"
@@ -46,7 +46,7 @@ openAiApiKey = "<key>"
 ## Run it locally
 
 ```bash
-cd agents/ballerina/hhm_hr_agent
+cd agents/choreo/hhm_hr_agent
 bal run
 ```
 
@@ -60,16 +60,16 @@ curl -s localhost:8000/chat -H 'Content-Type: application/json' -d '{
 }'
 ```
 
-## Deploy to Agent Manager
+## Deploy to Choreo AI & Agent Management
 
 The platform builds the agent from this repository, runs it in a Development environment, and adds an API endpoint, tracing and a chat window.
 
 <Graph
-  label="How Agent Manager builds and runs the Choreo Agent"
+  label="How Choreo AI & Agent Management builds and runs the Choreo Agent"
   width={740}
   height={320}
   nodes={[
-    {id: 'gh', title: 'GitHub repo', sub: ['context-engine-demo', 'agents/ballerina/hhm_hr_agent'], x: 110, y: 45, w: 200},
+    {id: 'gh', title: 'GitHub repo', sub: ['context-engine-demo', 'agents/choreo/hhm_hr_agent'], x: 110, y: 45, w: 200},
     {id: 'build', title: 'Ballerina build', x: 390, y: 45},
     {id: 'env', title: 'Environment variables', sub: 'BAL_CONFIG_VAR_*', x: 110, y: 165, w: 200},
     {id: 'agent', title: 'Agent', sub: 'POST /chat on 8000', x: 390, y: 165},
@@ -93,7 +93,7 @@ Have the engine URL, the token and an OpenAI key ready before you start.
 
 ### Create a project
 
-Projects group agents. Open [Agent Manager](https://console.cloud.choreolabs.com/agent-management) and create one for the HHM agents from **Projects → Add project**.
+Projects group agents. Open [Choreo AI & Agent Management](https://console.cloud.choreolabs.com/agent-management) and create one for the HHM agents from **Projects → Add project**.
 
 ![Create a project](/img/deploy/01-create-project.jpg)
 
@@ -113,7 +113,7 @@ Give the agent a name; the handle is derived from it. The source is this reposit
 | --- | --- |
 | Repository | `{{repo_url}}` |
 | Branch | `main` |
-| Project path | `/agents/ballerina/hhm_hr_agent` |
+| Project path | `/agents/choreo/hhm_hr_agent` |
 
 ![Agent details](/img/deploy/04-agent-details.jpg)
 
