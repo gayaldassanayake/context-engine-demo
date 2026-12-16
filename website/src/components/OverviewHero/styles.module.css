@@ -1,0 +1,220 @@
+.hero {
+  --oh-card: var(--ifm-background-color);
+  --oh-tint: color-mix(in srgb, var(--wso2-accent) 7%, var(--oh-card));
+  --oh-line: color-mix(in srgb, var(--wso2-text-muted) 45%, transparent);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1.5rem;
+  padding: 1.1rem 1rem;
+  background: var(--wso2-well-bg);
+  border: 1px solid var(--wso2-border-subtle);
+  border-radius: 18px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+[data-theme='dark'] .hero {
+  --oh-card: var(--ifm-background-surface-color);
+  --oh-tint: color-mix(in srgb, var(--wso2-accent) 14%, var(--oh-card));
+}
+
+.eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wso2-text-muted);
+}
+
+.ask,
+.answer {
+  width: 100%;
+  max-width: 24rem;
+}
+
+.bubble {
+  padding: 0.55rem 0.75rem;
+  font-weight: 600;
+  color: var(--wso2-heading-color);
+  background: var(--oh-card);
+  border: 1px solid var(--wso2-surface-border);
+  border-radius: 12px 12px 12px 3px;
+}
+
+.engine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.55rem 0.5rem 0.2rem;
+  background: var(--oh-tint);
+  border: 1.5px solid var(--wso2-accent);
+  border-radius: 16px;
+}
+
+.engineName {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--wso2-heading-color);
+}
+
+.graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.edge {
+  stroke: color-mix(in srgb, var(--wso2-accent) 35%, transparent);
+  stroke-width: 1.25;
+}
+
+.pathEdge {
+  stroke: var(--wso2-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.mergeIn line {
+  stroke: var(--oh-line);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 3;
+}
+
+.recordTag rect {
+  fill: var(--oh-card);
+  stroke: var(--wso2-surface-border);
+}
+
+.recordTag text {
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--wso2-text-muted);
+}
+
+.edgeLabel {
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--wso2-accent-text);
+}
+
+.faint {
+  fill: var(--oh-card);
+  stroke: color-mix(in srgb, var(--wso2-accent) 40%, transparent);
+  stroke-width: 1.5;
+}
+
+.pathNode {
+  fill: var(--wso2-accent);
+  stroke: var(--oh-card);
+  stroke-width: 2;
+}
+
+.hub {
+  fill: var(--oh-card);
+  stroke: var(--wso2-accent);
+  stroke-width: 2.5;
+}
+
+.mergeRing {
+  fill: none;
+  stroke: var(--wso2-accent);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 2.5;
+}
+
+.nodeLabel {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--wso2-heading-color);
+}
+
+.nodeSource {
+  font-size: 13px;
+  fill: var(--wso2-text-muted);
+}
+
+.card {
+  padding: 0.6rem 0.75rem;
+  background: var(--oh-card);
+  border: 1px solid var(--wso2-surface-border);
+  border-radius: 12px;
+}
+
+.subject {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--wso2-heading-color);
+}
+
+.stmt {
+  font-weight: 600;
+  color: var(--wso2-heading-color);
+}
+
+.source {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  font-size: 0.74rem;
+  color: var(--wso2-text-muted);
+  border-top: 1px dashed var(--wso2-surface-border);
+}
+
+.arrow {
+  position: relative;
+  width: 2px;
+  height: 1.1rem;
+  background: var(--oh-line);
+}
+
+.arrow::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  bottom: -2px;
+  border-top: 7px solid var(--oh-line);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+
+@media (min-width: 720px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 1.5rem minmax(0, 2fr) 1.5rem minmax(0, 1fr);
+    align-items: center;
+    padding: 1rem 1.25rem;
+  }
+
+  .ask,
+  .answer {
+    max-width: none;
+  }
+
+  .arrow {
+    width: 100%;
+    height: 2px;
+  }
+
+  .arrow::after {
+    left: auto;
+    right: -2px;
+    top: -4px;
+    bottom: auto;
+    border-left: 7px solid var(--oh-line);
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-right: 0;
+  }
+}

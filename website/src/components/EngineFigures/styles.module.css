@@ -503,6 +503,10 @@
   color: var(--ifm-font-color-secondary);
 }
 
+[data-theme='dark'] .result span {
+  color: #9E938B;
+}
+
 .trace {
   display: flex;
   flex-wrap: wrap;

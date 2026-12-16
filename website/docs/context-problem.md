@@ -1,5 +1,4 @@
 ---
-slug: /
 title: The Context Problem
 ---
 
@@ -9,7 +8,7 @@ import {ContextGap, RagBaseline, ChunkCannotTell, ToolsNoRelationships, ContextC
 
 An AI agent can find the right document, call the right tools, and still give the wrong answer. The weak link is what the model was given, not the model: a paragraph without the facts that decide whether it applies, or records without the links between them.
 
-Agent failures are increasingly context failures, not model failures. Retrieval and tool calls each fall short, because the context an agent needs spans several systems, and those gaps cost the business.
+Retrieval and tool calls each fall short, because the context an agent needs spans several systems, and those gaps cost the business.
 
 <ContextGap />
 

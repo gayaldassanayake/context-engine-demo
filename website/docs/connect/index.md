@@ -32,8 +32,7 @@ Both agents serve the same endpoint on port 8000.
 ```bash
 curl -s localhost:8000/chat -H 'Content-Type: application/json' -d '{
   "session_id": "demo-1",
-  "message": "Who are our contacts at Mosswood Hotels?",
-  "context": {}
+  "message": "Who are our contacts at Mosswood Hotels?"
 }'
 ```
 

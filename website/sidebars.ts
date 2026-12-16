@@ -6,7 +6,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Choreo Context Engine',
       collapsed: false,
-      items: ['context-problem', 'context-engine'],
+      items: [{type: 'doc', id: 'overview', label: 'Overview'}, 'context-problem', 'context-engine'],
     },
     {
       type: 'category',

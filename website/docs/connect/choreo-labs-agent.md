@@ -55,8 +55,7 @@ Ask a question:
 ```bash
 curl -s localhost:8000/chat -H 'Content-Type: application/json' -d '{
   "session_id": "demo-1",
-  "message": "Who are our contacts at Mosswood Hotels, and who attended their kick-off meeting?",
-  "context": {}
+  "message": "Who are our contacts at Mosswood Hotels, and who attended their kick-off meeting?"
 }'
 ```
 

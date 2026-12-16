@@ -12,8 +12,6 @@ import {
 
 # The Context Engine
 
-## The Context Layer for your AI Agents
-
 The Context Engine gives agents a governed, maintained context layer over the organisation's systems. It reads records and documents from your systems, connects them into one graph, and answers questions from that graph with the evidence behind every part of the answer.
 
 It is an **enterprise** context layer: one shared, governed layer over the organisation's systems, serving many agents, applications and people. It is not a personal context graph or a per-user memory for one agent.

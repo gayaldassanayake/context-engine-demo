@@ -46,6 +46,8 @@
      Dark mode below uses a brighter #E2560B variant for the same reason
      this scale used to brighten rather than darken on hover there --
      reads better against a dark surface. === */
+  --ifm-color-success-darker: #008A00;
+  --ifm-color-danger-darker: #D22F34;
   --ifm-color-primary: #C94F0A;
   --ifm-color-primary-dark: #A8420C;
   --ifm-color-primary-darker: #943A0A;
