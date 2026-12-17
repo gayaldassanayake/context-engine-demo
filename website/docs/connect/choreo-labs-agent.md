@@ -8,6 +8,10 @@ import {Graph} from '@site/src/components/Diagram';
 
 `hhm_hr_agent` is an agent written using the [Choreo Agent Builder](https://choreolabs.com/agent-builder/). It answers questions from HHM Consulting's Context Engine over MCP. It serves `POST /chat` on port 8000. The code is in `agents/choreo/hhm_hr_agent`.
 
+![The hhmHrAgent AI Agent node in Agent Builder, triggered by the POST /chat Amp service, connected to the modelProvider OpenAI model and the contextEngine tool](/img/deploy/agent-builder-hhm-hr-agent.png)
+
+The chat service triggers the `hhmHrAgent`. The agent uses OpenAI as the `modelProvider` and reaches the Context Engine through the `contextEngine` MCP.
+
 ## Before you start
 
 - A copy of this repository:
@@ -72,7 +76,7 @@ timeout = 300.0
 
 ## Deploy to Choreo Cloud
 
-The platform builds the agent from this repository, runs it in a Development environment, and adds an API endpoint, tracing and a chat window.
+The platform builds the agent from this repository, runs it in a Development environment, and adds an API endpoint, tracing, and a chat window.
 
 <Graph
   label="How Choreo Cloud builds and runs the Choreo Labs Agent"
@@ -97,7 +101,7 @@ The platform builds the agent from this repository, runs it in a Development env
   ]}
 />
 
-Have the engine URL, the token and an OpenAI key ready before you start.
+Have the engine URL, the token, and an OpenAI key ready before you start.
 
 <Steps level={3}>
 
@@ -153,7 +157,7 @@ Locally the agent reads `Config.toml`. On the platform, you set each Ballerina c
 
 To override the model, also set `BAL_CONFIG_VAR_MODEL`.
 
-Mark the URL, the token and the key as secrets. The form only lets you add a new row once the previous one has a value.
+Mark the URL, the token, and the key as secrets. The form only lets you add a new row once the previous one has a value.
 
 ![Environment variables](/img/deploy/07-environment-variables.jpg)
 
@@ -165,7 +169,7 @@ Mark the URL, the token and the key as secrets. The form only lets you add a new
 
 ![Build stages and log](/img/deploy/08b-build-details.jpg)
 
-**Deploy** shows when the environment is live, along with the agent's URL and its runtime settings: CORS on, API key authentication and tracing. Change the environment variables later under **Configurations and Secrets**, then redeploy. After pushing new code, trigger a new build and deploy it.
+**Deploy** shows when the environment is live, along with the agent's URL and its runtime settings: CORS on, API key authentication, and tracing. Change the environment variables later under **Configurations and Secrets**, then redeploy. After pushing new code, trigger a new build and deploy it.
 
 ![Deployment](/img/deploy/09-deploy.jpg)
 

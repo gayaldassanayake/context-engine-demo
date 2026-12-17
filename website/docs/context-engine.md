@@ -7,14 +7,12 @@ import {
   BenefitGrid,
   ContextLayerArchitecture,
   StatementWithEvidence,
-  AgenticQueryFlow,
+  QueryModesFlow,
 } from '@site/src/components/EngineFigures';
 
 # The Context Engine
 
-The Context Engine gives agents a governed, maintained context layer over the organisation's systems. It reads records and documents from your systems, connects them into one graph, and answers questions from that graph with the evidence behind every part of the answer.
-
-It is an **enterprise** context layer: one shared, governed layer over the organisation's systems, serving many agents, applications and people. It is not a personal context graph or a per-user memory for one agent.
+The Context Engine is an **enterprise** context layer: one governed layer over the organisation's systems, shared by many agents, applications, and people. It reads records and documents from those systems, connects them into one graph, and answers questions from that graph with the evidence behind every part of the answer.
 
 <BenefitGrid
   items={[
@@ -26,16 +24,16 @@ It is an **enterprise** context layer: one shared, governed layer over the organ
     {
       icon: 'fresh',
       title: 'Up to date as the business changes',
-      text: "Sources keep sending changes from each system. New records add entities and relationships to the graph, and changed records update what's already there.",
+      text: "Integrations keep the engine in sync with each system. New records add entities and relationships to the graph, and changed records update what's already there.",
     },
     {
       icon: 'provenance',
       title: 'Provenance for every answer',
-      text: 'Every statement keeps the passage or row, source and record it came from, and every query keeps a trace of what it used.',
+      text: 'Every statement keeps the passage or row, source, and record it came from, and each query can keep a trace of how it ran.',
     },
     {
       icon: 'access-points',
-      title: 'UI, MCP and API',
+      title: 'UI, MCP, and API',
       text: 'Browse the graph in the UI. Agents ask questions over MCP, and applications use the REST API.',
     },
   ]}
@@ -43,17 +41,17 @@ It is an **enterprise** context layer: one shared, governed layer over the organ
 
 ## From sources to agents
 
-**Sources** send records and changes from each system to the engine: Salesforce, SAP SuccessFactors, Google Drive, Google Calendar, relational databases and others. The engine keeps them in a context graph. Agents, applications and people ask it questions over MCP, the REST API and the UI.
+**Integrations** sync records and changes from each source system to the engine as they happen: Salesforce, SAP SuccessFactors, Google Drive, Google Calendar, relational databases, and others. The engine builds and maintains a context graph from them. Agents, applications, and people ask it questions over MCP, the REST API, and the UI.
 
 <ContextLayerArchitecture />
 
 ## The context graph
 
-The engine keeps what it learns as a graph of **entities**, such as people, companies, engagements and policies, and the **relationships** between them. Like the engine itself, the graph is shared across the organisation, not built for one user or one agent.
+The engine keeps what it learns as a graph of **entities**, such as people, companies, engagements, and policies, and the **relationships** between them. Like the engine itself, the graph is shared across the organisation, not built for one user or one agent.
 
 ![The context graph for HHM Consulting, in the demo site](/img/demo/graph-overview.jpg)
 
-The graph returns what it knows as **statements**: a subject, a relation and an object. Each statement keeps its **evidence**: the passage or row it came from, the source, the record and the record's version. Here are two links from the contractor chain on [the previous page](./context-problem.md), as the engine would hold them:
+The graph returns what it knows as **statements**: a subject, a relation, and an object. Each statement keeps its **evidence**: the passage or row it came from, the source, the record, and the record's version. Here are two links from the contractor chain on [the previous page](./context-problem.md), as the engine would hold them:
 
 <StatementWithEvidence />
 
@@ -65,47 +63,50 @@ The graph returns what it knows as **statements**: a subject, a relation and an 
 
 Statements are subject–relation–object, similar to RDF triples.
 
-Structured sources are mapped with RML (the RDF Mapping Language), which says how each field of a record becomes a statement. You can write the mapping, or the engine generates one from field names only, never from values.
+Mappings are written in RML (the RDF Mapping Language). A generated mapping is built from field names only, never from values.
 
 :::
 
 ## How a question is answered
 
-The engine answers with an agent: a language model that explores the graph with tools. It searches the graph by meaning, follows relationships from what it finds, and reads the evidence behind statements, deciding at each step what to look at next, until it has enough. It then returns the statements that answer the question, each with its evidence, and, if asked, an answer written only from those statements. A trace of each query is kept.
+The engine can search the graph in two ways, deterministic and agentic. Both return the same thing: the statements that answer the question, in rank order, each with its evidence. Callers choose per query with the `search` parameter, which takes `deterministic` or `agentic` over both MCP and the REST API. The default is agentic.
 
-<AgenticQueryFlow />
+- **Deterministic search** doesn't call a language model. The engine finds the entity names, passages, and statements closest in meaning to the question, then spreads weight from them along their relationships. The highest-scoring statements come back. It is the faster of the two, so it suits callers that need a quick reply.
+- **Agentic search** starts from the deterministic result and has a language model carry on from there. At each step the model picks a few tools, such as following relationships, searching again or reading a passage in full. It stops when it decides the question is covered. It calls the model at every step, so it is slower. Keep it for questions that join several records.
 
-In the demo site, **See in graph** shows the statements an answer used, highlighted on the whole graph.
+<QueryModesFlow />
+
+An engine can also be set up to write a short answer from the returned statements. That answer is extra: the statements and their evidence are the result either way, and each statement names the passages or rows it was taken from, so you can follow it back to its record.
+
+In the demo site, the **Agentic search** switch on the Ask page picks the mode, and **See in graph** highlights the statements a result returned on the whole graph.
 
 ![The statements behind one answer, highlighted in the graph](/img/demo/graph-answer-subgraph-close.jpg)
 
-Because the answer is written only from the statements returned, you can follow every part of it to the records and passages it rests on.
-
 :::note[For developers]
 
-Statements, entities and passages are stored as embeddings in a vector database alongside the graph, so the agent's searches find them by meaning.
+Entity names, passages, and each statement's sentence are indexed as embeddings in a vector store alongside the graph. Deterministic search embeds only the question, takes the closest matches from those indexes, and ranks statements with personalised PageRank over the graph. The agent's tools read the same graph and indexes, and the agent is only shown evidence the caller may read.
 
-Provenance is kept at two levels. Per statement: the source, the record, the record's version, and the passage or row it was taken from. Per query: a trace of what the agent used to reach its result.
+Provenance is kept at two levels. Per statement: the source, the record, the record's version, and the passage or row it was taken from. Per query, when the engine is set to store queries: a trace of which search ran, how many statements it found and kept, which passages it returned, and which models it used. For agentic search, the trace also records how many steps the agent took, whether it finished or ran out, and how often it called each tool.
 
 :::
 
 ## Access
 
-Each query only sees what the caller is allowed to read, and the engine logs its access decisions.
+Role-based access control is in progress. When it's in place, each query will only see what the caller is allowed to read. Until then, anyone with an API token can query the whole graph.
 
 ## What the engine offers
 
 | Feature | What you can do |
 | --- | --- |
-| **Connect** | Sources such as Salesforce, SAP SuccessFactors, Google Drive, Google Calendar and relational databases, kept up to date as they change |
-| **Query** | Ask a question and get the statements that answer it, with evidence, and an answer written from them, if you ask for one |
-| **Check** | Open the evidence behind any statement, and see the trace of what an answer used |
+| **Connect** | Sources such as Salesforce, SAP SuccessFactors, Google Drive, Google Calendar, and relational databases, kept up to date as they change |
+| **Query** | Ask a question with deterministic or agentic search, and get the statements that answer it, with their evidence. An engine can also write a short answer from them |
+| **Check** | Open the evidence behind any statement, and, when the engine stores queries, the trace of how a query ran |
 | **Explore** | Browse the graph and an entity's relationships |
-| **Use it from** | MCP (`get_context`), the REST API (`POST /v1/context`) and the UI |
+| **Use it from** | MCP (`get_context`), the REST API (`POST /v1/context`), and the UI |
 
 ## Interfaces
 
-- **MCP:** agents call one tool, `get_context`, with their question.
+- **MCP:** agents call one tool, `get_context`, with their question and, optionally, the search to run.
 - **REST API:** applications send the question to `POST /v1/context`.
 - **UI:** people ask questions, check the evidence behind statements, and browse the graph.
 

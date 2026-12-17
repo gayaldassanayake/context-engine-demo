@@ -5,7 +5,7 @@ description: Run one of the two HHM Consulting agents against the Context Engine
 
 # Connect Your Agent
 
-[This repo]({{repo_url}}) has two agents that answer HHM Consulting questions through the Context Engine. Pick the one in your language, run it, and deploy it to Choreo Cloud.
+[This repo]({{repo_url}}) has two agents that answer HHM Consulting questions through the Context Engine, one in Ballerina and one in Python. Pick one, run it, and deploy it to Choreo Cloud.
 
 | Agent | Language | Guide |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Both agents call the engine over MCP, with one tool: `get_context`. The model de
 
 Both agents send the token as `Authorization: Bearer <token>`. You only supply the token.
 
-On the MCP page, name the token, choose when it expires and select **Create token**. The page also shows the server URL.
+On the MCP page, name the token, choose when it expires, and select **Create token**. The page also shows the server URL.
 
 ![The demo site's MCP page](/img/demo/mcp-page.png)
 
@@ -42,4 +42,10 @@ The reply carries the answer in `response`. Reuse a `session_id` to continue a c
 
 ## Choreo Cloud
 
-Anyone can sign up for [Choreo Cloud](https://console.cloud.choreolabs.com/agent-management). It builds an agent from this repository, runs it, and adds an API endpoint, tracing and a chat window. Each guide ends with the deployment steps.
+Anyone can sign up for [Choreo Cloud](https://console.cloud.choreolabs.com/agent-management) and deploy one of these agents. Point it at this repository and it builds and hosts the agent, and gives you:
+
+- **An API endpoint**, so applications can call the agent.
+- **Tracing**, so you can see each model and tool call behind an answer.
+- **A chat window**, so others can try the agent without running anything.
+
+Each guide ends with the deployment steps.

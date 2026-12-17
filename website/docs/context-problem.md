@@ -6,35 +6,35 @@ import {ContextGap, RagBaseline, ChunkCannotTell, ToolsNoRelationships, ContextC
 
 # The Context Problem
 
-An AI agent can find the right document, call the right tools, and still give the wrong answer. The weak link is what the model was given, not the model: a paragraph without the facts that decide whether it applies, or records without the links between them.
+An AI agent can have access to data via tools and still give the wrong answer. The problem isn't the model's reasoning but the context it reasons over: a paragraph without the facts that decide whether it applies, or records without the connections between them.
 
-Retrieval and tool calls each fall short, because the context an agent needs spans several systems, and those gaps cost the business.
+Each tool returns one piece: a passage from a document search, a record from a lookup. The context an agent needs spans several systems, nothing returns the links between the pieces, and those gaps cost the business.
 
 <ContextGap />
 
-## Agents need enterprise data
+## Agents reach enterprise data through tools
 
-To be useful at work, an agent has to answer from the organisation's own data: the CRM, the HR system, the ERP, application databases, document stores and operational services. Each holds records and documents in its own shape, with its own identifiers, and changes at its own pace.
+To be useful at work, an agent has to answer from the organisation's own data: the CRM, the HR system, the ERP, application databases, document stores, and operational services. Each holds records and documents in its own shape, with its own identifiers, and changes at its own pace.
 
-## RAG answers bounded questions
+An agent reaches that data through **tools**: functions it can call to look something up or act, such as fetching a person's record, querying the CRM, or searching documents. Each **tool call** returns a result, and the model decides what to do next. Agents don't follow a fixed pipeline, and that is where their value comes from: they work autonomously, so they can handle questions nobody planned for.
 
-The usual first step is **RAG** (retrieval-augmented generation): answering from your own content. Ahead of time, documents are cut into short passages called **chunks**. Each chunk is turned into an **embedding**, a list of numbers that captures its meaning, and stored in a vector index where passages with similar meaning sit close together. When a question arrives, it is embedded the same way, the closest chunks are retrieved, and the model answers from the question plus those chunks.
+## Retrieval tools answer bounded questions
+
+For documents, the tool is usually a retrieval tool built on **RAG** (retrieval-augmented generation). Ahead of time, documents are cut into short passages called **chunks**. Each chunk is turned into an **embedding**, a list of numbers that captures its meaning, and stored in a vector index where passages with similar meaning sit close together. When the agent calls the tool with a question, the question is embedded the same way, the closest chunks are returned, and the model answers from them.
 
 <RagBaseline />
 
-Ask about the laptop allowance for a new joinee, and the right paragraph comes back with the answer in it.
+Ask about the laptop allowance for a new joinee, and the retrieval tool returns the right paragraph with the answer in it.
 
 ## A chunk can't say whether it applies
 
-Now a contractor asks whether they can claim home-office equipment. Retrieval finds the equipment policy, and the passage is exactly on topic. But whether it covers this person depends on facts held somewhere else: who they are, and on what terms they work here.
+Now a contractor asks whether they can claim home-office equipment. The retrieval tool finds the equipment policy, and the passage is exactly on topic. But whether it covers this person depends on facts held somewhere else: who they are, and on what terms they work here.
 
 <ChunkCannotTell />
 
-## Tools reach the data, not the relationships
+## More tools reach the data, not the relationships
 
-Agents go further than RAG. They work autonomously and use **tools**: functions they can call to look something up or act, such as fetching a person's record or searching documents. Each **tool call** returns a result, and the model decides what to do next.
-
-Give the agent the contractor's question and it calls two tools. Both succeed. It now has the person and a policy, but not the record that links them: the engagement that says this person is an agency-supplied contractor.
+So the agent calls another tool to look up the person. Both calls succeed. It now has the person and a policy, but not the record that links them: the engagement that says this person is an agency-supplied contractor.
 
 <ToolsNoRelationships />
 
@@ -58,13 +58,13 @@ In Run A, the agent recognises that the Acme account in the CRM and the company 
 
 ## The cost
 
-Models reason well over what they are given, but that may be missing, wrong or ungoverned.
+Models reason well over what they are given, but that may be missing, wrong, or ungoverned.
 
-Detailed prompts, fine-grained tools and skills (packaged instructions for a task) help, but they cost autonomy and assume the questions are known up front, which is rarely true in natural language. Left to work it out at run time, agents can break down at scale:
+Detailed prompts, fine-grained tools, and skills (packaged instructions for a task) help because they write the missing context in by hand: which record to check first, which policy applies to whom. But that costs autonomy and assumes the questions are known up front, which is rarely true in natural language. The same knowledge is written again for each agent and kept up to date by hand as the systems change. Left to work it out at run time instead, agents can break down at scale:
 
 - **Missed.** Not every tool gets called, and not every relationship is found.
 - **Inconsistent.** Context differs across turns and across agents.
-- **Repeated.** The same discovery work, again and again.
+- **Repeated.** The same discovery work, again and again, at run time or in hand-written prompts.
 - **Unrecorded.** Little record of what an agent relied on when it acted.
 - **Rebuilt.** Each team rewires data access and access control.
 

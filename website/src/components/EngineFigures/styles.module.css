@@ -423,14 +423,6 @@
   border-radius: 999px;
 }
 
-.loop {
-  min-width: 0;
-  padding: 0.9rem 0.9rem 1rem;
-  background: var(--ef-tint);
-  border: 1.5px dashed var(--ef-accent);
-  border-radius: 16px;
-}
-
 .loopHead {
   font-weight: 700;
   color: var(--wso2-accent-text);
@@ -524,6 +516,98 @@
   color: var(--wso2-heading-color);
 }
 
+.modes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.modeOr {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wso2-text-muted);
+}
+
+.modeOr::before,
+.modeOr::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--wso2-surface-border);
+}
+
+.mode {
+  min-width: 0;
+  padding: 0.9rem 0.9rem 1rem;
+  background: var(--ef-card);
+  border: 1.5px solid var(--wso2-surface-border);
+  border-radius: 16px;
+}
+
+.modeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.6rem;
+}
+
+.modeName {
+  font-family: var(--ifm-heading-font-family);
+  font-weight: 700;
+  color: var(--wso2-heading-color);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seed {
+  margin-top: 0.55rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+  color: var(--ifm-font-color-secondary);
+  background: var(--ef-card);
+  border: 1px dashed var(--wso2-surface-border);
+  border-radius: 8px;
+}
+
+.mode .loopHead {
+  margin-top: 0.6rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--wso2-heading-color);
+  background: var(--ef-card);
+  border: 1px solid color-mix(in srgb, var(--ef-accent) 45%, transparent);
+  border-radius: 999px;
+}
+
+
 @container (min-width: 640px) {
   .arch {
     grid-template-columns: minmax(0, 0.85fr) 5.5rem minmax(0, 1.2fr) 4.5rem minmax(0, 1.05fr);
@@ -567,8 +651,12 @@
   }
 
   .query {
-    grid-template-columns: max-content 3rem minmax(0, 1.6fr) 4rem minmax(0, 1fr);
+    grid-template-columns: max-content 4rem minmax(0, 2.2fr) 3rem minmax(0, 1fr);
     align-items: center;
+  }
+
+  .modes {
+    grid-template-rows: 1fr auto 1fr;
   }
 }
 

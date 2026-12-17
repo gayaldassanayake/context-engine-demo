@@ -68,7 +68,7 @@ Reuse the same `session_id` to continue a conversation. To ask from the terminal
 
 ## Deploy to Choreo Cloud
 
-The platform builds the agent from this repository, runs it in a Development environment, and adds an API endpoint, tracing and a chat window.
+The platform builds the agent from this repository, runs it in a Development environment, and adds an API endpoint, tracing, and a chat window.
 
 <Graph
   label="How Choreo Cloud builds and runs the Python Agent"
@@ -93,7 +93,7 @@ The platform builds the agent from this repository, runs it in a Development env
   ]}
 />
 
-Have the engine URL, the token and a model key ready before you start.
+Have the engine URL, the token, and a model key ready before you start.
 
 <Steps level={3}>
 
@@ -144,7 +144,7 @@ Add these under **Environment Variables**:
 
 To override the model, also set `LLM_MODEL`. To use a Choreo Cloud LLM provider instead of your own key, set `USE_LLM_PROVIDER=true` in place of `OPENAI_API_KEY` and attach the provider to the agent. Choreo Cloud then sets `LLM_PROVIDER_URL` and `LLM_PROVIDER_KEY`.
 
-Mark the URL, the token and the key as secrets. The form only lets you add a new row once the previous one has a value.
+Mark the URL, the token, and the key as secrets. The form only lets you add a new row once the previous one has a value.
 
 ![Environment variables](/img/deploy/python-04-environment-variables.jpg)
 
@@ -154,7 +154,7 @@ Mark the URL, the token and the key as secrets. The form only lets you add a new
 
 ![Builds](/img/deploy/python-05-build.jpg)
 
-**Deploy** shows when the environment is live, along with the agent's URL and its runtime settings: CORS on, API key authentication and tracing. Change the environment variables later under **Configurations and Secrets**, then redeploy. After pushing new code, trigger a new build and deploy it.
+**Deploy** shows when the environment is live, along with the agent's URL and its runtime settings: CORS on, API key authentication, and tracing. Change the environment variables later under **Configurations and Secrets**, then redeploy. After pushing new code, trigger a new build and deploy it.
 
 ![Deployment](/img/deploy/python-06-deploy.jpg)
 

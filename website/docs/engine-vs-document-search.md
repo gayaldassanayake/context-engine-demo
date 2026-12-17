@@ -34,17 +34,17 @@ The engine has already turned each document into statements, such as this one:
 
 <Statement subject="final presentation" relation="scheduled on" object="2026-12-21" />
 
-The agent searches by meaning over the graph's statements and entities as well as passages, follows relationships and reads the evidence behind each statement until it has enough, so a question about a date or a person reaches the statements that hold it, not just the passages that read most like the question. See [how a question is answered](./context-engine.md#how-a-question-is-answered).
+The agent searches by meaning over the graph's statements and entities as well as passages, follows relationships, and reads the evidence behind each statement until it has enough, so a question about a date or a person reaches the statements that hold it, not just the passages that read most like the question. See [how a question is answered](./context-engine.md#how-a-question-is-answered).
 
 ## An answer spread over many look-alike documents
 
 > What engagements have their final presentation on December 21, 2026?
 
-The answer is six engagements: Burdock Garden Centres, Jasper Hardware, Lantern Home Stores, Mainsail Inns, Moorhen Solar and Vetch Builders. Each date is in the engagement's statement of work.
+The answer is six engagements: Burdock Garden Centres, Jasper Hardware, Lantern Home Stores, Mainsail Inns, Moorhen Solar, and Vetch Builders. Each date is in the engagement's statement of work.
 
 <SearchComparison example="finalPresentations" />
 
-- **What document search gets wrong.** Every statement of work is written from the same template, so they all look alike to the search. The Foxtail, Pennyroyal and Millrace statements of work, with final presentations on other days, rank alongside the right ones and take half the slots.
+- **What document search gets wrong.** Every statement of work is written from the same template, so they all look alike to the search. The Foxtail, Pennyroyal, and Millrace statements of work, with final presentations on other days, rank alongside the right ones and take half the slots.
 - **How the engine gets it right.** Each statement of work gave the engine a statement linking that engagement's final presentation to its date. The agent reaches all six through the date, each backed by its statement of work.
 
 ## A person mentioned once, and someone else with the same first name
@@ -62,7 +62,7 @@ The answer is two reports: Foxtail Metalworks supply chain review (prepared by R
 
 Getting the right list once is only part of it:
 
-- **Consistent answers.** Every turn and every agent reads from the same graph and the same statements, so answers rest on the same facts instead of whatever each run happens to find.
+- **Consistent answers.** Every turn and every agent reads from the same graph and the same statements, so answers rest on the same evidence instead of whatever each run happens to find.
 - **No repeated discovery work.** Documents are turned into statements once, when they arrive. Nobody has to re-read and re-interpret the same files for each new question.
 - **A record of what each answer rested on.** Every statement links to its source document, so you can see which documents an answer came from.
 

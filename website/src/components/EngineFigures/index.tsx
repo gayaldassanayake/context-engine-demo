@@ -128,8 +128,8 @@ export function ContextLayerArchitecture(): ReactNode {
           </ul>
         </div>
         <div className={styles.sources}>
-          <span className={styles.sourcesName}>Sources</span>
-          <span className={styles.sourcesText}>send records and changes</span>
+          <span className={styles.sourcesName}>Integrations</span>
+          <span className={styles.sourcesText}>keep the engine in sync</span>
           <span className={styles.arrowLine} aria-hidden="true" />
         </div>
         <div className={styles.engine} role="group" aria-label="The Context Engine">
@@ -141,8 +141,8 @@ export function ContextLayerArchitecture(): ReactNode {
               <span>Entities, relationships, and statements with their evidence</span>
             </li>
             <li>
-              <strong>Agentic queries</strong>
-              <span>An agent explores the graph for each question</span>
+              <strong>Two search modes</strong>
+              <span>A fixed graph search, or an agent that explores the graph</span>
             </li>
             <li>
               <strong>Access</strong>
@@ -173,7 +173,7 @@ export function ContextLayerArchitecture(): ReactNode {
       </div>
       <figcaption className={styles.caption}>
         <span className={styles.captionLead}>One layer between your systems and everything that needs context.</span>{' '}
-        Agents, applications and people all ask the same graph.
+        Agents, applications, and people all ask the same graph.
       </figcaption>
     </figure>
   );
@@ -261,67 +261,85 @@ export function StatementWithEvidence(): ReactNode {
       </div>
       <figcaption className={styles.caption}>
         <span className={styles.captionLead}>Every statement keeps what it was taken from.</span> Follow any answer back
-        to the passage or row, the source, the record and its version.
+        to the passage or row, the source, the record, and its version.
       </figcaption>
     </figure>
   );
 }
 
-const tools = [
+const deterministicSteps = [
   {
-    title: 'Search the graph',
-    text: 'Find entities and statements close in meaning to the question',
+    title: 'Match by meaning',
+    text: 'Entity names, passages and statements closest to the question',
   },
   {
-    title: 'Follow relationships',
-    text: 'Move to the entities connected to them',
+    title: 'Spread along relationships',
+    text: 'Weight flows from those matches across the graph',
   },
   {
-    title: 'Read the evidence',
-    text: 'Check the passages and rows behind the statements',
+    title: 'Rank the statements',
+    text: 'The highest-scoring come back, up to the limit',
   },
 ];
 
-export function AgenticQueryFlow(): ReactNode {
+const agentTools = ['Follow relationships', 'Search again', 'Find passages', 'Filter records', 'Read a passage'];
+
+export function QueryModesFlow(): ReactNode {
   return (
     <figure className={styles.figure}>
       <div className={styles.query}>
         <div className={styles.question}>Question</div>
         <Arrow />
-        <div className={styles.loop} role="group" aria-label="The agent explores the graph">
-          <div className={styles.loopHead}>An agent explores the graph with tools</div>
-          <ol className={styles.tools}>
-            {tools.map((t) => (
-              <li key={t.title} className={styles.toolStep}>
-                <strong>{t.title}</strong>
-                <span>{t.text}</span>
-              </li>
-            ))}
-          </ol>
-          <div className={styles.decision}>
-            <span className={styles.decisionAsk}>Enough to answer?</span>
-            <span className={styles.decisionNo}>
-              <svg className={styles.again} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                <path d="M13 8a5 5 0 1 1-1.5-3.55M13 2.5v2.5h-2.5" />
-              </svg>
-              No: keep exploring
-            </span>
+        <div className={styles.modes}>
+          <div className={styles.mode} role="group" aria-label="Deterministic search">
+            <div className={styles.modeHead}>
+              <span className={styles.modeName}>Deterministic</span>
+            </div>
+            <ol className={styles.steps}>
+              {deterministicSteps.map((t) => (
+                <li key={t.title} className={styles.toolStep}>
+                  <strong>{t.title}</strong>
+                  <span>{t.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className={styles.modeOr} aria-hidden="true">
+            or
+          </div>
+          <div className={styles.mode} role="group" aria-label="Agentic search">
+            <div className={styles.modeHead}>
+              <span className={styles.modeName}>Agentic</span>
+            </div>
+            <div className={styles.seed}>Starts from the deterministic result</div>
+            <div className={styles.loopHead}>An agent picks tools, step by step</div>
+            <ul className={styles.chips}>
+              {agentTools.map((t) => (
+                <li key={t} className={styles.chip}>
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <div className={styles.decision}>
+              <span className={styles.decisionAsk}>Question covered?</span>
+              <span className={styles.decisionNo}>
+                <svg className={styles.again} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M13 8a5 5 0 1 1-1.5-3.55M13 2.5v2.5h-2.5" />
+                </svg>
+                No: keep exploring
+              </span>
+            </div>
           </div>
         </div>
-        <Arrow label="Yes" />
+        <Arrow />
         <div className={styles.result}>
           <strong>Statements with their evidence</strong>
-          <span>and, if asked, an answer written only from them</span>
         </div>
       </div>
       <div className={styles.trace}>
         <span className={styles.traceName}>Trace kept</span>
         <span>Every query keeps a record of what it used.</span>
       </div>
-      <figcaption className={styles.caption}>
-        <span className={styles.captionLead}>The agent decides what to look at next,</span> and stops when the
-        statements it has found answer the question.
-      </figcaption>
     </figure>
   );
 }

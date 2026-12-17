@@ -7,7 +7,7 @@ import {Graph} from '@site/src/components/Diagram';
 
 # The Scenario: HHM Consulting
 
-HHM Consulting is a fictional management consulting firm. Its consultants help small and mid-sized businesses, such as Brightline Couriers, Mosswood Hotels and Pellow Outdoor Gear, with strategy, operations, and people and organisation, mostly over online calls. All names are fictional.
+HHM Consulting is a fictional management consulting firm. Its consultants help small and mid-sized businesses, such as Brightline Couriers, Mosswood Hotels, and Pellow Outdoor Gear, with strategy, operations, and people and organisation, mostly over online calls. All names are fictional.
 
 The demo uses this firm's records, which live in five sources. A [Context Engine](./context-engine.md) has read all five, so you can ask questions across them on the [demo site]({{demo_site_url}}).
 
@@ -15,8 +15,8 @@ The demo uses this firm's records, which live in five sources. A [Context Engine
 
 | Source | What it holds |
 | --- | --- |
-| **Salesforce** | Clients (accounts), their contacts, and engagements (opportunities) won, lost and in the pipeline |
-| **SAP SuccessFactors** | The staff directory: employees, their roles, start dates and contact details |
+| **Salesforce** | Clients (accounts), their contacts, and engagements (opportunities) won, lost, and in the pipeline |
+| **SAP SuccessFactors** | The staff directory: employees, their roles, start dates, and contact details |
 | **PostgreSQL** | Client payments, and the consultants with the clients each one works with |
 | **Google Drive** | Proposals, statements of work, kick-off and other meeting notes, reports, and the firm's policies |
 | **Google Calendar** | The consultants' meetings: client calls and workshops |
@@ -53,7 +53,7 @@ Each source holds only part of the picture. A client, for example, is an account
   ]}
 />
 
-A person links across systems: the same email address appears in SAP, in the consultants table, on Salesforce contacts and on calendar invitations.
+A person links across systems: the same email address appears in SAP, in the consultants table, on Salesforce contacts, and on calendar invitations.
 
 ## Questions to try
 
@@ -71,10 +71,10 @@ To see why plain document search misses answers like these, read [the engine vs 
 
 | Feature | What you can do |
 | --- | --- |
-| [**Ask**](#ask) | Ask a question and get the statements that answer it, each with its evidence, and an answer written from them, if you ask for one |
+| [**Ask**](#ask) | Ask a question and get the statements that answer it, each with its evidence, and an answer written from them |
 | [**Check**](#check) | See which entities and links an answer used, highlighted on the whole graph |
 | [**Graph**](#graph) | Browse the graph and an entity's relationships, and open the evidence and provenance behind any relationship |
-| [**Sources**](#sources) | Browse each source's records |
+| [**Sources**](#sources) | Browse each source's records (demo only) |
 | [**API and MCP**](#api-and-mcp) | Use the engine from your own code over a REST API, or from an agent over MCP with one tool, `get_context` |
 
 ### Ask
@@ -83,7 +83,7 @@ Type a question, or pick one under **Try a question**. The answer comes first, w
 
 ![An answer on the Ask page](/img/demo/ask-answer.png)
 
-**Statements** lists those facts, each with the sources it came from. **Sources** shows the passages and rows themselves, with the file or record they belong to.
+**Statements** lists them, each with the sources it came from. **Sources** shows the passages and rows themselves, with the file or record they belong to.
 
 ![The statements behind the answer](/img/demo/ask-statements.png)
 
@@ -105,13 +105,15 @@ Select an entity to see its neighbours and the passages that mention it.
 
 ![Pellow Outdoor Gear and its relationships](/img/demo/graph-entity-pellow.jpg)
 
-Select a relationship to see where it came from: the source, the record, its version and the passage.
+Select a relationship to see where it came from: the source, the record, its version, and the passage.
 
 ![The evidence and provenance behind a relationship](/img/demo/graph-evidence-provenance.jpg)
 
 ### Sources
 
-**Sources** shows each connected system, how many records it holds and when the engine last read it. **Browse** opens its records.
+**Sources** shows each connected system, how many records it holds, and when the engine last read it. **Browse** opens its records.
+
+This page is only in the demo, so you can see the sample data the answers come from. It isn't part of the engine.
 
 ![The Sources page](/img/demo/sources-overview.png)
 

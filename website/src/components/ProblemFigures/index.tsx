@@ -259,7 +259,7 @@ export function ContextChain({example = 'contractor'}: {example?: 'contractor' |
             </div>
             <div className={clsx(styles.card, styles.wrongCard)}>
               <div className={styles.meta}>
-                <Tick mark="wrong" /> What retrieval returned
+                <Tick mark="wrong" /> What the retrieval tool returned
               </div>
               <div className={styles.quote}>Equipment policy v3 · §4</div>
               <div className={clsx(styles.verdict, styles.wrong)}>Not the governing policy for this person.</div>
@@ -354,10 +354,10 @@ export function TwoRuns(): ReactNode {
 type Piece = {system: string; piece: string; via: string};
 
 const pieces: Piece[] = [
-  {system: 'CRM', piece: 'A record', via: 'tool call'},
-  {system: 'HR system', piece: 'A record', via: 'tool call'},
-  {system: 'Document store', piece: 'A relevant passage', via: 'retrieval'},
-  {system: 'ERP', piece: 'A record', via: 'tool call'},
+  {system: 'CRM', piece: 'A record', via: 'get_account'},
+  {system: 'HR system', piece: 'A record', via: 'get_person'},
+  {system: 'Document store', piece: 'A relevant passage', via: 'search_documents'},
+  {system: 'ERP', piece: 'A record', via: 'get_invoice'},
 ];
 
 export function ContextGap(): ReactNode {
@@ -372,7 +372,9 @@ export function ContextGap(): ReactNode {
               <span className={styles.gapPiece}>
                 <Tick mark="right" /> {p.piece}
               </span>
-              <span className={styles.gapVia}>via {p.via}</span>
+              <span className={styles.gapVia}>
+                via <code>{p.via}</code>
+              </span>
             </li>
             {i < pieces.length - 1 && (
               <li className={styles.gapLink} aria-hidden="true">
