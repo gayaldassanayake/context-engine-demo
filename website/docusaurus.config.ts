@@ -98,7 +98,7 @@ const config: Config = {
       title: 'Choreo Context Engine',
       logo: sharedNavbarLogo,
       items: [
-        { ...sharedGithubNavbarItem, href: REPO_URL },
+        { ...sharedGithubNavbarItem, href: REPO_URL, 'aria-label': 'GitHub repository' },
         {
           html: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Demo Site',
           href: DEMO_SITE_URL,

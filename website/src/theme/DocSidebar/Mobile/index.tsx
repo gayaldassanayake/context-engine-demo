@@ -28,7 +28,7 @@ function DocSidebarMobileSecondaryMenu({ sidebar, path }: Props): ReactNode {
           level={1}
         />
       </ul>
-      <SidebarActions showGithub />
+      <SidebarActions />
     </>
   );
 }
