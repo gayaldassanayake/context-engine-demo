@@ -12,6 +12,8 @@ description: Run one of the two HHM Consulting agents against the Context Engine
 | `hhm_hr_agent` | Ballerina | [Choreo Labs Agent](choreo-labs-agent.md) |
 | `hhm_management_agent` | Python | [Python Agent](python-agent.md) |
 
+The repo also has `hhm_hr_rag_agent`, which answers without the engine. It queries the source systems directly and searches the Drive PDFs with RAG, so you can compare its answers with the engine's. It runs locally only. See its [README]({{repo_url}}/tree/main/agents/choreo/hhm_hr_rag_agent).
+
 Both agents call the engine over MCP, with one tool: `get_context`. The model decides when to call it and writes the answer from what comes back.
 
 ## What you need

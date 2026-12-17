@@ -59,6 +59,17 @@ curl -s localhost:8000/chat -H 'Content-Type: application/json' -d '{
 }'
 ```
 
+### Chat in Agent Builder
+
+To chat with the agent inside Agent Builder, open the `hhmHrAgent` node's menu and pick **Chat**. Agent Builder adds `_agent_chat.bal`, a test-only chat service on the default HTTP listener (port 9090), and opens a chat panel. Restart the agent so the new service starts. The default listener times out after 60 seconds, and many answers take longer, so raise its timeout in `Config.toml`:
+
+```toml
+[ballerina.http.defaultListenerConfig]
+timeout = 300.0
+```
+
+`_agent_chat.bal` is gitignored. It is for local testing only.
+
 ## Deploy to Choreo Cloud
 
 The platform builds the agent from this repository, runs it in a Development environment, and adds an API endpoint, tracing and a chat window.
@@ -120,7 +131,7 @@ Give the agent a name; the handle is derived from it. The source is this reposit
 
 ### Build type and agent type
 
-Under **Build Details**, choose **Ballerina**; the form starts on Python. Keep auto instrumentation on. The platform's tracing needs `ballerinax/amp`, and the agent already imports it.
+Under **Build Details**, choose **Ballerina**; the form starts on Python. Keep auto instrumentation on. The platform's tracing needs `ballerinax/amp`, which the agent already uses for its chat service.
 
 The agent serves the platform's standard chat contract (`POST /chat` on port 8000, `{message, session_id, context}` in, `{response}` out), so it is a **Chat agent**. The default TCP readiness check on 8000 fits.
 

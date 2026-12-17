@@ -47,14 +47,24 @@ function CodeFoldToggle({
   label,
   hiddenLineCount,
   showLineNumbers,
+  lineNumber,
   expanded,
   onClick,
 }) {
   return (
     <span className={clsx(styles.codeFoldLine, showLineNumbers && styles.codeFoldLineWithNumber)}>
-      {showLineNumbers ? <span className={styles.codeFoldLineNumber} /> : null}
+      {showLineNumbers ? (
+        <span
+          className={styles.codeFoldLineNumber}
+          style={{counterSet: `line-count ${lineNumber - 1}`}}
+        />
+      ) : null}
       <span className={styles.codeFoldLineContent}>
-        <button type="button" className={styles.codeFoldButton} onClick={onClick}>
+        <button
+          type="button"
+          className={styles.codeFoldButton}
+          aria-expanded={expanded}
+          onClick={onClick}>
           {expanded ? '// - ' : '// + '}
           {label ?? 'collapsed code'}
           {!expanded && hiddenLineCount > 0 ? ` (${hiddenLineCount} lines)` : ''}
@@ -75,6 +85,15 @@ function CodeLines({
 }) {
   const [expandedFolds, setExpandedFolds] = React.useState({});
   const renderedLines = [];
+  const showLineNumbers = lineNumbersStart !== undefined;
+  const linePropsFor = (index) =>
+    showLineNumbers
+      ? (props) =>
+          getLineProps({
+            ...props,
+            style: {...props.style, counterSet: `line-count ${lineNumbersStart + index}`},
+          })
+      : getLineProps;
 
   for (let i = 0; i < lines.length; i += 1) {
     const sourceLine = sourceLines[i] ?? '';
@@ -94,7 +113,8 @@ function CodeLines({
           key={foldKey}
           label={foldStart[1]}
           hiddenLineCount={Math.max(endIndex - i - 1, 0)}
-          showLineNumbers={lineNumbersStart !== undefined}
+          showLineNumbers={showLineNumbers}
+          lineNumber={showLineNumbers ? lineNumbersStart + i : undefined}
           expanded={expanded}
           onClick={() =>
             setExpandedFolds((current) => ({
@@ -111,10 +131,10 @@ function CodeLines({
             <Line
               key={foldedLineIndex}
               line={lines[foldedLineIndex]}
-              getLineProps={getLineProps}
+              getLineProps={linePropsFor(foldedLineIndex)}
               getTokenProps={getTokenProps}
               classNames={lineClassNames[foldedLineIndex]}
-              showLineNumbers={lineNumbersStart !== undefined}
+              showLineNumbers={showLineNumbers}
             />,
           );
         }
@@ -132,10 +152,10 @@ function CodeLines({
       <Line
         key={i}
         line={lines[i]}
-        getLineProps={getLineProps}
+        getLineProps={linePropsFor(i)}
         getTokenProps={getTokenProps}
         classNames={lineClassNames[i]}
-        showLineNumbers={lineNumbersStart !== undefined}
+        showLineNumbers={showLineNumbers}
       />,
     );
   }

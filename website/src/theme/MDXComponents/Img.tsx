@@ -16,7 +16,7 @@ export default function ImgWrapper(props: Props): React.ReactElement {
       target="_blank"
       rel="noopener noreferrer"
       className="zoomable-img-link"
-      aria-label="Open image in new tab"
+      aria-label={props.alt ? `Open image in new tab: ${props.alt}` : 'Open image in new tab'}
     >
       <OriginalImg {...props} />
     </a>

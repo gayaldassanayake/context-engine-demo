@@ -21,7 +21,7 @@ Prism.languages.ballerina = {
     alias: 'builtin',
   },
 
-  // Module-qualified types: devant:BinaryDataLoader, twilio:Client, http:Listener
+  // Module-qualified types: ai:Agent, twilio:Client, http:Listener
   'class-name': /\b[a-z]\w*:[A-Z]\w*\b/,
 
   // Standalone PascalCase user-defined types and records

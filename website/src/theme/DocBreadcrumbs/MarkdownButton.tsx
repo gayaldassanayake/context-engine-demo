@@ -12,6 +12,7 @@ export default function MarkdownButton({ markdownUrl }: MarkdownButtonProps): Re
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -24,6 +25,13 @@ export default function MarkdownButton({ markdownUrl }: MarkdownButtonProps): Re
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const closeMenu = () => {
+    if (dropdownRef.current?.contains(document.activeElement)) {
+      triggerRef.current?.focus();
+    }
+    setIsOpen(false);
+  };
+
   const handleCopyPage = async () => {
     try {
       setCopyError(false);
@@ -32,21 +40,21 @@ export default function MarkdownButton({ markdownUrl }: MarkdownButtonProps): Re
       const markdown = await response.text();
       await navigator.clipboard.writeText(markdown);
       setCopied(true);
-      setIsOpen(false);
+      closeMenu();
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error('Failed to copy page content:', err);
       setCopyError(true);
       setTimeout(() => {
         setCopyError(false);
-        setIsOpen(false);
+        closeMenu();
       }, 3000);
     }
   };
 
   const handleViewMarkdown = () => {
     window.open(markdownUrl, '_blank');
-    setIsOpen(false);
+    closeMenu();
   };
 
   const getFullMarkdownUrl = () => {
@@ -69,11 +77,11 @@ export default function MarkdownButton({ markdownUrl }: MarkdownButtonProps): Re
 
   const handleOpenInClaude = () => {
     window.open(`https://claude.ai/new?q=${encodeURIComponent(getPromptWithMarkdown())}`, '_blank');
-    setIsOpen(false);
+    closeMenu();
   };
 
   const handleDownloadPdf = () => {
-    setIsOpen(false);
+    closeMenu();
     // The browser's native print-to-PDF, not a server-rendered PDF -- no
     // backend/service needed. Print-specific CSS (custom.css's @media
     // print block) hides the navbar/sidebar/TOC/footer chrome so the
@@ -85,12 +93,12 @@ export default function MarkdownButton({ markdownUrl }: MarkdownButtonProps): Re
 
   const handleOpenInChatGPT = () => {
     window.open(`https://chat.openai.com/?q=${encodeURIComponent(getPromptWithHtml())}`, '_blank');
-    setIsOpen(false);
+    closeMenu();
   };
 
   const handleOpenInPerplexity = () => {
     window.open(`https://www.perplexity.ai/?q=${encodeURIComponent(getPromptWithMarkdown())}`, '_blank');
-    setIsOpen(false);
+    closeMenu();
   };
 
   const handleOpenInGemini = () => {
@@ -102,12 +110,13 @@ export default function MarkdownButton({ markdownUrl }: MarkdownButtonProps): Re
     // actually link to for their "Open in Gemini" button.
     const params = new URLSearchParams({ q: getPromptWithMarkdown(), udm: '50' });
     window.open(`https://www.google.com/search?${params.toString()}`, '_blank');
-    setIsOpen(false);
+    closeMenu();
   };
 
   return (
     <div className={styles.markdownDropdownContainer} ref={dropdownRef}>
       <button
+        ref={triggerRef}
         className={styles.markdownDropdownButton}
         onClick={() => setIsOpen(!isOpen)}
         type="button"
@@ -120,6 +129,10 @@ export default function MarkdownButton({ markdownUrl }: MarkdownButtonProps): Re
         <span className={styles.markdownDropdownButtonLabel}>{copied ? 'Copied!' : copyError ? 'Copy failed!' : 'Copy page'}</span>
         <ChevronIcon isOpen={isOpen} />
       </button>
+
+      <span role="status" className="visually-hidden">
+        {copied ? 'Page copied as Markdown' : copyError ? 'Copy failed' : ''}
+      </span>
 
       {isOpen && (
         <>

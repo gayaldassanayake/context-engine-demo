@@ -1487,6 +1487,10 @@ table th {
   color: var(--wso2-text-muted);
 }
 
+[data-theme='dark'] .table-of-contents__link--active {
+  color: var(--wso2-accent-text);
+}
+
 .table-of-contents__link:hover {
   color: var(--wso2-accent-text);
 }
@@ -1858,8 +1862,10 @@ hr {
   .navbar,
   .theme-doc-sidebar-container,
   .theme-doc-toc-desktop,
+  [class*="tocCol"],
   .theme-doc-toc-mobile,
   .theme-doc-breadcrumbs,
+  [class*="topRow"],
   .theme-doc-footer,
   .theme-doc-version-badge,
   .pagination-nav,

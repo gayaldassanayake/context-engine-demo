@@ -128,7 +128,7 @@ Set the build details:
 - **Auto instrumentation:** on, so the platform adds tracing
 - **Agent type:** Chat agent (`POST /chat` on port 8000)
 
-You don't need to attach an LLM provider or an MCP server. The agent brings its own model key and calls the engine itself.
+You don't need to attach an MCP server, because the agent calls the engine itself. Attach an LLM provider only if you use one in place of your own key, as described below.
 
 ![Build and agent type](/img/deploy/python-03-build-and-type.jpg)
 
@@ -142,7 +142,7 @@ Add these under **Environment Variables**:
 | `CONTEXT_ENGINE_API_KEY` | The engine's API token | yes |
 | `OPENAI_API_KEY` | Your OpenAI API key | yes |
 
-To override the model, also set `LLM_MODEL`. To use a Choreo Cloud LLM provider instead of your own key, set `USE_LLM_PROVIDER=true` and attach the provider to the agent.
+To override the model, also set `LLM_MODEL`. To use a Choreo Cloud LLM provider instead of your own key, set `USE_LLM_PROVIDER=true` in place of `OPENAI_API_KEY` and attach the provider to the agent. Choreo Cloud then sets `LLM_PROVIDER_URL` and `LLM_PROVIDER_KEY`.
 
 Mark the URL, the token and the key as secrets. The form only lets you add a new row once the previous one has a value.
 

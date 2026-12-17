@@ -4,7 +4,8 @@ const { processMarkdownFile } = require('./mdxProcessor');
 const { replaceTokens } = require('../../src/plugins/siteTokens');
 
 module.exports = function pluginMarkdownExport(context, options = {}) {
-  const { siteDir } = context;
+  const { siteDir, siteConfig } = context;
+  const siteBase = `${siteConfig.url}${siteConfig.baseUrl}`.replace(/\/$/, '');
   let loadedContent;
 
   // Recursively find all .md and .mdx files
@@ -80,7 +81,8 @@ module.exports = function pluginMarkdownExport(context, options = {}) {
         const cleanMarkdown = await processMarkdownFile(
           sourceContent,
           {}, // No constants for now
-          path.dirname(fullPath)
+          path.dirname(fullPath),
+          { siteBase }
         );
 
         fs.mkdirSync(path.dirname(outputPath), { recursive: true });

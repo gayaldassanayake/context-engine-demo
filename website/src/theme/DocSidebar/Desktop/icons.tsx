@@ -59,13 +59,13 @@ function FallbackIcon(): ReactNode {
   );
 }
 
-const ICONS_BY_LABEL: Record<string, () => ReactNode> = {
-  'choreo context engine': ContextEngineGraphIcon,
-  'the demo: hhm consulting': DemoIcon,
-  'connect your agent': ConnectorsIcon,
-};
+const ICONS_BY_LABEL = new Map<string, () => ReactNode>([
+  ['choreo context engine', ContextEngineGraphIcon],
+  ['the demo: hhm consulting', DemoIcon],
+  ['connect your agent', ConnectorsIcon],
+]);
 
 export function railIconFor(label: string): ReactNode {
-  const Icon = ICONS_BY_LABEL[label.trim().toLowerCase()] ?? FallbackIcon;
+  const Icon = ICONS_BY_LABEL.get(label.trim().toLowerCase()) ?? FallbackIcon;
   return <Icon />;
 }

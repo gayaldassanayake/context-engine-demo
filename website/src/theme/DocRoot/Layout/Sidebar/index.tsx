@@ -29,7 +29,7 @@
  * Connector Catalog) implements that there instead of here, so this file
  * never needs to know what a "connector" is.
  */
-import React, { useState, useCallback, useEffect, useMemo, type ReactNode } from 'react';
+import React, { useState, useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { prefersReducedMotion, ThemeClassNames } from '@docusaurus/theme-common';
 import { useDocsSidebar } from '@docusaurus/plugin-content-docs/client';
@@ -40,6 +40,12 @@ import type { Props } from '@theme/DocRoot/Layout/Sidebar';
 import sidebarTransform from '@site/src/theme-local/sidebarTransform';
 
 import styles from './styles.module.css';
+
+function willAnimateCollapse(aside: HTMLElement | null): boolean {
+  if (!aside || aside.classList.contains(styles.docSidebarContainerHidden)) return false;
+  const style = getComputedStyle(aside);
+  return style.display !== 'none' && parseFloat(style.transitionDuration) > 0;
+}
 
 function ResetOnSidebarChange({ children }: { children: ReactNode }) {
   const sidebar = useDocsSidebar();
@@ -60,6 +66,7 @@ export default function DocRootLayoutSidebar({
     [sidebar, pathname, baseUrl],
   );
   const [hiddenSidebar, setHiddenSidebar] = useState(false);
+  const asideRef = useRef<HTMLElement>(null);
   const toggleSidebar = useCallback(() => {
     if (hiddenSidebar) {
       setHiddenSidebar(false);
@@ -81,6 +88,9 @@ export default function DocRootLayoutSidebar({
   useEffect(() => {
     const mql = window.matchMedia('(max-width: 1200px)');
     const applyForMatch = (matches: boolean) => {
+      if (matches && !willAnimateCollapse(asideRef.current)) {
+        setHiddenSidebar(true);
+      }
       setHiddenSidebarContainer(matches);
       if (!matches) {
         setHiddenSidebar(false);
@@ -95,13 +105,14 @@ export default function DocRootLayoutSidebar({
 
   return (
     <aside
+      ref={asideRef}
       className={clsx(
         ThemeClassNames.docs.docSidebarContainer,
         styles.docSidebarContainer,
         hiddenSidebarContainer && styles.docSidebarContainerHidden,
       )}
       onTransitionEnd={(e) => {
-        if (!e.currentTarget.classList.contains(styles.docSidebarContainer)) {
+        if (e.target !== e.currentTarget || e.propertyName !== 'flex-basis') {
           return;
         }
         if (hiddenSidebarContainer) {

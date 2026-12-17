@@ -80,7 +80,17 @@ function firstInternalPage(item: Props['sidebar'][number]): string | undefined {
  * category's own index page if it has one) and re-expands the sidebar; an
  * item with no internal page to open only re-expands it. The
  * search button opens the search dialog without expanding the sidebar. */
-function IconRail({ sidebar, onExpand }: { sidebar: Props['sidebar']; onExpand: () => void }): ReactNode {
+function IconRail({
+  sidebar,
+  onExpand,
+  onToggle,
+  toggleRef,
+}: {
+  sidebar: Props['sidebar'];
+  onExpand: () => void;
+  onToggle: () => void;
+  toggleRef: React.RefObject<HTMLButtonElement | null>;
+}): ReactNode {
   const history = useHistory();
   const openSection = (item: Props['sidebar'][number]) => {
     const href = firstInternalPage(item);
@@ -91,8 +101,9 @@ function IconRail({ sidebar, onExpand }: { sidebar: Props['sidebar']; onExpand: 
   return (
     <nav className={styles.rail}>
       <button
+        ref={toggleRef}
         type="button"
-        onClick={onExpand}
+        onClick={onToggle}
         title="Expand navigation"
         aria-label="Expand navigation"
         className={styles.railButton}>
@@ -122,7 +133,7 @@ function IconRail({ sidebar, onExpand }: { sidebar: Props['sidebar']; onExpand: 
  * so browsing within a section never moves the scroll position. */
 function usePinnedOverviewAndScroll(path: string, disabled: boolean) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const lastSection = useRef<string | null>(null);
+  const lastSection = useRef<{ menu: HTMLElement; key: string | null } | null>(null);
 
   useEffect(() => {
     if (disabled) return undefined;
@@ -137,8 +148,7 @@ function usePinnedOverviewAndScroll(path: string, disabled: boolean) {
       'li.theme-doc-sidebar-item-category-level-1:has(.menu__link--active)',
     );
     const key = section?.querySelector('.menu__link')?.textContent ?? null;
-    if (!section || key === lastSection.current) return undefined;
-    lastSection.current = key;
+    if (!section || (lastSection.current?.menu === menu && lastSection.current.key === key)) return undefined;
     const scrollToSection = () => {
       // The pinned row sticks below .menu's own top padding, so that padding counts too.
       const inset = pinned ? parseFloat(getComputedStyle(menu).paddingTop) + pinned.offsetHeight + PINNED_GAP : 0;
@@ -182,6 +192,7 @@ function usePinnedOverviewAndScroll(path: string, disabled: boolean) {
           return;
         }
         scrollToSection();
+        lastSection.current = { menu, key };
       };
       frame = window.requestAnimationFrame(waitForStableLayout);
     }, 350);
@@ -207,9 +218,22 @@ function DocSidebarDesktop({ path, sidebar, onCollapse, isHidden }: Props): Reac
   const { siteConfig } = useDocusaurusContext();
   const scrollEnabled = siteConfig.customFields?.sidebarScrollToSection !== false;
   const wrapRef = usePinnedOverviewAndScroll(path, isHidden || !scrollEnabled);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const focusToggleOnSwap = useRef(false);
+
+  useEffect(() => {
+    if (!focusToggleOnSwap.current) return;
+    focusToggleOnSwap.current = false;
+    toggleRef.current?.focus();
+  }, [isHidden]);
+
+  const onToggle = () => {
+    focusToggleOnSwap.current = true;
+    onCollapse();
+  };
 
   if (isHidden) {
-    return <IconRail sidebar={sidebar} onExpand={onCollapse} />;
+    return <IconRail sidebar={sidebar} onExpand={onCollapse} onToggle={onToggle} toggleRef={toggleRef} />;
   }
 
   return (
@@ -222,8 +246,9 @@ function DocSidebarDesktop({ path, sidebar, onCollapse, isHidden }: Props): Reac
       <div ref={wrapRef} className={styles.sidebarContentWrap}>
         {hideable && (
           <button
+            ref={toggleRef}
             type="button"
-            onClick={onCollapse}
+            onClick={onToggle}
             title="Collapse navigation"
             aria-label="Collapse navigation"
             className={styles.sidebarCollapseOverlay}>
