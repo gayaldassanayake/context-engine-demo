@@ -2413,3 +2413,22 @@ li .tabs-container [role="tabpanel"] .theme-code-block {
     margin: 4px 0 !important;
   }
 }
+
+.navbar__title::after {
+  content: 'Demo';
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ifm-color-primary-darker);
+  background: rgba(201, 79, 10, 0.14);
+}
+
+[data-theme='dark'] .navbar__title::after {
+  color: var(--ifm-color-primary-lightest);
+  background: rgba(226, 86, 11, 0.22);
+}

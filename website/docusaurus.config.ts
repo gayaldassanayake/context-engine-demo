@@ -95,7 +95,7 @@ const config: Config = {
       maxHeadingLevel: 3,
     },
     navbar: {
-      title: 'Choreo Context Engine Demo',
+      title: 'Choreo Context Engine',
       logo: sharedNavbarLogo,
       items: [
         { ...sharedGithubNavbarItem, href: REPO_URL },
