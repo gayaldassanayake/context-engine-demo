@@ -1,73 +1,106 @@
 import React, {type ReactNode} from 'react';
 
+import {desktop, mobile, type Layout} from './graphData';
 import styles from './styles.module.css';
 
-const ROW = 84;
-const order = {x: 50, label: 'Order 4521', source: 'SAP'};
-const acme = {x: 190, label: 'Acme Corp'};
-const jane = {x: 330, label: 'Jane Ortiz', source: 'Salesforce'};
+type P = [number, number];
 
-const faint: [number, number][] = [
-  [20, 30],
-  [92, 34],
-  [290, 34],
-  [362, 30],
-];
-
-const faintEdges: [[number, number], [number, number]][] = [
-  [faint[0], [order.x, ROW]],
-  [faint[1], [order.x, ROW]],
-  [faint[2], [jane.x, ROW]],
-  [faint[3], [jane.x, ROW]],
-];
-
-function Graph(): ReactNode {
+function EdgeLabel({from, to, text}: {from: P; to: P; text: string}): ReactNode {
+  const rad = Math.atan2(to[1] - from[1], to[0] - from[0]);
+  const x = (from[0] + to[0]) / 2 + 7 * Math.sin(rad);
+  const y = (from[1] + to[1]) / 2 - 7 * Math.cos(rad);
+  const deg = ((rad * 180) / Math.PI).toFixed(1);
   return (
-    <svg className={styles.graph} viewBox="0 0 380 148" aria-hidden="true" focusable="false">
-      {faintEdges.map(([[x1, y1], [x2, y2]]) => (
-        <line key={`${x1}-${y1}-${x2}`} className={styles.edge} x1={x1} y1={y1} x2={x2} y2={y2} />
+    <text className={styles.edgeLabel} x={x} y={y} transform={`rotate(${deg} ${x} ${y})`}>
+      {text}
+    </text>
+  );
+}
+
+function Graph({
+  layout,
+  tagTop,
+  connectors = [],
+  className,
+}: {
+  layout: Layout;
+  tagTop: number;
+  connectors?: [P, P][];
+  className: string;
+}): ReactNode {
+  const {w, h, nodes, edges, hints} = layout;
+  const at = (i: number): P => [nodes[i][0], nodes[i][1]];
+  const order = at(0);
+  const acme = at(1);
+  const jane = at(2);
+  const tags: [string, number, number][] = [
+    ['SAP', acme[0] - 44, 52],
+    ['Salesforce', acme[0] + 44, 82],
+  ];
+  const path = `${order} ${acme} ${jane}`;
+
+  return (
+    <svg className={`${styles.graph} ${className}`} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" focusable="false">
+      {edges.map(([a, b]) => (
+        <line key={`${a}-${b}`} className={styles.edge} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} />
       ))}
-      <line className={styles.pathEdge} x1={order.x} y1={ROW} x2={jane.x} y2={ROW} />
-
-      <g className={styles.mergeIn}>
-        <line x1={142} y1={24} x2={180} y2={72} />
-        <line x1={238} y1={24} x2={200} y2={72} />
-      </g>
-      <g className={styles.recordTag}>
-        <rect x={98} y={3} width={88} height={22} rx={11} />
-        <text x={142} y={18.5}>SAP</text>
-      </g>
-      <g className={styles.recordTag}>
-        <rect x={194} y={3} width={88} height={22} rx={11} />
-        <text x={238} y={18.5}>Salesforce</text>
-      </g>
-
-      {faint.map(([x, y]) => (
-        <circle key={`${x}-${y}`} className={styles.faint} cx={x} cy={y} r={5} />
+      {nodes.slice(3).map(([x, y, r]) => (
+        <circle key={`${x}-${y}`} className={styles.node} cx={x} cy={y} r={r} />
       ))}
-
-      <text className={styles.edgeLabel} x={(order.x + acme.x) / 2 - 4} y={ROW - 9}>
-        for
-      </text>
-      <text className={styles.edgeLabel} x={(acme.x + jane.x) / 2 + 2} y={ROW - 9}>
-        account manager
-      </text>
-
-      <circle className={styles.pathNode} cx={order.x} cy={ROW} r={8} />
-      <circle className={styles.pathNode} cx={jane.x} cy={ROW} r={8} />
-      <circle className={styles.mergeRing} cx={acme.x} cy={ROW} r={14} />
-      <circle className={styles.hub} cx={acme.x} cy={ROW} r={8.5} />
-
-      {[order, acme, jane].map((n) => (
-        <text key={n.label} className={styles.nodeLabel} x={n.x} y={ROW + 34} textAnchor="middle">
-          {n.label}
+      {hints.map(([x, y, label]) => (
+        <text key={label} className={styles.hint} x={x} y={y}>
+          {label}
         </text>
       ))}
-      {[order, jane].map((n) => (
-        <text key={n.source} className={styles.nodeSource} x={n.x} y={ROW + 51} textAnchor="middle">
-          {n.source}
-        </text>
+
+      {connectors.map(([[x1, y1], [x2, y2]]) => (
+        <line key={`${x1}-${y1}`} className={styles.connector} x1={x1} y1={y1} x2={x2} y2={y2} />
       ))}
+
+      {tags.map(([label, cx]) => (
+        <line
+          key={`in-${label}`}
+          className={styles.mergeIn}
+          x1={cx}
+          y1={tagTop + 20}
+          x2={acme[0] + (cx < acme[0] ? -8 : 8)}
+          y2={acme[1] - 12}
+        />
+      ))}
+      {tags.map(([label, cx, tw]) => (
+        <g key={label} className={styles.tag}>
+          <rect x={cx - tw / 2} y={tagTop} width={tw} height={20} rx={10} />
+          <text x={cx} y={tagTop + 14.5}>
+            {label}
+          </text>
+        </g>
+      ))}
+
+      <polyline className={styles.pathGlow} points={path} />
+      <polyline className={styles.pathEdge} points={path} />
+      <EdgeLabel from={order} to={acme} text="for" />
+      <EdgeLabel from={acme} to={jane} text="account manager" />
+
+      <circle className={styles.pathNode} cx={order[0]} cy={order[1]} r={7.5} />
+      <circle className={styles.pathNode} cx={jane[0]} cy={jane[1]} r={7.5} />
+      <circle className={styles.mergeRing} cx={acme[0]} cy={acme[1]} r={13} />
+      <circle className={styles.hub} cx={acme[0]} cy={acme[1]} r={8} />
+
+      <text className={styles.nodeLabel} x={order[0]} y={order[1] + 26}>
+        Order 4521
+      </text>
+      <text className={styles.nodeSource} x={order[0]} y={order[1] + 42}>
+        SAP
+      </text>
+      <text className={styles.nodeLabel} x={acme[0]} y={acme[1] + 33}>
+        Acme Corp
+      </text>
+      <text className={styles.nodeLabel} x={jane[0]} y={jane[1] + 26}>
+        Jane Ortiz
+      </text>
+      <text className={styles.nodeSource} x={jane[0]} y={jane[1] + 42}>
+        Salesforce
+      </text>
     </svg>
   );
 }
@@ -81,23 +114,34 @@ export default function OverviewHero(): ReactNode {
     <figure
       className={styles.hero}
       role="img"
-      aria-label="An agent asks who to call about late order 4521. The order is in SAP and is for Acme Corp. Acme Corp appears in both SAP and Salesforce, and the engine treats them as one company. The engine follows Acme to its account manager in Salesforce, Jane Ortiz. The agent gets back the answer, Jane Ortiz, and where it came from: the Acme account in Salesforce.">
-      <div className={styles.ask}>
-        <div className={styles.eyebrow}>An agent asks</div>
-        <div className={styles.bubble}>Who do I call about late order 4521?</div>
-      </div>
-      <Arrow />
-      <div className={styles.engine}>
-        <div className={styles.engineName}>Choreo Context Engine</div>
-        <Graph />
-      </div>
-      <Arrow />
-      <div className={styles.answer}>
-        <div className={styles.eyebrow}>Answer</div>
-        <div className={styles.card}>
-          <div className={styles.subject}>Jane Ortiz</div>
-          <div className={styles.stmt}>Acme&apos;s account manager</div>
-          <div className={styles.source}>Source: the Acme account in Salesforce</div>
+      aria-label="An agent asks who to call about late order 4521. Inside the engine is a dense graph of connected records from SAP and Salesforce: orders, invoices, products, companies and contacts. One path through it is highlighted. Order 4521, from SAP, is for Acme Corp. Acme Corp appears in both SAP and Salesforce, and the engine treats them as one company. The engine follows Acme to its account manager in Salesforce, Jane Ortiz. The agent gets back the answer, Jane Ortiz, and where it came from: the Acme account in Salesforce.">
+      <div className={styles.layout}>
+        <div className={styles.ask}>
+          <div className={styles.eyebrow}>An agent asks</div>
+          <div className={styles.bubble}>Who do I call about late order 4521?</div>
+        </div>
+        <Arrow />
+        <div className={styles.engine}>
+          <div className={styles.engineName}>Choreo Context Engine</div>
+          <Graph
+            layout={desktop}
+            tagTop={48}
+            connectors={[
+              [[150, 90], [186, 143]],
+              [[507, 146], [556, 172]],
+            ]}
+            className={styles.wide}
+          />
+          <Graph layout={mobile} tagTop={6} className={styles.narrow} />
+        </div>
+        <Arrow />
+        <div className={styles.answer}>
+          <div className={styles.eyebrow}>Answer</div>
+          <div className={styles.card}>
+            <div className={styles.subject}>Jane Ortiz</div>
+            <div className={styles.stmt}>Acme&apos;s account manager</div>
+            <div className={styles.source}>Source: the Acme account in Salesforce</div>
+          </div>
         </div>
       </div>
     </figure>
